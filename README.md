@@ -28,6 +28,7 @@ needs no build step; open it directly or serve it with GitHub Pages.
 | `analysis_1129/cell_density_model.csv` | lipid fraction → cell density, Δρ, relative settling velocity |
 | `analysis_1129/carbon_balance.csv` | fed-batch carbon balance on both harvest bases |
 | `analysis_1129/DRAFT_recovery_subsection.md` | manuscript text drafted from the above |
+| `analysis_1129/HS6_figures_for_Prism.xlsx` | every figure panel collated for GraphPad Prism, 30 sheets, all values validated against the manuscript |
 
 ## What is deliberately not here
 
