@@ -1,0 +1,14 @@
+# large primary data lives on I:, not in git
+*.fasta
+*.fa
+*.gtf
+*.gff3
+*.bam
+*.bai
+*.vcf.gz
+*.fastq*
+*.sra
+# local noise
+.DS_Store
+Thumbs.db
+~$*

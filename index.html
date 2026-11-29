@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schizochytrium HS6: A Strain That Outgrew Its Harvest</title>
+<meta name="description" content="A non-recombinant Schizochytrium mutant from EMS mutagenesis with fluridone enrichment — near-isogenic to its parent, 2.9-fold its DHA yield on the same glucose, and too buoyant to centrifuge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#f7f4ec; --surface:#efeadd; --surface-2:#e4dcc9; --ink:#1b1f16;
+  --ink-dim:#515a46; --ink-faint:#818a72; --rule:#d0c9ae;
+  --accent-wt:#2f6488; --accent-hs6:#a8631a; --accent-ok:#3c7a45; --accent-warn:#9c3f3f;
+  --shadow:0 1px 0 rgba(27,31,22,0.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#101510; --surface:#171d16; --surface-2:#1f271c; --ink:#eef1e6;
+    --ink-dim:#aab49f; --ink-faint:#6f7a66; --rule:#2a331f;
+    --accent-wt:#82b3d8; --accent-hs6:#e2a751; --accent-ok:#74c07f; --accent-warn:#dd8b8b;
+    --shadow:0 1px 0 rgba(0,0,0,0.3);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#101510; --surface:#171d16; --surface-2:#1f271c; --ink:#eef1e6;
+  --ink-dim:#aab49f; --ink-faint:#6f7a66; --rule:#2a331f;
+  --accent-wt:#82b3d8; --accent-hs6:#e2a751; --accent-ok:#74c07f; --accent-warn:#dd8b8b;
+  --shadow:0 1px 0 rgba(0,0,0,0.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-hs6);color:#15180f}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-variant-numeric:tabular-nums}
+
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ground) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:52px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{color:var(--ink-dim);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav .brand{font-family:Newsreader,serif;font-weight:600;font-size:15px;color:var(--ink);font-style:italic}
+#themeBtn{margin-left:auto;background:none;border:1px solid var(--rule);color:var(--ink-dim);
+  border-radius:6px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;flex:none}
+
+.hero{padding:76px 0 52px;border-bottom:1px solid var(--rule)}
+.hero .eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);
+  font-weight:600;margin-bottom:18px}
+.hero h1{font-family:Newsreader,serif;font-weight:600;font-size:clamp(30px,5.2vw,50px);
+  line-height:1.14;letter-spacing:-.015em;margin:0 0 22px}
+.hero p{font-size:18px;color:var(--ink-dim);margin:0;max-width:62ch}
+
+section{padding:58px 0;border-bottom:1px solid var(--rule)}
+.section-tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+  font-weight:600;margin-bottom:12px}
+h2{font-family:Newsreader,serif;font-weight:600;font-size:clamp(23px,3.4vw,31px);
+  line-height:1.24;letter-spacing:-.01em;margin:0 0 20px}
+h3{font-size:16px;font-weight:600;margin:34px 0 10px;letter-spacing:-.005em}
+p{margin:0 0 15px}
+a{color:var(--accent-wt)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:9px;overflow:hidden;margin:24px 0}
+.stat-cell{background:var(--surface);padding:15px 16px}
+.stat-cell .v{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;
+  display:block;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat-cell .l{font-size:12px;color:var(--ink-dim);margin-top:3px;display:block;line-height:1.4}
+.hs6{color:var(--accent-hs6)} .wt{color:var(--accent-wt)}
+.ok{color:var(--accent-ok)} .warn{color:var(--accent-warn)}
+
+.callout{background:var(--surface);border-left:3px solid var(--accent-hs6);
+  padding:16px 18px;border-radius:0 8px 8px 0;margin:24px 0;font-size:15px}
+.callout.warn{border-left-color:var(--accent-warn)}
+.callout.ok{border-left-color:var(--accent-ok)}
+.callout strong{font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:20px 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--rule);
+  white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--rule) 55%,transparent);
+  vertical-align:top}
+tbody tr:hover{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+td.n{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.primer-card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;
+  padding:16px 18px;margin:16px 0}
+.primer-card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gene-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;color:var(--accent-hs6)}
+.cat-tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  padding:2px 7px;border-radius:4px;background:var(--surface-2);color:var(--ink-dim)}
+.primer-row{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;padding:4px 0}
+.primer-label{font-weight:600;color:var(--ink-faint)}
+.tm{font-size:11.5px;color:var(--ink-dim);white-space:nowrap}
+.primer-note{font-size:13px;color:var(--ink-dim);margin-top:10px;line-height:1.5}
+
+ul{margin:0 0 15px;padding-left:22px} li{margin-bottom:7px}
+footer{padding:40px 0 64px;color:var(--ink-faint);font-size:13px}
+footer p{margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">Schizochytrium HS6</span>
+  <a href="#strain">Strain</a>
+  <a href="#process">Process</a>
+  <a href="#harvest">Harvest</a>
+  <a href="#carbon">Carbon</a>
+  <a href="#genome">Genome</a>
+  <a href="#primers">Primers</a>
+  <a href="#transcriptome">Transcriptome</a>
+  <a href="#open">Open</a>
+  <button id="themeBtn" type="button">theme</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Manuscript working page &middot; internal &middot; 29 Nov 2026</div>
+  <h1>HS6 turns the same <span class="num">60&nbsp;g/L</span> of glucose into <span class="num">2.9&times;</span> the DHA. Then it refuses to pellet.</h1>
+  <p>A non-recombinant <em>Schizochytrium</em> mutant from one round of EMS mutagenesis with fluridone enrichment. Near-isogenic to its parent, validated across four cultivation scales — and lipid-rich enough that centrifugal harvesting stops working on it. This page collects what the data actually supports, and what it does not.</p>
+</div></header>
+
+<section id="strain"><div class="wrap">
+  <div class="section-tag reveal">The strain</div>
+  <h2 class="reveal">One mutagenesis round, a two-axis screen, one isolate carried forward</h2>
+  <p class="reveal">EMS at 0.1&nbsp;M for 2&nbsp;h left <span class="num">8.87%</span> survival — over 90% lethality — and the survivors were enriched on fluridone, a phytoene desaturase inhibitor, on the hypothesis that blocking carotenogenesis would spare acetyl-CoA for fatty-acid synthesis. Forty-seven isolates were ranked in 48-well plates on the product of relative cell density and relative Nile red fluorescence, so that isolates which looked lipid-rich only because they grew poorly were not promoted.</p>
+  <div class="stat-grid reveal">
+    <div class="stat-cell"><span class="v">0.1 M</span><span class="l">EMS, 2 h exposure</span></div>
+    <div class="stat-cell"><span class="v">8.87%</span><span class="l">survival</span></div>
+    <div class="stat-cell"><span class="v">47</span><span class="l">isolates screened</span></div>
+    <div class="stat-cell"><span class="v hs6">4.50 &times; 2.75</span><span class="l">HS6 relative density &times; fluorescence</span></div>
+  </div>
+  <div class="callout reveal"><strong>The fluridone rationale is the weakest link.</strong> Its reported effects on DHA in <em>Schizochytrium</em> are strain-dependent and in at least one engineered strain <em>negative</em>, and no fluridone-resistance screen has been published for any thraustochytrid. Related tactics do have precedent in this organism — ARTP with the ACCase inhibitor clethodim, and quizalofop-p-ethyl resistance — so the defensible framing is an established tactic applied with a carotenoid-pathway inhibitor, not a mechanism claim.</div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="section-tag reveal">Process performance</div>
+  <h2 class="reveal">The gain is rate and partitioning, not conversion efficiency</h2>
+  <p class="reveal">At matched glucose consumed in the 5-L bioreactor — both strains took up ~<span class="num">60&nbsp;g/L</span>, HS6 in half the time — HS6 produced <em>less</em> biomass but roughly twice the lipid and nearly three times the DHA.</p>
+  <div class="scroll reveal"><table>
+    <thead><tr><th>Yield on glucose, 5-L batch</th><th>HS6 (48 h)</th><th>WT (96 h)</th><th>Ratio</th></tr></thead>
+    <tbody>
+      <tr><td>Y(X/S), biomass</td><td class="n">0.32 g/g</td><td class="n wt">0.36 g/g</td><td class="n">0.89</td></tr>
+      <tr><td>Y(lipid/S)</td><td class="n hs6">0.14 g/g</td><td class="n">0.07 g/g</td><td class="n">2.0</td></tr>
+      <tr><td>Y(DHA/S)</td><td class="n hs6">0.066 g/g</td><td class="n">0.023 g/g</td><td class="n">2.9</td></tr>
+      <tr><td>DHA volumetric productivity</td><td class="n hs6">82 mg/L/h</td><td class="n">14 mg/L/h</td><td class="n">5.9</td></tr>
+    </tbody>
+  </table></div>
+  <p class="reveal">So the honest claim is <strong>redirected carbon partitioning</strong>: HS6 trades about 11% of biomass yield for a 2.9-fold gain in DHA yield, and gets there in half the time. Fed-batch raised biomass to <span class="num">42.5&nbsp;g/L</span> and the estimated DHA titer to <span class="num">7.59&nbsp;g/L</span> at 48 h (158&nbsp;mg/L/h).</p>
+  <div class="callout warn reveal"><strong>Scale-dependent, and that matters.</strong> In shake flasks the lipid yield of the two strains is effectively identical (0.22 vs 0.20&nbsp;g/g). The 2-fold gap appears only in the bioreactor, because WT's lipid content collapses there — 56.4% in flasks down to 19.3% at 5&nbsp;L — while HS6 holds 42.4%. The advantage is really robustness to bioreactor conditions, which ties directly to the oxygen-transfer argument.</div>
+</div></section>
+
+<section id="harvest"><div class="wrap">
+  <div class="section-tag reveal">Harvest recovery</div>
+  <h2 class="reveal">Above a threshold lipid content, the cells stop sinking</h2>
+  <p class="reveal">In a strain-matched 5-L cultivation (90&nbsp;g/L initial glucose, pH uncontrolled, both strains harvested at 20&nbsp;mL), recovery was measured from residual supernatant turbidity — independent of any gravimetric weighing. The parent stays near complete throughout. HS6 falls off a cliff between 24 and 36&nbsp;h.</p>
+  <div class="scroll reveal"><table>
+    <thead><tr><th>Strain</th><th>t (h)</th><th>Lipid (% DCW)</th><th>Recovery, pH 7</th><th>Recovery, pH 12</th></tr></thead>
+    <tbody>
+      <tr><td class="wt">WT</td><td class="n">12</td><td class="n">4.0</td><td class="n">99.3%</td><td class="n">99.6%</td></tr>
+      <tr><td class="wt">WT</td><td class="n">24</td><td class="n">13.3</td><td class="n">99.9%</td><td class="n">100.0%</td></tr>
+      <tr><td class="wt">WT</td><td class="n">36</td><td class="n">18.4</td><td class="n">98.9%</td><td class="n">100.0%</td></tr>
+      <tr><td class="wt">WT</td><td class="n">48</td><td class="n">32.6</td><td class="n">98.0%</td><td class="n">99.8%</td></tr>
+      <tr><td class="hs6">HS6</td><td class="n">12</td><td class="n">7.2</td><td class="n">99.5%</td><td class="n">99.8%</td></tr>
+      <tr><td class="hs6">HS6</td><td class="n">24</td><td class="n">24.3</td><td class="n">99.7%</td><td class="n">100.0%</td></tr>
+      <tr><td class="hs6">HS6</td><td class="n">36</td><td class="n hs6">57.4</td><td class="n warn">50.7%</td><td class="n">99.2%</td></tr>
+      <tr><td class="hs6">HS6</td><td class="n">48</td><td class="n hs6">64.5</td><td class="n warn">47.2%</td><td class="n">99.6%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="reveal">Both strains lie on <em>one</em> relationship. Recovery holds above 98% up to 32.6% lipid and drops below 51% at 57.4%. The parent never reaches the threshold, which is the control that makes this about lipid content rather than genotype.</p>
+  <h3 class="reveal">Why — the cells approach neutral buoyancy</h3>
+  <p class="reveal">Treating the cell as lipid (0.92&nbsp;g/cm³) mixed with non-lipid material (1.30&nbsp;g/cm³) in medium of 1.02&nbsp;g/cm³, the density difference driving sedimentation collapses across exactly the observed interval.</p>
+  <div class="scroll reveal"><table>
+    <thead><tr><th>Lipid (% DCW)</th><th>&rho;<sub>cell</sub></th><th>&Delta;&rho; vs medium</th><th>Relative v<sub>sed</sub></th></tr></thead>
+    <tbody>
+      <tr><td class="n">5</td><td class="n">1.274</td><td class="n">0.254</td><td class="n">1.00</td></tr>
+      <tr><td class="n">33</td><td class="n">1.144</td><td class="n">0.124</td><td class="n">0.49</td></tr>
+      <tr><td class="n">57</td><td class="n">1.052</td><td class="n">0.032</td><td class="n warn">0.13</td></tr>
+      <tr><td class="n">65</td><td class="n">1.025</td><td class="n">0.005</td><td class="n warn">0.02</td></tr>
+      <tr><td class="n">74</td><td class="n">0.996</td><td class="n">&minus;0.024</td><td class="n warn">cells cream</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout ok reveal"><strong>The process-design result.</strong> The better the strain gets at accumulating lipid, the worse it is to centrifuge — and above ~70% lipid it is predicted to float rather than sediment. Alkaline flocculation at pH 11–12 restores &gt;99% recovery regardless of lipid content, coinciding with near-complete removal of dissolved Mg (99.7%), consistent with brucite precipitation.</div>
+</div></section>
+
+<section id="carbon"><div class="wrap">
+  <div class="section-tag reveal">Carbon balance</div>
+  <h2 class="reveal">Every reported yield depends on how the cells were recovered</h2>
+  <p class="reveal">Over the fed-batch run, <span class="num">125.9&nbsp;g/L</span> of glucose was consumed (57.4 initial + 35.3 + 33.3 from two pulses), supplying 50.4&nbsp;g&nbsp;C/L, plus about 9&nbsp;g&nbsp;C/L from yeast extract and peptone.</p>
+  <div class="scroll reveal"><table>
+    <thead><tr><th>Basis at 88 h</th><th>DCW</th><th>Lipid</th><th>Y(X/S)</th><th>C in biomass</th><th>Unaccounted</th></tr></thead>
+    <tbody>
+      <tr><td>pH 7, centrifugation</td><td class="n">31.97 g/L</td><td class="n">74.3%</td><td class="n">0.254 g/g</td><td class="n">37.2%</td><td class="n">59.9%</td></tr>
+      <tr><td>pH 12, flocculation</td><td class="n">49.45 g/L</td><td class="n">66.0%</td><td class="n hs6">0.393 g/g</td><td class="n">55.3%</td><td class="n">41.7%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="reveal">The flocculation basis reproduces the ~0.4&nbsp;g/g expected for this organism. Its 55.3% carbon retention sits close to but below the ~60% ceiling implied for a cell of this composition, so it is high but not thermodynamically forbidden once the complex nitrogen sources are counted. Co-precipitated magnesium explains only part of the gap: the measured 0.55&nbsp;g/L Mg removal corresponds to 1.32&nbsp;g/L of Mg(OH)₂, just <span class="num">2.7%</span> of the pH-12 biomass.</p>
+  <div class="callout warn reveal"><strong>Unresolved, and it blocks everything downstream.</strong> The two bases bracket the true value and neither is a clean dry cell weight. <strong>Ash content of both pellet types</strong> is the one measurement that converts this from a range into a number — and until it exists, every titer, yield and productivity in the manuscript rests on an unsettled basis.</div>
+</div></section>
+
+<section id="genome"><div class="wrap">
+  <div class="section-tag reveal">Comparative genomics</div>
+  <h2 class="reveal">Near-isogenic: ten variants, none in a coding exon</h2>
+  <div class="stat-grid reveal">
+    <div class="stat-cell"><span class="v">61.63 Mb</span><span class="l">34 scaffolds, N50 2.08 Mb</span></div>
+    <div class="stat-cell"><span class="v">45.1%</span><span class="l">GC content</span></div>
+    <div class="stat-cell"><span class="v">16,088</span><span class="l">predicted protein-coding genes</span></div>
+    <div class="stat-cell"><span class="v">96.1%</span><span class="l">BUSCO, stramenopiles_odb12</span></div>
+  </div>
+  <p class="reveal">Parental reads aligned to the HS6 assembly at ~121&times; coverage. Of 84 raw haploid-model calls, 74 were clustered within 200&nbsp;bp of another call or showed mixed allele support, leaving <span class="num">10</span> isolated high-confidence variants — five SNPs and five indels. None alters a coding exon, and none falls in the DHA, lipid-storage or cytoskeletal pathways.</p>
+  <p class="reveal">One variant stands out. <span class="mono">Scaffolds_4:2,843,502</span> lies inside the single intron of <span class="mono">g14345</span> (2,843,368–2,843,673), is the only clean SNP carrying the EMS <span class="mono">G:C&rarr;A:T</span> signature in the parent-to-mutant direction, and sits in a gene that is itself up-regulated in HS6 (log2FC +0.76, adjusted <em>P</em> = 0.033). The gene has no SwissProt homolog.</p>
+  <div class="callout warn reveal"><strong>Two methodological exposures.</strong> First, variants were called with <span class="mono">--ploidy 1</span>; if <em>Schizochytrium</em> is not haploid, an allele-fraction filter of &ge;0.85 systematically discards heterozygous calls. Second, HS6 was assembled and the <em>parent</em> supplied as short reads, so assembly errors in HS6 appear as parental variants and structural variation in the parent is invisible. Both need stating, and the first needs a citation or a sensitivity analysis.</div>
+</div></section>
+
+<section id="primers"><div class="wrap">
+  <div class="section-tag reveal">Validation primers</div>
+  <h2 class="reveal">Sanger primers for all ten variants, specificity-checked</h2>
+  <p class="reveal">Designed with primer3 against the HS6 assembly, then filtered so that each primer has <strong>exactly one exact match</strong> in the 61.6&nbsp;Mb genome (forward and reverse-complement) and the variant sits at least 100&nbsp;bp from both 3′ ends. That specificity filter matters here, because these variants sit near the repetitive regions that produced the 74 discarded calls.</p>
+
+  <div class="primer-card reveal">
+    <div class="primer-card-head">
+      <span class="gene-name">Scaffolds_4:2,843,502</span>
+      <span class="cat-tag">priority 1</span>
+      <span class="cat-tag">EMS signature</span>
+      <span class="cat-tag">g14345 intron</span>
+    </div>
+    <div class="primer-row"><span class="primer-label">F</span><span>CCTTTCCCTCTTTCGTTTGCC</span><span class="tm">Tm 59.7 &middot; GC 52%</span></div>
+    <div class="primer-row"><span class="primer-label">R</span><span>GATAACCGGGACCTGAAGCTC</span><span class="tm">Tm 60.2 &middot; GC 57%</span></div>
+    <p class="primer-note">439&nbsp;bp product, variant 199/219&nbsp;bp from the 3′ ends. Parent <span class="mono">C</span> &rarr; HS6 <span class="mono">T</span>. <strong>Intronic, so genomic DNA is the template, not cDNA.</strong> Local sequence complexity is 0.55 — 45% of the surrounding 60&nbsp;bp lies in homopolymer runs — so sequence from both directions and expect the trace to degrade near the site.</p>
+  </div>
+
+  <div class="primer-card reveal">
+    <div class="primer-card-head">
+      <span class="gene-name">Scaffolds_2:337,644</span>
+      <span class="cat-tag">priority 2</span>
+      <span class="cat-tag">indel</span>
+    </div>
+    <div class="primer-row"><span class="primer-label">F</span><span>GATACTTAGATCCCGGGCAGC</span><span class="tm">Tm 60.1 &middot; GC 57%</span></div>
+    <div class="primer-row"><span class="primer-label">R</span><span>ATCGGAGCTAAAGGTTTCCCC</span><span class="tm">Tm 59.8 &middot; GC 52%</span></div>
+    <p class="primer-note">763&nbsp;bp product. Parent <span class="mono">TC</span> &rarr; HS6 <span class="mono">TCC</span>, 2,198&nbsp;bp from g6124, ribosomal protein S6 kinase alpha-2, which <em>is</em> differentially expressed (log2FC &minus;0.59, adjusted <em>P</em> = 0.017). A 1&nbsp;bp difference will not resolve on a gel — Sanger only.</p>
+  </div>
+
+  <p class="reveal">The remaining eight pairs, with alleles, depths, local complexity and flanking context, are in <span class="mono">analysis_1129/HS6_variant_validation_primers.tsv</span>. Two targets needed relaxed constraints (Tm 55–65, GC 35–65, no GC clamp) to find unique pairs; those are flagged in the table.</p>
+  <div class="callout reveal"><strong>Not covered.</strong> The consensus-scan candidates <span class="mono">g6423</span> (Ran-GAP-like) and <span class="mono">g1760</span> (Ser/Thr kinase) cannot be primed position-specifically, because that scan does not retain per-variant coordinates. They would need coordinates recovered, or full-CDS amplification and resequencing.</div>
+</div></section>
+
+<section id="transcriptome"><div class="wrap">
+  <div class="section-tag reveal">Transcriptome</div>
+  <h2 class="reveal">Coordinated reallocation — with three published claims that do not hold</h2>
+  <p class="reveal">Six libraries, both strains at 20, 44 and 68&nbsp;h. Of 13,529 genes tested, <span class="num">1,223</span> differ between strains at adjusted <em>P</em> &lt; 0.05 (398 up, 825 down); 872 survive an additional |log2FC| &gt; 1 threshold. PCA puts 67% of variance on fermentation time and 24% on genotype.</p>
+  <div class="callout warn reveal"><strong>n = 1 per strain per time point.</strong> Dispersion is borrowed across genes, not estimated from replicates, so the adjusted <em>P</em> values read more precisely than they are. Gene assignment was only <span class="num">10.4–17.7%</span> of reads — almost certainly because the annotation is CDS-only and counted with <span class="mono">-t exon</span>, so UTR reads are discarded. Re-annotating with UTRs could materially change the counts, and should happen before primers are ordered for qPCR.</div>
+  <h3 class="reveal">Claims checked against the DESeq2 tables</h3>
+  <div class="scroll reveal"><table>
+    <thead><tr><th>Claim</th><th>Gene</th><th>log2FC</th><th>adj. P</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Pks13 up-regulated</td><td class="mono">g15357</td><td class="n">+1.54</td><td class="n">1.4e&minus;14</td><td class="ok">holds</td></tr>
+      <tr><td>SDP1 TAG lipase down</td><td class="mono">g8236</td><td class="n">&minus;1.33</td><td class="n">2.7e&minus;09</td><td class="ok">holds</td></tr>
+      <tr><td>MCAT down</td><td class="mono">g12095</td><td class="n">&minus;1.86</td><td class="n">2.4e&minus;06</td><td class="ok">holds</td></tr>
+      <tr><td>CDK F-3 changed</td><td class="mono">g13536</td><td class="n">+3.36</td><td class="n">1.6e&minus;18</td><td class="ok">holds</td></tr>
+      <tr><td><strong>DGAT down</strong></td><td class="mono">g7284 / g4303</td><td class="n">+0.18 / +0.93</td><td class="n">0.82 / 0.39</td><td class="warn">fails — neither down, neither significant</td></tr>
+      <tr><td><strong>MVK suppressed</strong></td><td class="mono">g10519</td><td class="n">&minus;0.48</td><td class="n">0.33</td><td class="warn">fails — not significant</td></tr>
+      <tr><td><strong>"nine" MYB3R DE</strong></td><td class="mono">17 annotated</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="warn">fails — 4 of 17 (5 of 21 MYB-family)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="reveal">All three failures were corrected in the 29 Nov draft as tracked changes. The mevalonate suppression claim survives, but on diphosphomevalonate decarboxylase, HMG-CoA synthase and acetyl-CoA acetyltransferase — not on mevalonate kinase itself. Note also that <strong>3,410 of 16,088 genes carry adjusted <em>P</em> = NA</strong> from independent filtering; they are untested, not non-significant, and any count that treats blank as zero will miscount them.</p>
+</div></section>
+
+<section id="open"><div class="wrap">
+  <div class="section-tag reveal">Open items</div>
+  <h2 class="reveal">What is not settled</h2>
+  <ul class="reveal">
+    <li><strong>Ash-free dry cell weight</strong> on both pellet types. The single highest-value measurement; every yield depends on it.</li>
+    <li><strong>A repeat fermentation.</strong> Figs 4 and 5 rest on one run per strain with technical duplicates. At a high-impact journal this is the most likely cause of rejection.</li>
+    <li><strong>Absolute FAME quantification.</strong> DHA titers are currently DCW &times; lipid% &times; DHA fraction — three multiplied estimates with no absolute calibration.</li>
+    <li><strong>kLa measurement.</strong> Discussed but never measured, despite the cross-scale claim resting on it.</li>
+    <li><strong>Fig. 5c dry cell weight</strong> matches no source series; the row appears to mix a pH-12-like biomass with a pH-7-derived lipid percentage.</li>
+    <li><strong>The two lipid series</strong> (pH-7 and pH-12 pellets) differ systematically; the pH-12 series has a mean CV of 30% against 13%. This fixes where the recovery threshold sits.</li>
+    <li><strong>Ploidy</strong>, to justify or revisit the haploid variant model.</li>
+    <li><strong>qRT-PCR validation</strong> of 8–12 genes, which converts the transcriptome from exploratory to supported.</li>
+    <li><strong>Word count.</strong> 14,436 body words against a 10,000 limit at the current target journal.</li>
+  </ul>
+  <div class="callout reveal"><strong>Figures not yet collated for Prism.</strong> Figs 1b, 1c, 2a–e, 3b–f, 4a–e and 5a–e have per-panel replicate data in <span class="mono">Figure set raw data (1).xlsx</span>. Figs 6–9 and the colony-growth panel do not, and the odor data source has not been located.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>Provenance.</strong> Genome and expression values from <span class="mono">omics_260720/</span>; recovery, carbon balance and primers from <span class="mono">analysis_1129/</span>; cultivation data from the three fermentation workbooks in <span class="mono">Dr. 박재현_논문 작업.zip</span>. Nothing on this page is hand-entered without a source file behind it.</p>
+  <p><strong>Not this experiment.</strong> <span class="mono">All_DEGs_v6.1_master_summary.xlsx</span> and <span class="mono">DEG_results_for_collaborators.xlsx</span> describe a different study (day1.5/day2.5, mut4-9) and must not be used for HS6.</p>
+  <p>Internal working page, unpublished data. Last updated 29 November 2026.</p>
+</div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn');
+  try{var s=localStorage.getItem('hs6theme'); if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var isDark=cur==='dark'||(!cur&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=isDark?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('hs6theme',next);}catch(e){}
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.04});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>
