@@ -44,11 +44,14 @@ BRAKER2/AUGUSTUS guided by published *Schizochytrium* proteins). That assembly
 was superseded and is not the one analysed here; all genome results reported in
 this work derive from the assembly described below.
 
-Reads were first screened for non-target sequence by preliminary assembly with
-hifiasm, gene modelling with Funannotate and taxonomic assignment of top blastp
-matches; scaffolds carrying few annotated proteins were inspected individually,
-showed stramenopile and other eukaryotic affinities with no fungal, bacterial or
-viral signal, and were retained. HiFi reads were then assembled with hifiasm
+Before the final assembly, the data were screened for contaminating sequence. A
+preliminary hifiasm assembly was gene-modelled with Funannotate and the
+predicted proteins assigned taxonomically by top blastp match. Three scaffolds
+with few annotated proteins were then examined individually: scaffold 42 carried
+a single protein, assigned to Viridiplantae, while scaffolds 40 and 44 carried a
+mixture of stramenopile and other eukaryotic matches, including *Paulinella*,
+Viridiplantae and Haptophyta. None showed fungal, bacterial or viral signal, and
+all three were retained. HiFi reads were then assembled with hifiasm
 [38], Flye [39], MaSuRCA [40] and NextDenovo [41] and the four assemblies
 compared by BUSCO v5.7.0 against the eukaryota_odb10 lineage (255 markers),
 which gave 83.5–85.5% complete and 85.5–87.1% complete or fragmented. The
@@ -61,17 +64,20 @@ detected with tidk `[version]` at both ends of 14 scaffolds, at one end of 14,
 and at neither end of 6.
 
 Repeats were annotated with earlGrey `[version and reference]` and
-protein-coding genes predicted with BRAKER3 in RNA mode `[reference]` using the
-RNA-seq libraries of Section 2.12, giving 16,088 genes in a CDS-only annotation
-without untranslated regions; transcript models were resolved by top blastp
-match. Completeness of the annotated assembly was assessed with BUSCO v5.7.0
+protein-coding genes predicted with BRAKER3 in RNA mode `[reference]` using a
+strand-specific mRNA library sequenced alongside the genome (TruSeq Stranded
+mRNA Sample Prep Kit, project TBD230999 order 18593; 8.36 Gb) and independent of
+the differential-expression libraries described in Section 2.12 `[confirm]`.
+This gave 16,088 genes in a CDS-only annotation without untranslated regions;
+transcript models were resolved by top blastp match. Completeness of the annotated assembly was assessed with BUSCO v5.7.0
 against eukaryota_odb10 at 90.2–90.6% complete and approximately 92.6% complete
 or fragmented `[a separate BUSCO output for this assembly records 226 complete
 (88.6%), 7 fragmented and 22 missing; confirm which run corresponds to the
 deposited assembly]`. Functional categories were assigned with eggNOG-mapper
 (`-m diamond`), which annotated 49.2% of predicted proteins.
 
-The parental strain was characterised by Illumina short-read whole-genome
+The parental strain, *Schizochytrium* sp. #4 (designated HS4 in the deposited
+sequence data), was characterised by Illumina short-read whole-genome
 resequencing (BioTo, Republic of Korea, March 2024; NovaSeq, TruSeq Nano DNA),
 giving 49,508,542 reads of mean length 151 bp (7.48 Gb, 121.5-fold coverage).
 `[Short-read assemblies of the parent were also generated during preliminary
@@ -292,6 +298,11 @@ and instead indicates a regulatory change acting in trans.
 8. The second structural-variant detection method
 9. Filter settings for the consensus-comparison scan
 10. Whether the parental RGAAT and SPAdes assemblies were used
+10a. **Which RNA library fed BRAKER3** — the deck's trimming table lists an
+    mRNA pair totalling ~7.9 Gb, matching the TruSeq Stranded mRNA sample from
+    TBD230999 (order 18593, 8.36 Gb) rather than the six Lexogen CORALL
+    libraries used for differential expression. Confirm, because it determines
+    whether the annotation is independent of the expression analysis
 
 **From the RNA-seq provider:**
 11. RNA extraction method and RNA integrity values
