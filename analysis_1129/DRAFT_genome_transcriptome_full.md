@@ -259,7 +259,7 @@ or metabolic regulation cannot be excluded. Third, and most weakly supported, th
 competing mevalonate pathway was suppressed, through diphosphomevalonate
 decarboxylase (g12136, −1.13, adjusted *P* = 2.0 × 10⁻⁴), hydroxymethylglutaryl-CoA
 synthase (g3928) and acetyl-CoA acetyltransferase (g13563); mevalonate kinase
-itself did not change significantly (−0.48, *P* = 0.33). Genes up-regulated in
+itself did not change significantly (−0.48, adjusted *P* = 0.33). Genes up-regulated in
 HS6 were enriched for protein-folding and heat-response terms, consistent with
 survival of mutagen exposure, and for iron acquisition, which may support DHA
 synthesis given the iron cofactor requirement of fatty-acid desaturation — though
