@@ -25,11 +25,15 @@ selected]`. The selected assembly comprises 34 scaffolds spanning 61,634,212 bp
 with 45.1% GC content, an N50 of 2.08 Mb and no ambiguous bases. Protein-coding
 genes were predicted with BRAKER2/AUGUSTUS [43], giving 16,088 genes in a
 CDS-only annotation without untranslated regions. Assembly completeness was
-assessed with BUSCO [44] against the eukaryota_odb10 lineage (255 markers):
-226 complete (88.6%), 7 fragmented and 22 missing, i.e. 91.4% complete or
-fragmented. `[A second BUSCO run against stramenopiles_odb12 is cited in the
-Results at 96.1%; no output file for it could be located — supply the summary
-or remove the claim.]`
+assessed with BUSCO v5.7.0 [44] against the eukaryota_odb10 lineage
+(255 markers): 226 complete (88.6%), 7 fragmented and 22 missing, i.e. 91.4%
+complete or fragmented.
+
+> **Resolved 1 Dec 2026.** The 96.1% stramenopiles_odb12 figure was dropped from
+> the manuscript and the project page. The SKKU analysis deck
+> (`SKKU 분석_25.09/kribb.pptx`) records BUSCO 5.7.0 against eukaryota_odb10
+> (n = 255) at every pipeline stage and contains no stramenopiles run. The
+> figure has no source.
 
 The parental strain #4 was characterised by Illumina short-read whole-genome
 resequencing (BioTo, Republic of Korea, March 2024; NovaSeq platform, TruSeq
@@ -164,6 +168,52 @@ model]`.
 | **BUSCO 91.4%** | `BUSCO_results.txt` | **is Complete+Fragmented; Complete alone is 88.6%** |
 | **BUSCO 96.1% stramenopiles_odb12** | — | **no source file found** |
 | DESeq2 fold changes | recomputed from `normalized_counts.tsv` | agree within 0.3 log2 |
+
+## §2.10 describes a different pipeline from the one that was run
+
+The SKKU analysis deck (`kribb.pptx`, 36 slides) documents the actual workflow.
+It differs from the manuscript in ways that go beyond detail, and §2.10 needs
+rewriting against it rather than patching.
+
+| Stage | SKKU deck | Manuscript §2.10 |
+|---|---|---|
+| Contamination screen | hifiasm → Funannotate → blastp top match; scaffolds 40, 42 and 44 checked individually, no fungal, bacterial or viral signal | **not mentioned** |
+| Assembly | hifiasm, Flye, NextDenovo compared by BUSCO | hifiasm, Flye, MaSuRCA, NextDenovo |
+| Polishing | — | NextPolish2 |
+| **Scaffolding** | **Rascaf → LR_gapcloser** | **not mentioned** |
+| Genome size | Jellyfish → GenomeScope, on both Illumina and PacBio reads | not mentioned |
+| Telomeres | tidk — 14 scaffolds with signal both sides, 14 one side, 6 none | not mentioned |
+| Repeats | **earlGrey** | not mentioned |
+| Gene prediction | **BRAKER3, RNA mode** → blastp top match | **BRAKER2/AUGUSTUS** |
+| Functional annotation | eggNOG (`-m diamond`); 49.17% annotated | not mentioned |
+| Phylogeny | blastN (NCBI, E ≤ 1e-5) → iqtree2; 192 sequences retained | not mentioned |
+| Coverage audit | bowtie2 / bwa → mosdepth, for double-depth scaffolds | not mentioned |
+| Synteny | mummer (nucmer, show-coords) → circos, against *Schizochytrium* sp. TIO01 and *Aurantiochytrium* sp. 9LR | not mentioned |
+
+Two of these matter beyond completeness:
+
+**Scaffolding is missing.** The manuscript reports "34 scaffolds" but describes
+only assembly and polishing. Rascaf and LR_gapcloser are what produced
+scaffolds, and omitting them makes the assembly irreproducible.
+
+**BRAKER2 versus BRAKER3.** The deck says BRAKER3 in RNA mode, preceded by
+earlGrey repeat analysis. These are different tools with different inputs —
+BRAKER3 in RNA mode uses the RNA-seq data, which also explains the CDS-only
+output. Citing BRAKER2 is a misattribution.
+
+Also worth noting: the deck's BUSCO figures are stage-dependent — 85.5%
+complete at the assembly stage (which is the 85.5% in Table 2), rising to
+90.2–90.6% after scaffolding and gene prediction. The manuscript's text and
+table figures come from different stages without saying so.
+
+## Relevant to §2.1 as well
+
+The same folder holds `HS6_18S_v4.fasta_aln.fasta.treefile_simple_Modified.pdf`,
+an 18S phylogenetic tree, and the deck cites a type-species reference
+(doi:10.3390/microorganisms11112714) under its phylogeny section. That is
+exactly the evidence needed to settle the *Schizochytrium* versus
+*Aurantiochytrium* question left open in §2.1 — the synteny comparisons were run
+against one of each.
 
 ## Still open
 
