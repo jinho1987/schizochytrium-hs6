@@ -284,6 +284,9 @@ and instead indicates a regulatory change acting in trans.
 
 # Consolidated list of what is still open
 
+The SKKU items are drafted as a sendable query in
+`QUERY_SKKU_genome_pipeline.md` (1 Dec 2026).
+
 **From the sequencing provider (quote project TBD230999):**
 1. SMRT Link version used for CCS calling
 2. Confirmation of the DNA extraction kit, if the CTAB protocol differed
@@ -315,7 +318,15 @@ and instead indicates a regulatory change acting in trans.
 
 **From the RNA-seq provider:**
 13. RNA extraction method and RNA integrity values
-14. STREME version, background model, promoter window and gene sets
+
+**Provenance — source unknown:**
+14. **The STREME promoter-motif result has no retrievable source.** No
+    STREME or motif output exists under the RNA-seq analysis tree or the
+    manuscript folders, and the SKKU deck contains none of STREME, MEME,
+    motif, promoter, MCAT or alkane on any slide. The *P* = 3.2 × 10⁻⁷
+    figure in Section 3.4 therefore rests on nothing on hand. Question 11
+    of the SKKU query asks whether they ran it; if not, the analysis must
+    be rerun or the claim removed (checked 1 Dec 2026)
 
 **Internal decisions:**
 15. Authorship and CRediT for the genome analysis (Ji-San Ha, SKKU)
