@@ -5,10 +5,6 @@ and the §3.4 draft. Every figure is checked against a named source; the audit
 table is at the end. Unresolved items are `[bracketed]` and collected in one
 list so they can be closed in a single pass.
 
-**Two corrections carried in from earlier today**, both now applied throughout:
-the DGAT claim holds via g7896, and the MYB counts are 8 of 43 for the family
-and 4 of 17 for MYB3R specifically.
-
 ---
 
 # METHODS
@@ -24,7 +20,10 @@ sequenced on a PacBio SMRT platform; CCS processing yielded 399,943 HiFi reads
 (≥ Q20) totalling 2.60 Gb at a mean read length of 7,082 bp, approximately
 42-fold coverage of the final assembly `[SMRT Link version]`. A paired-end
 Illumina library was prepared from the same DNA with the TruSeq Nano DNA Sample
-Prep Kit and sequenced to 36,524,854 reads (5.52 Gb; 92.9% of bases ≥ Q30).
+Prep Kit and sequenced to 36,524,854 reads (5.52 Gb; 92.9% of bases ≥ Q30)
+`[state what these short reads were used for. They are the only short-read
+data for HS6 and would be the input to any short-read polishing step, so
+this is the same question as the NextPolish2 item below.]`.
 
 Genome size and heterozygosity were estimated from reads alone, independently of
 any assembly, by two analyses that agreed closely. The sequencing provider
@@ -37,7 +36,7 @@ Self-synteny and whole-genome-duplication analyses detected no duplicated signal
 The genome is therefore effectively homozygous, which is the basis for the
 haploid variant model used in Section 2.11.
 
-A preliminary assembly and annotation were produced by the sequencing provider
+An earlier assembly and annotation were produced by the sequencing provider
 (Canu v2.2 with five rounds of Pilon v1.22 polishing; repeats masked with
 RepeatModeler and RepeatMasker against RepBase 20150807; genes predicted with
 BRAKER2/AUGUSTUS guided by published *Schizochytrium* proteins). That assembly
@@ -45,7 +44,7 @@ was superseded and is not the one analysed here; all genome results reported in
 this work derive from the assembly described below.
 
 Before the final assembly, the data were screened for contaminating sequence. A
-preliminary hifiasm assembly was gene-modelled with Funannotate and the
+screening hifiasm assembly was gene-modelled with Funannotate and the
 predicted proteins assigned taxonomically by top blastp match. Three scaffolds
 with few annotated proteins were then examined individually: scaffold 42 carried
 a single protein, assigned to Viridiplantae, while scaffolds 40 and 44 carried a
@@ -69,18 +68,20 @@ strand-specific mRNA library sequenced alongside the genome (TruSeq Stranded
 mRNA Sample Prep Kit, project TBD230999 order 18593; 8.36 Gb) and independent of
 the differential-expression libraries described in Section 2.12 `[confirm]`.
 This gave 16,088 genes in a CDS-only annotation without untranslated regions;
-transcript models were resolved by top blastp match. Completeness of the annotated assembly was assessed with BUSCO v5.7.0
-against eukaryota_odb10 at 90.2–90.6% complete and approximately 92.6% complete
-or fragmented `[a separate BUSCO output for this assembly records 226 complete
-(88.6%), 7 fragmented and 22 missing; confirm which run corresponds to the
-deposited assembly]`. Functional categories were assigned with eggNOG-mapper
+transcript models were resolved by top blastp match. Completeness of the
+annotated assembly was assessed with BUSCO v5.7.0 against eukaryota_odb10
+`[one value is needed here. The deck reports 90.2–90.6% complete and about
+92.6% complete or fragmented, but a single assembly gives a single number, and
+BUSCO_results.txt instead records 226 complete (88.6%), 7 fragmented and 22
+missing. Identify the run corresponding to the deposited assembly and quote
+that run alone.]`. Functional categories were assigned with eggNOG-mapper
 (`-m diamond`), which annotated 49.2% of predicted proteins.
 
 The parental strain, *Schizochytrium* sp. #4 (designated HS4 in the deposited
 sequence data), was characterised by Illumina short-read whole-genome
 resequencing (BioTo, Republic of Korea, March 2024; NovaSeq, TruSeq Nano DNA),
 giving 49,508,542 reads of mean length 151 bp (7.48 Gb, 121.5-fold coverage).
-`[Short-read assemblies of the parent were also generated during preliminary
+`[Short-read assemblies of the parent were also generated during exploratory
 analysis (RGAAT, SPAdes); state whether these were used.]` All parent-to-mutant
 comparisons reported here were made against the HS6 assembly as reference.
 
@@ -90,7 +91,7 @@ Two complementary variant analyses were performed. First, parental reads were
 used to construct a consensus genome against the HS6 reference with bcftools,
 which was then compared feature by feature against the HS6 assembly using a
 custom parser of the annotation, under permissive and strict filtering
-stringencies `[state the filter settings; the preliminary analysis used bcftools
+stringencies `[state the filter settings; the earlier in-house scan used bcftools
 mpileup -Q 30 -q 30 with biallelic-SNP, MAF and depth filters]`. This scan
 reports per-gene counts of differing positions in coding sequences, introns and
 intergenic regions together with the implied amino acid consequences, but does
@@ -124,8 +125,6 @@ reference]` under default parameters and comparing minimum free energies and
 predicted secondary structures.
 
 ## 2.12. RNA sequencing and differential expression analysis
-
-*Unchanged from the current draft apart from the two marked clarifications.*
 
 WT and HS6 cultures were sampled at 20, 44 and 68 h of fermentation under batch
 cultivation (Section 2.4), giving six libraries, one per strain and time point.
@@ -195,7 +194,8 @@ model]`.
 HS6 was assembled from PacBio HiFi reads into 34 scaffolds spanning 61.63 Mb
 with 45.1% GC content and an N50 of 2.08 Mb, and 16,088 protein-coding genes
 were predicted. Completeness against the eukaryota_odb10 BUSCO lineage was
-90.2–90.6%, comparable to published thraustochytrid assemblies (Table 2), and
+90.2–90.6% `[replace with the single value for the deposited assembly]`,
+comparable to published thraustochytrid assemblies (Table 2), and
 telomere-like repeats were present at both ends of 14 of the 34 scaffolds and at
 one end of a further 14, indicating that a substantial part of the assembly is
 chromosome-scale. Two independent *k*-mer analyses of the sequencing reads — one
@@ -222,7 +222,10 @@ that is itself up-regulated in HS6 (log2 fold change +0.76, adjusted *P* = 0.033
 and is the only one of the five clean single-nucleotide variants that is a C→T
 transition in the parent-to-mutant direction, matching the EMS signature; the
 remaining four are transversions, more consistent with pre-existing strain
-polymorphism. The variant does not, however, appear to act through RNA
+polymorphism. Five variants are far too few to test for a mutational
+signature, however, and one matching transition is not evidence of
+enrichment; an EMS origin for this variant is therefore possible but
+unproven. The variant does not appear to act through RNA
 structure: folding the pre-mRNA with and without the substitution gave minimum
 free energies of −493.1 and −491.3 kcal/mol, a difference of 0.4% with no change
 in predicted secondary structure. The gene has no SwissProt homolog and its
@@ -244,8 +247,9 @@ direction at all three time points (Fig. 7d), although they differ in the
 strength of their support. The clearest is a broad reduction in cytoskeletal
 expression: actin and multiple myosin paralogs moved down together, and Gene
 Ontology enrichment among down-regulated genes was dominated by actin filament
-binding (30 of 291 genes, adjusted *P* = 1.7 × 10⁻¹³), the strongest signal in
-the dataset. Second, lipid metabolism shifted from turnover toward synthesis.
+binding (30 of the 291 down-regulated genes that carry a Gene Ontology
+annotation, against a background of 6,784 annotated genes; adjusted
+*P* = 1.7 × 10⁻¹³), the strongest signal in the dataset. Second, lipid metabolism shifted from turnover toward synthesis.
 The DHA-producing polyketide synthase Pks13 (g15357) was up-regulated, while the
 principal lipid-mobilising enzymes — triacylglycerol lipase SDP1 (g8236),
 diacylglycerol lipase-α (g11722) and a lipid droplet-associated hydrolase
@@ -290,27 +294,36 @@ and instead indicates a regulatory change acting in trans.
    pipeline records no polishing step
 5. Versions for Rascaf, LR_gapcloser, tidk, earlGrey, Delly, mosdepth, MUMmer,
    Circos and RNAfold
-6. Which BUSCO run corresponds to the deposited assembly (90.2–90.6% complete, or
-   the 226/255 = 88.6% in `BUSCO_results.txt`)
+6. Which BUSCO run corresponds to the deposited assembly, and its single
+   value — the deck gives a range (90.2–90.6% complete) where one assembly
+   should give one number, and `BUSCO_results.txt` gives 226/255 = 88.6%
 7. Whether a BUSCO run against `stramenopiles_odb10` on the final assembly can be
    added — the provider's 95.0% complete figure applies to the superseded Canu
    assembly and cannot be used
 8. The second structural-variant detection method
 9. Filter settings for the consensus-comparison scan
 10. Whether the parental RGAAT and SPAdes assemblies were used
-10a. **Which RNA library fed BRAKER3** — the deck's trimming table lists an
+11. **Which RNA library fed BRAKER3** — the deck's trimming table lists an
     mRNA pair totalling ~7.9 Gb, matching the TruSeq Stranded mRNA sample from
     TBD230999 (order 18593, 8.36 Gb) rather than the six Lexogen CORALL
     libraries used for differential expression. Confirm, because it determines
     whether the annotation is independent of the expression analysis
+12. **What the HS6 Illumina short reads were used for** — 36,524,854 reads
+    (5.52 Gb) are reported in Section 2.10 but used nowhere downstream, since
+    the assembly is HiFi-only. They are the only short-read data for HS6, so
+    they would be the input to any polishing step. Answer with item 4
 
 **From the RNA-seq provider:**
-11. RNA extraction method and RNA integrity values
-12. STREME version, background model, promoter window and gene sets
+13. RNA extraction method and RNA integrity values
+14. STREME version, background model, promoter window and gene sets
 
 **Internal decisions:**
-13. Strain naming — the analyses use **HS4**, the manuscript uses **#4**
-14. Authorship and CRediT for the genome analysis (Ji-San Ha, SKKU)
+15. Authorship and CRediT for the genome analysis (Ji-San Ha, SKKU)
+
+**Decided:**
+- Strain naming — the manuscript uses *Schizochytrium* sp. #4 throughout, and
+  Section 2.10 states once that it is designated HS4 in the deposited
+  sequence data (settled 1 Dec 2026)
 
 # Audit — source for every figure
 
@@ -318,6 +331,9 @@ and instead indicates a regulatory change acting in trans.
 |---|---|---|
 | 34 scaffolds, 61,634,212 bp, N50 2.08 Mb, 45.1% GC, 0 Ns | computed from `HS6_scaf.fasta` | confirmed |
 | 16,088 genes | `braker.gtf`, counted | confirmed |
+| `braker.gtf` exons coincident with CDS (30,786 each, identical coordinates) | computed from `braker.gtf` | confirmed — validates featureCounts `-t exon` |
+| BUSCO 226/255 complete (88.6%), 7 fragmented, 22 missing | `BUSCO_results.txt` | confirmed — which assembly is unclear |
+| GO background 6,784 annotated; 291 annotated down-regulated | `GO_enrichment_down_in_HS6.tsv` | confirmed |
 | 6,999 of 16,088 SwissProt hits (43.5%) | `hs6_swissprot_hits.tsv` | confirmed |
 | 13,529 tested, 3,410 untested | DE / counts / per-timepoint tables | confirmed, identical IDs |
 | 1,223 DE (398 up, 825 down); 872 at |log2FC| > 1 | DE table | confirmed |
