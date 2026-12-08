@@ -1,5 +1,7 @@
 # Endogenous promoters for *Schizochytrium* sp. HS6 and strain #4
 
+*[한국어 요약 / Korean](ko/) — 번역본이며, 수치가 다를 경우 이 영문 페이지가 기준입니다.*
+
 Candidate promoters for driving gene expression in HS6 and in its parental
 strain #4, derived from six RNA-seq libraries and anchored on transcription
 start sites estimated from read coverage.
@@ -182,7 +184,7 @@ transcript 5' boundary estimated from coverage:
    introns, which are common here.
 
 Promoter sequence is then taken immediately 5' of the estimate, truncated at the
-neighbouring gene, up to 1,500 bp. Code in [`code/`](code/).
+neighbouring gene, up to 1,500 bp. Code in [`code/`](https://github.com/jinho1987/schizochytrium-hs6/tree/main/promoters/code).
 
 ## How robust the estimates are
 
@@ -244,13 +246,14 @@ minimal functional length, which expression data alone cannot give.
 | `key_promoters_promUTR_genomic.fasta` | trimmed promoter + genomic 5'UTR (38 records) |
 | `key_promoters_promUTR_spliced.fasta` | trimmed promoter + spliced 5'UTR (38 records) |
 | `promoter_variants_summary.tsv` | per-gene trim basis, space given up, variant lengths |
-| `ORDER_SHEET_round1.md` | the first round written up for ordering (served as `.html`) |
+| `ORDER_SHEET_round1.md` | the first round written up for ordering |
 | `order_sheet_round1.tsv` | per-part lengths, GC, per-enzyme site counts, risks |
 | `order_sheet_round1_primers.tsv` | primers with tails, Tm and GC |
 | `order_sheet_round1_synthesis.fasta` | synthesis-ready fragments, overhangs attached (23) |
-| `RUNFREE_VARIANTS.md` | homopolymer workarounds (served as `.html`) |
+| `RUNFREE_VARIANTS.md` | homopolymer workarounds |
 | `runfree_variants.tsv` | those variants, with what each gives up |
 | `runfree_variants_synthesis.fasta` | those variants, overhangs attached (12) |
+| `ko/` | Korean translation of this page, the order sheet and the workarounds |
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
 | `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
