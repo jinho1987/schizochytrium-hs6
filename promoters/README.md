@@ -27,14 +27,47 @@ late-inducible — of which **34 carry no reliability flag**.
 
 ### Strongest constitutive candidates
 
-| gene | product | mean TPM | CV | promoter bp |
-|---|---|---|---|---|
-| g1020 | peptidyl-prolyl cis-trans isomerase | 2759 | 0.086 | 1500 |
-| g5973 | cytochrome *c* oxidase subunit 6b-3 | 2087 | 0.115 | 1500 |
-| g35 | ubiquitin-conjugating enzyme E2, 17 kDa | 1846 | 0.103 | 1500 |
-| g227 | elongation factor 2 | 1605 | 0.110 | 1500 |
-| g7001 | large ribosomal subunit protein P1 | 1144 | 0.081 | 1500 |
-| g3711 | large ribosomal subunit protein eL28 | 1055 | 0.067 | 1388 |
+| gene | product | mean TPM | CV | promoter bp | upstream neighbour | type IIS |
+|---|---|---|---|---|---|---|
+| g1020 | peptidyl-prolyl cis-trans isomerase | 2759 | 0.086 | 1500 | divergent | 0 |
+| g5973 | cytochrome *c* oxidase subunit 6b-3 | 2087 | 0.115 | 1500 | tandem | 1 |
+| g35 | ubiquitin-conjugating enzyme E2, 17 kDa | 1846 | 0.103 | 1500 | tandem | 4 |
+| g227 | elongation factor 2 | 1605 | 0.110 | 1500 | tandem | 2 |
+| g7001 | large ribosomal subunit protein P1 | 1144 | 0.081 | 1500 | divergent | 2 |
+| g3711 | large ribosomal subunit protein eL28 | 1055 | 0.067 | 1388 | divergent | 0 |
+
+### Promoter geometry: read the `upstream_neighbour` column before cloning
+
+`perf_score` ranks expression only. It says nothing about what else is in the
+region you would amplify, and that is a separate question:
+
+- **tandem** — the upstream neighbour points the same way, so the region in
+  front of the gene is that neighbour's 3' end. The promoter is this gene's
+  alone and drives transcription in one direction.
+- **divergent** — the upstream neighbour is head-to-head on the opposite strand.
+  The intergenic region then carries **both** promoters and may act
+  bidirectionally, so a construct can produce an antisense transcript as well as
+  the intended one.
+
+Divergent is not a defect; a bidirectional region is useful for driving two
+genes from one fragment. But for a clean single-direction construct, prefer
+tandem. Of the 34 unflagged candidates, 18 are tandem (15 constitutive, 3
+inducible), so there is no shortage of unidirectional options — the
+highest-expressing ones simply happen to be divergent.
+
+Best unidirectional constitutive promoters:
+
+| gene | product | mean TPM | floor TPM | CV | promoter bp | type IIS |
+|---|---|---|---|---|---|---|
+| g5973 | cytochrome *c* oxidase subunit 6b-3 | 2087 | 1844 | 0.115 | 1500 | 1 |
+| g227 | elongation factor 2 | 1605 | 1348 | 0.110 | 1500 | 2 |
+| g35 | ubiquitin-conjugating enzyme E2 | 1846 | 1636 | 0.103 | 1500 | 4 |
+| g7110 | large ribosomal subunit protein uL6 | 774 | 709 | **0.074** | 1500 | **0** |
+| g14250 | large ribosomal subunit protein eL27 | 757 | 655 | 0.115 | 1500 | **0** |
+
+`g7110` is worth noting: tandem, the tightest CV of the unidirectional set, a
+full 1.5 kb available and no type IIS sites to domesticate, at the cost of
+roughly a third of g5973's expression.
 
 ### Late-inducible candidates
 

@@ -61,7 +61,8 @@ sel = pd.DataFrame(picked + [r for _, r in ind.iterrows()])
 cols = ["gene_id", "kind", "protein", "family", "mean_TPM", "min_TPM_all6", "CV_all6",
         "max_abs_log2_strain_diff", "log2_68h_vs_20h", "strand", "est_TSS_coord",
         "est_5UTR_len_bp", "5UTR_introns", "space_upstream_of_TSS_bp",
-        "recommended_promoter_bp", "type_IIS_sites", "perf_score", "flags"]
+        "recommended_promoter_bp", "upstream_neighbour", "unidirectional",
+        "type_IIS_sites", "perf_score", "flags"]
 sel = sel[cols]
 sel.to_csv(O + "cloning_round1_proposed%s.tsv" % SUF, sep="\t", index=False)
 
@@ -70,6 +71,10 @@ print("reliable with >=1000 bp space: %d constitutive, %d late-inducible"
       % (len(con), len(ind)))
 print("proposed round: %d promoters\n" % len(sel))
 print(sel[["gene_id", "kind", "protein", "mean_TPM", "min_TPM_all6", "CV_all6",
-           "max_abs_log2_strain_diff", "recommended_promoter_bp", "type_IIS_sites"]]
-      .to_string(index=False))
-print("\nwrote " + O + "cloning_round1_proposed_3libs.tsv")
+           "max_abs_log2_strain_diff", "recommended_promoter_bp", "upstream_neighbour",
+           "type_IIS_sites"]].to_string(index=False))
+nt = (sel.upstream_neighbour == "tandem").sum()
+print("\nunidirectional (tandem upstream neighbour): %d of %d; the other %d are divergent,"
+      % (nt, len(sel), len(sel) - nt))
+print("so their upstream region carries the neighbour's promoter as well and may act both ways.")
+print("\nwrote " + O + "cloning_round1_proposed%s.tsv" % SUF)

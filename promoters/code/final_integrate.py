@@ -74,7 +74,12 @@ for g, r in k.iterrows():
     rec = min(avail, 1500)  # performance first: allow up to 1.5 kb of native sequence; shorter versions are tested as a truncation series, not assumed
     res.append({"gene_id": g, "kind": r["kind"], "protein": r["swissprot_hit"], "mean_TPM": r["mean_TPM"], "CV_all6": r["CV_all6"], "max_abs_log2_strain_diff": r["max_abs_log2_strain_diff"],
                 "strand": st, "est_TSS_coord": tss, "est_5UTR_len_bp": r["est_5UTR_len_bp"], "5UTR_introns": r["n_5UTR_introns_bridged"], "space_upstream_of_TSS_bp": avail,
-                "recommended_promoter_bp": rec, "flags": ";".join(flags), "reliable": len(flags) == 0 or flags == ["5UTR_intron_bridged"]})
+                "recommended_promoter_bp": rec, "upstream_neighbour": r.get("upstream_neighbour"),
+                # divergent = upstream neighbour is head-to-head, so the region carries that gene's
+                # promoter too and may act bidirectionally; tandem = the region is this gene's alone.
+                # Deliberately NOT part of perf_score, which ranks expression only.
+                "unidirectional": r.get("upstream_neighbour") == "tandem",
+                "flags": ";".join(flags), "reliable": len(flags) == 0 or flags == ["5UTR_intron_bridged"]})
     for n_ in out:
         p = reg(n_)
         if len(p) >= min(n_, 300): out[n_].append(f">{g}|{r['swissprot_hit']}|{len(p)}bp_upstream_of_est_TSS({s}:{tss}{st})\n{p}\n")
