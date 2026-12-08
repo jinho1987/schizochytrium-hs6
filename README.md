@@ -32,6 +32,7 @@ needs no build step; open it directly or serve it with GitHub Pages.
 | `analysis_1129/carbon_balance.csv` | fed-batch carbon balance on both harvest bases |
 | `analysis_1129/DRAFT_recovery_subsection.md` | manuscript text drafted from the above |
 | `analysis_1129/HS6_figures_for_Prism.xlsx` | every figure panel collated for GraphPad Prism, 30 sheets, all values validated against the manuscript |
+| [`promoters/`](promoters/) | endogenous promoter candidates for HS6 and #4: 56 key genes anchored on RNA-seq transcript start estimates, sequences in three length tiers, and a proposed 12-promoter cloning round — see [`promoters/README.md`](promoters/README.md) |
 
 ## What is deliberately not here
 

@@ -1,0 +1,57 @@
+gene_id	kind	swissprot_hit	mean_TPM	min_TPM_all6	CV_all6	max_abs_log2_strain_diff	log2_68h_vs_20h	usable_bp	upstream_neighbour	length_tier	clean_sequence	type_IIS_sites	promoter_region	strength_rank_score
+g9469	constitutive_both_strains	Histone H3	3027.4	2555.0	0.091	0.26	0.07	7218	divergent	B_usable_with_caveats	True	0	Scaffolds_25:530665-532664(+)	3.095
+g14332	constitutive_both_strains	Cytochrome c	2987.8	2697.3	0.094	0.37	0.03	0	tandem		True	0	Scaffolds_4:2781713-2781741(+)	3.058
+g1020	constitutive_both_strains	Peptidyl-prolyl cis-trans isomerase	2759.3	2409.3	0.086	0.38	-0.07	6094	divergent	B_usable_with_caveats	True	0	Scaffolds_10:731448-733447(-)	3.02
+g827	constitutive_both_strains	ATPase 4, plasma membrane-type	2523.2	2117.5	0.107	0.22	-0.32	4786	tandem	B_usable_with_caveats	False	1	Scaffolds_1:1329380-1331379(+)	3.002
+g5973	constitutive_both_strains	Cytochrome c oxidase subunit 6b-3	2087.1	1844.4	0.115	0.31	0.3	2164	tandem	B_usable_with_caveats	False	1	Scaffolds_19:2217223-2219222(+)	2.881
+g35	constitutive_both_strains	Ubiquitin-conjugating enzyme E2-17 kDa	1845.6	1636.0	0.103	0.3	0.02	4126	tandem	A_compact_ready	True	4	Scaffolds_0:219025-221024(+)	2.858
+g227	constitutive_both_strains	Elongation factor 2	1605.2	1348.1	0.11	0.19	0.34	1954	tandem	A_compact_ready	True	2	Scaffolds_0:928997-930996(+)	2.815
+g2766	constitutive_both_strains	Mitochondrial phosphate carrier protein	2500.9	1950.2	0.167	0.3	0.54	6326	divergent	B_usable_with_caveats	False	0	Scaffolds_15:624842-626841(+)	2.806
+g7001	constitutive_both_strains	Large ribosomal subunit protein P1	1144.2	1055.2	0.081	0.23	-0.18	3836	divergent	B_usable_with_caveats	True	2	Scaffolds_20:2103236-2105235(-)	2.746
+g3711	constitutive_both_strains	Large ribosomal subunit protein eL28	1054.6	962.1	0.067	0.25	0.03	1434	divergent	B_usable_with_caveats	True	0	Scaffolds_16:1240447-1241880(+)	2.724
+g10324	constitutive_both_strains	ATP-dependent dethiobiotin synthetase BioD	1872.7	1576.0	0.15	0.41	0.41	6976	divergent	B_usable_with_caveats	False	0	Scaffolds_27:176295-178294(-)	2.693
+g10972	constitutive_both_strains	Legumain	1112.7	962.3	0.09	0.3	-0.06	1525	divergent	B_usable_with_caveats	True	1	Scaffolds_29:1414894-1416418(+)	2.653
+g9516	constitutive_both_strains	14-3-3 protein homolog	1178.0	1054.4	0.093	0.38	0.16	5598	tandem	A_compact_ready	True	3	Scaffolds_25:720224-722223(-)	2.647
+g8769	constitutive_both_strains	Small ribosomal subunit protein eS24z	582.6	552.0	0.032	0.1	0.07	1211	tandem		True	3	Scaffolds_23:1758943-1760403(-)	2.628
+g7486	constitutive_both_strains	Eukaryotic translation initiation factor 5A-4	1014.7	911.9	0.087	0.35	0.05	4391	tandem	A_compact_ready	True	2	Scaffolds_21:1677219-1679218(-)	2.611
+g10990	constitutive_both_strains	Ubiquitin-ribosomal protein eS31 fusion protein	906.3	846.6	0.082	0.31	0.13	1219	tandem		True	3	Scaffolds_29:1512759-1514227(-)	2.609
+g11466	constitutive_both_strains	Transmembrane 9 superfamily member 9	1347.9	1100.0	0.135	0.35	-0.19	6847	divergent	B_usable_with_caveats	False	1	Scaffolds_3:30023-32022(+)	2.596
+g14039	constitutive_both_strains	Ras-related protein RABE1d	902.9	762.4	0.104	0.16	0.34	8361	divergent		False	1	Scaffolds_4:1696539-1698538(+)	2.594
+g2400	constitutive_both_strains	S-adenosylmethionine synthase 1	1053.0	894.7	0.1	0.34	0.2	6396	divergent	B_usable_with_caveats	True	1	Scaffolds_14:1175026-1177025(-)	2.582
+g4716	constitutive_both_strains	GDP-mannose 3,5-epimerase	809.5	697.7	0.081	0.21	0.1	4925	tandem		True	0	Scaffolds_18:1744702-1746701(-)	2.577
+g7110	constitutive_both_strains	Large ribosomal subunit protein uL6	774.0	708.5	0.074	0.26	-0.01	1618	tandem		False	0	Scaffolds_21:291844-293711(+)	2.572
+g9184	constitutive_both_strains	Large ribosomal subunit protein eL20w	884.3	795.5	0.082	0.34	0.02	276	divergent		True	0	Scaffolds_24:1329317-1329592(-)	2.567
+g13101	constitutive_both_strains	Large ribosomal subunit protein eL29	1086.2	876.3	0.123	0.33	-0.33	645	divergent	B_usable_with_caveats	True	0	Scaffolds_33:1108518-1109162(+)	2.532
+g1332	constitutive_both_strains	Cytochrome c oxidase subunit 4, mitochondrial	1084.2	910.7	0.119	0.45	0.21	2738	tandem	B_usable_with_caveats	False	5	Scaffolds_11:189226-191225(+)	2.496
+g10764	constitutive_both_strains	Rho-related protein rac1B	866.9	786.7	0.101	0.4	-0.05	1031	tandem		True	1	Scaffolds_29:615194-616474(-)	2.494
+g2695	constitutive_both_strains	Small ubiquitin-related modifier 4	1017.5	859.5	0.124	0.41	-0.23	1469	tandem	A_compact_ready	True	1	Scaffolds_15:409594-411312(+)	2.481
+g10839	constitutive_both_strains	Adenosylhomocysteinase	818.5	712.4	0.091	0.38	0.07	537	divergent		True	0	Scaffolds_29:898026-898562(-)	2.481
+g4481	constitutive_both_strains	Autophagy-related protein 8	1387.4	1073.8	0.194	0.33	0.33	1929	tandem	B_usable_with_caveats	False	2	Scaffolds_18:891549-893548(+)	2.478
+g5470	constitutive_both_strains	Translationally-controlled tumor protein homolog	1085.9	882.4	0.156	0.36	0.39	393	tandem	B_usable_with_caveats	True	0	Scaffolds_19:555357-555999(-)	2.454
+g278	constitutive_both_strains	GTP-binding nuclear protein GSP1/Ran	806.3	685.3	0.119	0.33	-0.22	0	tandem		True	0	Scaffolds_0:1127880-1127932(-)	2.433
+g14250	constitutive_both_strains	Large ribosomal subunit protein eL27	757.2	655.3	0.115	0.32	0.27	1787	tandem		True	0	Scaffolds_4:2476148-2478147(+)	2.426
+g6082	constitutive_both_strains	Small ribosomal subunit protein uS4y	715.3	618.2	0.096	0.38	-0.02	377	divergent		True	0	Scaffolds_2:186212-186588(-)	2.409
+g12259	constitutive_both_strains	Sphingolipid C9-methyltransferase	597.5	525.5	0.119	0.16	-0.33	7060	divergent		True	1	Scaffolds_31:264905-266904(-)	2.403
+g1954	constitutive_both_strains	Large ribosomal subunit protein uL29	800.5	679.4	0.121	0.38	0.24	1052	divergent		True	1	Scaffolds_13:749525-750576(+)	2.4
+g1554	constitutive_both_strains	Fatty acid elongase 3	735.0	623.3	0.171	0.11	-0.47	862	tandem		False	1	Scaffolds_11:1078293-1079404(-)	2.398
+g7736	constitutive_both_strains	Histone H2A	870.5	735.2	0.131	0.43	-0.23	1254	divergent		True	0	Scaffolds_21:2749032-2750285(-)	2.389
+g16053	constitutive_both_strains	Prohibitin-1	762.1	662.1	0.128	0.39	0.13	3148	tandem		False	0	Scaffolds_9:774839-776838(+)	2.37
+g10493	constitutive_both_strains	Mitochondrial import inner membrane translocase subunit TIM8	642.1	542.7	0.088	0.38	-0.01	2033	tandem		False	2	Scaffolds_28:605254-607253(-)	2.369
+g3309	constitutive_both_strains	Cytochrome b-c1 complex subunit 6-1, mitochondrial	580.3	512.2	0.105	0.33	0.27	933	divergent		False	1	Scaffolds_15:2810340-2811272(+)	2.334
+g4866	constitutive_both_strains	Large ribosomal subunit protein eL13	631.9	536.5	0.119	0.33	0.22	950	divergent		False	2	Scaffolds_18:2277474-2278423(+)	2.327
+g7023	constitutive_both_strains	Large ribosomal subunit protein eL21B	591.5	500.5	0.099	0.44	-0.05	2159	tandem		True	2	Scaffolds_20:2187377-2189376(+)	2.281
+g5995	constitutive_both_strains	Large ribosomal subunit protein uL23	714.1	580.6	0.123	0.48	-0.02	650	divergent		True	2	Scaffolds_19:2313305-2313954(-)	2.278
+g11415	constitutive_both_strains	NADH dehydrogenase [ubiquinone] iron-sulfur protein 8-B, mitochondrial	588.9	502.7	0.112	0.4	-0.0	4214	tandem		False	3	Scaffolds_29:3040402-3042401(+)	2.277
+g3665	constitutive_both_strains	ATP synthase subunit 5, mitochondrial	906.2	677.6	0.171	0.43	0.4	791	divergent		False	0	Scaffolds_16:1091420-1092210(+)	2.274
+g7480	constitutive_both_strains	Isocitrate dehydrogenase [NAD(+)] 1, mitochondrial	840.4	643.3	0.166	0.41	0.5	5882	tandem		False	1	Scaffolds_21:1651356-1653355(+)	2.271
+g140	constitutive_both_strains	Histone H4 variant TH011	617.3	502.9	0.149	0.28	-0.36	3439	divergent		True	2	Scaffolds_0:591850-593849(-)	2.263
+g8481	constitutive_both_strains	Small ribosomal subunit protein eS6	693.2	587.8	0.154	0.43	0.39	1545	tandem		True	3	Scaffolds_23:535944-537738(+)	2.246
+g7563	constitutive_both_strains	Cytochrome c1 1, heme protein, mitochondrial	802.4	589.6	0.176	0.35	0.54	2556	tandem		False	0	Scaffolds_21:1999692-2001691(+)	2.244
+g13935	constitutive_both_strains	ATP-dependent RNA helicase eIF4A	594.1	504.5	0.128	0.41	0.27	143	divergent		True	0	Scaffolds_4:1324165-1324307(-)	2.242
+g13297	constitutive_both_strains	Elongation factor 1-beta	700.9	557.9	0.186	0.5	0.36	2822	divergent		False	1	Scaffolds_33:1866046-1868045(+)	2.125
+g1827	late_inducible_both_strains	Probable dual specificity protein phosphatase DDB_G0269404	928.8	172.8	0.591	0.45	2.9	2829	divergent	B_usable_with_caveats	True	3	Scaffolds_13:299735-301734(-)	0.831
+g4898	late_inducible_both_strains	Oxidoreductase NAD-binding domain-containing protein 1	733.8	133.9	0.622	0.7	2.88	3293	divergent	B_usable_with_caveats	False	2	Scaffolds_18:2391653-2393652(+)	0.533
+g11838	late_inducible_both_strains		291.6	59.7	0.6	0.78	2.7	10478	tandem	B_usable_with_caveats	False	2	Scaffolds_3:1360332-1362331(+)	0.186
+g7377	late_inducible_both_strains	Sulfotransferase ssu-1	138.6	36.6	0.625	0.54	2.52	879	tandem	A_compact_ready	True	1	Scaffolds_21:1272365-1273493(+)	0.043
+g11249	late_inducible_both_strains	Sulfide dehydrogenase [flavocytochrome c] flavoprotein chain	120.1	26.5	0.596	0.7	2.67	2960	tandem	B_usable_with_caveats	False	0	Scaffolds_29:2458050-2460049(+)	-0.119
+g10467	late_inducible_both_strains	Carnitine monooxygenase oxygenase subunit	101.8	14.0	0.562	1.2	2.49	2417	tandem	B_usable_with_caveats	False	0	Scaffolds_28:499163-501162(+)	-0.578

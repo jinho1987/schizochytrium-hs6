@@ -1,0 +1,27 @@
+Adapter-trim test: WT_44 + MT_44, trimmed vs untrimmed, same two libraries.
+
+genes compared              : 219
+identical 5'UTR call        : 114 (52%)
+median |diff|               : 0 bp
+mean |diff|                 : 6.5 bp
+90th percentile             : 7 bp
+within 25 bp                : 213 (97%)
+within 100 bp               : 217 (99%)
+over 100 bp                 : 2
+largest                     : 705 bp
+
+window_edge_reached         : 0 gene(s) changed
+reaches_upstream_gene       : 0 gene(s) changed
+n_5UTR_introns_bridged      : 1 gene(s) changed
+
+largest 10 shifts (gene, untrimmed -> trimmed, strand):
+  g9219          0 ->    705  (+705 bp, -)
+  g4607        361 ->    611  (+250 bp, -)
+  g4888          0 ->     46  (+46 bp, +)
+  g15722       547 ->    502  (-45 bp, +)
+  g278          32 ->      0  (-32 bp, -)
+  g2873         27 ->     54  (+27 bp, +)
+  g7520         16 ->      0  (-16 bp, -)
+  g6890         64 ->     77  (+13 bp, -)
+  g6380         75 ->     63  (-12 bp, -)
+  g2575        120 ->    132  (+12 bp, +)

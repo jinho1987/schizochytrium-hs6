@@ -1,5 +1,8 @@
 # large primary data lives on I:, not in git
 *.fasta
+# ...except the promoter sequences, which are small (31-77 kB) and are the
+# point of promoters/
+!promoters/*.fasta
 *.fa
 *.gtf
 *.gff3

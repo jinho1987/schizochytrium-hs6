@@ -1,0 +1,13 @@
+gene_id	kind	protein	family	mean_TPM	min_TPM_all6	CV_all6	max_abs_log2_strain_diff	log2_68h_vs_20h	strand	est_TSS_coord	est_5UTR_len_bp	5UTR_introns	space_upstream_of_TSS_bp	recommended_promoter_bp	type_IIS_sites	perf_score	flags
+g1020	constitutive_both_strains	Peptidyl-prolyl cis-trans isomerase	peptidyl-prolyl	2759.3	2409.3	0.086	0.38	-0.07	-	732108	661	1	5433	1500	0	0.8354999999999999	5UTR_intron_bridged
+g7001	constitutive_both_strains	Large ribosomal subunit protein P1	ribosome	1144.2	1055.2	0.081	0.23	-0.18	-	2103895	660	1	3176	1500	2	0.8095	5UTR_intron_bridged
+g35	constitutive_both_strains	Ubiquitin-conjugating enzyme E2-17 kDa	protein_turnover	1845.6	1636.0	0.103	0.3	0.02	+	219723	1302	1	3074	1500	4	0.774	5UTR_intron_bridged
+g227	constitutive_both_strains	Elongation factor 2	translation_factor	1605.2	1348.1	0.11	0.19	0.34	+	930947	50	0	2154	1500	2	0.769	
+g3711	constitutive_both_strains	Large ribosomal subunit protein eL28	ribosome	1054.6	962.1	0.067	0.25	0.03	+	1241835	46	0	1388	1388	0	0.759	
+g5973	constitutive_both_strains	Cytochrome c oxidase subunit 6b-3	respiration	2087.1	1844.4	0.115	0.31	0.3	+	2219223	0	0	2414	1500	1	0.758	
+g10972	constitutive_both_strains	Legumain	protein_turnover	1112.7	962.3	0.09	0.3	-0.06	+	1416268	151	0	1374	1374	1	0.747	
+g1827	late_inducible_both_strains	Probable dual specificity protein phosphatase DDB_G0269404	probable	928.8	172.8	0.591	0.45	2.9	-	300164	430	0	2399	1500	3	0.8916666666666666	
+g4898	late_inducible_both_strains	Oxidoreductase NAD-binding domain-containing protein 1	oxidoreductase	733.8	133.9	0.622	0.7	2.88	+	2393574	79	0	3214	1500	2	0.6041666666666666	
+g11838	late_inducible_both_strains		unannotated	291.6	59.7	0.6	0.78	2.7	+	1361978	354	0	10374	1500	2	0.5083333333333333	
+g7377	late_inducible_both_strains	Sulfotransferase ssu-1	sulfotransferase	138.6	36.6	0.625	0.54	2.52	+	1273401	93	0	1036	1036	1	0.4	
+g10467	late_inducible_both_strains	Carnitine monooxygenase oxygenase subunit	carnitine	101.8	14.0	0.562	1.2	2.49	+	500971	192	0	2475	1500	0	0.3083333333333333	
