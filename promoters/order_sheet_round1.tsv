@@ -1,0 +1,24 @@
+gene_id	kind	protein	part	part_bp	promoter_bp	UTR_bp	UTR_source	orientation	GC	max_homopolymer	BsaI	BsmBI	BbsI	SapI	enzyme_recommended	enzymes_clean	enzymes_rejected_junction_site	domestication_needed	domestication_changes	synthesis_fragment_bp	synthesis_risk	mean_TPM	type_IIS_sites_old_region	PCR_Tm_in_band
+g1020	constitutive_both_strains	Peptidyl-prolyl cis-trans isomerase	promoter	1500	1500	0		divergent	0.448	6	0	1	0	0	BsaI	BsaI,BbsI,SapI		False		1526		2759.3	0	True
+g1020	constitutive_both_strains	Peptidyl-prolyl cis-trans isomerase	promoter_5UTR	1557	1500	57	spliced	divergent	0.446	6	0	1	0	0	BsaI	BsaI,BbsI,SapI		False		1583		2759.3	0	True
+g7001	constitutive_both_strains	Large ribosomal subunit protein P1	promoter	1500	1500	0		divergent	0.434	6	0	0	2	0	BsaI	BsaI,BsmBI,SapI		False		1526		1144.2	2	True
+g7001	constitutive_both_strains	Large ribosomal subunit protein P1	promoter_5UTR	1570	1500	70	spliced	divergent	0.434	6	0	0	2	0	BsaI	BsaI,BsmBI,SapI		False		1596		1144.2	2	True
+g35	constitutive_both_strains	Ubiquitin-conjugating enzyme E2-17 kDa	promoter	1500	1500	0		tandem	0.485	6	0	1	0	0	BsaI	BsaI,BbsI,SapI		False		1526		1845.6	4	True
+g35	constitutive_both_strains	Ubiquitin-conjugating enzyme E2-17 kDa	promoter_5UTR	1549	1500	49	spliced	tandem	0.487	7	0	1	0	0	BsaI	BsaI,BbsI,SapI		False		1575		1845.6	4	True
+g227	constitutive_both_strains	Elongation factor 2	promoter	1500	1500	0		tandem	0.485	6	1	1	0	1	BbsI	BbsI		False		1526		1605.2	2	True
+g227	constitutive_both_strains	Elongation factor 2	promoter_5UTR	1550	1500	50	spliced	tandem	0.485	6	1	1	0	1	BbsI	BbsI		False		1576		1605.2	2	True
+g3711	constitutive_both_strains	Large ribosomal subunit protein eL28	promoter	1088	1088	0		divergent	0.354	7	0	0	1	0	BsaI	BsaI,BsmBI,SapI		False		1114		1054.6	0	True
+g3711	constitutive_both_strains	Large ribosomal subunit protein eL28	promoter_5UTR	1134	1088	46	spliced	divergent	0.362	7	0	0	1	0	BsaI	BsaI,BsmBI,SapI		False		1160		1054.6	0	True
+g5973	constitutive_both_strains	Cytochrome c oxidase subunit 6b-3	promoter	1500	1500	0		tandem	0.467	7	0	1	0	1	BbsI	BbsI	BsaI	False		1526		2087.1	1	True
+g10972	constitutive_both_strains	Legumain	promoter	1074	1074	0		divergent	0.44	5	0	1	2	0	BsaI	BsaI,SapI		False		1100		1112.7	1	True
+g10972	constitutive_both_strains	Legumain	promoter_5UTR	1225	1074	151	spliced	divergent	0.438	5	0	1	2	0	BsaI	BsaI,SapI		False		1251		1112.7	1	True
+g1827	late_inducible_both_strains	Probable dual specificity protein phosphatase DDB_G0269404	promoter	1500	1500	0		divergent	0.455	6	3	0	1	0	BsmBI	BsmBI,SapI		False		1526		928.8	3	True
+g1827	late_inducible_both_strains	Probable dual specificity protein phosphatase DDB_G0269404	promoter_5UTR	1930	1500	430	spliced	divergent	0.466	6	4	0	1	0	BsmBI	BsmBI,SapI		False		1956		928.8	3	True
+g4898	late_inducible_both_strains	Oxidoreductase NAD-binding domain-containing protein 1	promoter	1500	1500	0		divergent	0.467	8	2	2	1	0	SapI	SapI		False		1528	>=8bp homopolymer (8)	733.8	2	True
+g4898	late_inducible_both_strains	Oxidoreductase NAD-binding domain-containing protein 1	promoter_5UTR	1579	1500	79	spliced	divergent	0.462	8	2	2	1	0	SapI	SapI		False		1607	>=8bp homopolymer (8)	733.8	2	True
+g11838	late_inducible_both_strains		promoter	1500	1500	0		tandem	0.513	9	0	1	2	1	BsaI	BsaI		False		1526	>=8bp homopolymer (9)	291.6	2	True
+g11838	late_inducible_both_strains		promoter_5UTR	1854	1500	354	spliced	tandem	0.501	9	0	1	3	3	BsaI	BsaI		False		1880	>=8bp homopolymer (9)	291.6	2	True
+g7377	late_inducible_both_strains	Sulfotransferase ssu-1	promoter	786	786	0		tandem	0.387	9	0	1	0	1	BsaI	BsaI,BbsI		False		812	>=8bp homopolymer (9)	138.6	1	True
+g7377	late_inducible_both_strains	Sulfotransferase ssu-1	promoter_5UTR	879	786	93	spliced	tandem	0.402	9	0	1	0	1	BsaI	BsaI,BbsI		False		905	>=8bp homopolymer (9)	138.6	1	True
+g10467	late_inducible_both_strains	Carnitine monooxygenase oxygenase subunit	promoter	1500	1500	0		tandem	0.378	20	0	0	0	1	BsaI	BsaI,BsmBI,BbsI		False		1526	>=8bp homopolymer (20)	101.8	0	True
+g10467	late_inducible_both_strains	Carnitine monooxygenase oxygenase subunit	promoter_5UTR	1692	1500	192	spliced	tandem	0.4	20	0	0	0	2	BsaI	BsaI,BsmBI,BbsI		False		1718	>=8bp homopolymer (20)	101.8	0	True

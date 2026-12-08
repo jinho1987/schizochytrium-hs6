@@ -126,6 +126,35 @@ A concrete starting set of 12 promoters — seven constitutive, five inducible, 
 most two per protein family, each with at least 1,000 bp of free upstream space
 — is in [`cloning_round1_proposed.tsv`](cloning_round1_proposed.tsv).
 
+### The first round, ready to order
+
+[`ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md) turns the twelve proposed
+promoters into something a vendor can quote: MoClo overhangs attached
+(`GGAG ... TACT` for promoter alone, `GGAG ... AATG` for promoter + 5'UTR),
+per-enzyme type IIS site counts recomputed on the sequences actually being
+ordered, and PCR primers for amplifying the same parts from genomic DNA.
+
+**No domestication is needed.** Every part has at least one type IIS enzyme that
+cuts nowhere inside it, so no base of any promoter is altered — nine are clean
+for BsaI, with BbsI for `g227` and `g5973`, BsmBI for `g1827` and SapI for
+`g4898`. Note that the `type_IIS_sites` column in `cloning_round1_proposed.tsv`
+was measured on the earlier length-refined regions and does **not** apply to the
+trimmed sequences; the order sheet's counts supersede it.
+
+One trap worth repeating: a site can be created by the overhang. BsaI cuts
+nowhere inside `g5973`'s promoter, but the part begins `ACC`, and `GGAG` in
+front of it spells `GGAGACC` — containing `GAGACC`, a reverse BsaI site that
+exists only once the part is flanked. BbsI is used instead.
+
+Synthesis is 16.8 kb across 12 fragments for the promoter-only set, or 33.6 kb
+across 23 for both part types. The one real synthesis risk is `g10467`, which
+carries a **20 bp poly-T run** 318 bp upstream of its TSS and may need to be
+ordered short of it or amplified instead.
+
+The primers are not screened for specificity and the Tm values are
+nearest-neighbour estimates, not a supplier's numbers — both are stated in the
+sheet rather than left to be discovered.
+
 ## How the transcript starts were estimated
 
 The BRAKER3 annotation is CDS-only, so a window taken upstream of the annotated
@@ -204,9 +233,13 @@ minimal functional length, which expression data alone cannot give.
 | `key_promoters_promUTR_genomic.fasta` | trimmed promoter + genomic 5'UTR (38 records) |
 | `key_promoters_promUTR_spliced.fasta` | trimmed promoter + spliced 5'UTR (38 records) |
 | `promoter_variants_summary.tsv` | per-gene trim basis, space given up, variant lengths |
+| `ORDER_SHEET_round1.md` | the first round written up for ordering |
+| `order_sheet_round1.tsv` | per-part lengths, GC, per-enzyme site counts, risks |
+| `order_sheet_round1_primers.tsv` | primers with tails, Tm and GC |
+| `order_sheet_round1_synthesis.fasta` | synthesis-ready fragments, overhangs attached (23) |
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
-| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `compare_3lib_vs_6lib.py` for the robustness check |
+| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `compare_3lib_vs_6lib.py` for the robustness check |
 
 Larger inputs — the assembly, annotation, BAMs and raw reads — are not in this
 repository; see the root README.
