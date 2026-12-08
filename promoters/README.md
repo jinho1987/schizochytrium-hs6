@@ -8,7 +8,8 @@ start sites estimated from read coverage.
 published so the selection can be checked and reused, not as a validated parts
 list. The manuscript describing HS6 is in preparation and has not been peer
 reviewed; the genome assembly has not yet been deposited, so coordinates here
-refer to a private assembly and will need remapping once an accession exists.
+refer to an assembly without an accession and will need remapping once one
+exists.
 
 ## What the selection optimises
 

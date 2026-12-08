@@ -1,16 +1,17 @@
 # Schizochytrium sp. HS6 — manuscript working repository
 
-Private working repository for the HS6 manuscript: a non-recombinant
-*Schizochytrium* mutant obtained by a single round of EMS mutagenesis with
-fluridone enrichment, characterised across four cultivation scales and at the
-genome and transcriptome level.
+Working repository for the HS6 manuscript: a non-recombinant *Schizochytrium*
+mutant obtained by a single round of EMS mutagenesis with fluridone enrichment,
+characterised across four cultivation scales and at the genome and
+transcriptome level.
 
-**Status: pre-publication.** The manuscript describing this work is in
-preparation and has not been peer reviewed. The genome assembly has not yet
-been deposited. Everything here is provisional — several values depend on an
-unresolved dry-weight basis (see *Known issues* below) and will change before
-submission. Please do not cite these numbers as final; contact the authors if
-you want to use or build on them.
+**This repository is public, and pre-publication.** The manuscript describing
+this work is in preparation and has not been peer reviewed. The genome assembly
+has not yet been deposited, so coordinates here refer to an assembly without an
+accession. Everything is provisional — several values depend on an unresolved
+dry-weight basis (see *Known issues* below) and will change before submission.
+Please do not cite these numbers as final, and contact the authors if you want
+to use or build on them.
 
 ## The page
 
