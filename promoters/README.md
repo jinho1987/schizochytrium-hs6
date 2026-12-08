@@ -69,6 +69,53 @@ Best unidirectional constitutive promoters:
 full 1.5 kb available and no type IIS sites to domesticate, at the cost of
 roughly a third of g5973's expression.
 
+### What to actually order
+
+The TSS-anchored FASTAs run right up to the neighbouring gene's CDS. That is the
+maximum native sequence available, but it is usually not what you want in a
+plasmid: for a divergent neighbour the far end of the fragment is the
+neighbour's own promoter, and for a tandem one it is the neighbour's
+terminator. Three trimmed variants are therefore provided, all anchored on the
+same estimated TSS:
+
+| file | what it is | records |
+|---|---|---|
+| `key_promoters_trimmed.fasta` | promoter only, boundary pulled back from the neighbour | 51 |
+| `key_promoters_promUTR_genomic.fasta` | trimmed promoter + native 5'UTR, introns retained | 38 |
+| `key_promoters_promUTR_spliced.fasta` | the same with the 5'UTR intron removed | 38 |
+
+The trim rules, upstream of the gene's own estimated TSS:
+
+- **divergent, neighbour TSS estimated** — stop 100 bp short of the neighbour's
+  TSS. Only one candidate's neighbour is itself in the estimate table, so this
+  rule fires once.
+- **divergent, neighbour TSS unknown** — reserve 300 bp from the neighbour's CDS
+  edge (26 candidates).
+- **tandem** — reserve 250 bp for the neighbour's terminator (29 candidates).
+
+**The 300 and 250 bp figures are conventions, not measurements.** Only the
+100 bp clearance from a measured neighbour TSS rests on data here. Everything is
+capped at 1,500 bp and omitted below 300 bp, which drops five candidates
+(`g10839`, `g9184`, `g278`, `g6082`, `g13935`) — four of them already flagged as
+unreliable. For the twelve proposed promoters the trim costs nothing: all but
+`g3711` (1,088 bp), `g10972` (1,074 bp) and `g7377` (786 bp) still reach the
+full 1.5 kb.
+
+Pick the **genomic** fusion to keep the native 5'UTR as it is, and the
+**spliced** one to remove an intron that would otherwise have to be spliced in
+the host — worth checking, since the intron can be large: `g1020`'s 661 bp
+genomic 5'UTR becomes 57 bp spliced. Genes with no 5'UTR intron appear
+identically in both files; the one case where no intron could be resolved from
+the recorded junction does not exist in this set.
+
+`promoter_variants_summary.tsv` records, per gene, the neighbour, its
+orientation, how much space the full and trimmed boundaries leave, which rule
+applied, and the length of every variant written. The script recomputes the
+orientation from the annotation independently of the `upstream_neighbour`
+column: 55 of 56 agree. The exception is `g10764` (Rho-related rac1B), where the
+neighbour nearest the *estimated TSS* differs from the one nearest the *start
+codon*; it is flagged unreliable on other grounds anyway.
+
 ### Late-inducible candidates
 
 For staging expression into the lipid-accumulation phase. These span a wide
@@ -153,9 +200,13 @@ minimal functional length, which expression data alone cannot give.
 | `key_promoters_TSS_anchored_1000bp.fasta` | 1 kb tier |
 | `key_promoters_TSS_anchored_500bp.fasta` | 500 bp tier |
 | `key_promoters_5UTR.fasta` | estimated 5'UTRs, introns included (41 records) |
+| `key_promoters_trimmed.fasta` | promoter only, neighbour-aware boundary (51 records) |
+| `key_promoters_promUTR_genomic.fasta` | trimmed promoter + genomic 5'UTR (38 records) |
+| `key_promoters_promUTR_spliced.fasta` | trimmed promoter + spliced 5'UTR (38 records) |
+| `promoter_variants_summary.tsv` | per-gene trim basis, space given up, variant lengths |
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
-| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `compare_3lib_vs_6lib.py` for the robustness check |
+| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `compare_3lib_vs_6lib.py` for the robustness check |
 
 Larger inputs — the assembly, annotation, BAMs and raw reads — are not in this
 repository; see the root README.

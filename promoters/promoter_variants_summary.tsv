@@ -1,0 +1,57 @@
+gene_id	kind	protein	upstream_neighbour_gene	orientation	neighbour_TSS_known	space_full_bp	space_trimmed_bp	trim_basis	promoter_bp_written	utr_bp	utr_introns	promUTR_genomic_bp	promUTR_spliced_bp	spliced_resolved	reliable
+g1020	constitutive_both_strains	Peptidyl-prolyl cis-trans isomerase	g1021	divergent	False	5433	5133	neighbour_CDS_plus_300bp	1500	661	1	2161	1557	True	True
+g7001	constitutive_both_strains	Large ribosomal subunit protein P1	g7002	divergent	False	3176	2876	neighbour_CDS_plus_300bp	1500	660	1	2160	1570	True	True
+g35	constitutive_both_strains	Ubiquitin-conjugating enzyme E2-17 kDa	g34	tandem	False	3074	2824	terminator_reserve_250bp	1500	1302	1	2802	1549	True	True
+g227	constitutive_both_strains	Elongation factor 2	g226	tandem	False	2154	1904	terminator_reserve_250bp	1500	50	0	1550	1550	False	True
+g3711	constitutive_both_strains	Large ribosomal subunit protein eL28	g3710	divergent	False	1388	1088	neighbour_CDS_plus_300bp	1088	46	0	1134	1134	False	True
+g5973	constitutive_both_strains	Cytochrome c oxidase subunit 6b-3	g5972	tandem	False	2414	2164	terminator_reserve_250bp	1500	0	0	0	0	False	True
+g10972	constitutive_both_strains	Legumain	g10971	divergent	False	1374	1074	neighbour_CDS_plus_300bp	1074	151	0	1225	1225	False	True
+g2400	constitutive_both_strains	S-adenosylmethionine synthase 1	g2401	divergent	False	6351	6051	neighbour_CDS_plus_300bp	1500	45	0	1545	1545	False	True
+g11466	constitutive_both_strains	Transmembrane 9 superfamily member 9	g11465	divergent	False	6575	6275	neighbour_CDS_plus_300bp	1500	272	0	1772	1772	False	True
+g10324	constitutive_both_strains	ATP-dependent dethiobiotin synthetase BioD	g10325	divergent	False	6531	6231	neighbour_CDS_plus_300bp	1500	445	0	1945	1945	False	True
+g4481	constitutive_both_strains	Autophagy-related protein 8	g4480	tandem	False	1839	1589	terminator_reserve_250bp	1500	340	0	1840	1840	False	True
+g7110	constitutive_both_strains	Large ribosomal subunit protein uL6	g7109	tandem	False	1818	1568	terminator_reserve_250bp	1500	50	0	1550	1550	False	True
+g5470	constitutive_both_strains	Translationally-controlled tumor protein homolog	g5471	tandem	False	605	355	terminator_reserve_250bp	355	38	0	393	393	False	True
+g1332	constitutive_both_strains	Cytochrome c oxidase subunit 4, mitochondrial	g1331	tandem	False	1989	1739	terminator_reserve_250bp	1500	999	1	2499	1573	True	True
+g10839	constitutive_both_strains	Adenosylhomocysteinase	g10840	divergent	False	537	237	neighbour_CDS_plus_300bp	0	0	0	0	0	False	True
+g14250	constitutive_both_strains	Large ribosomal subunit protein eL27	g14249	tandem	False	1990	1740	terminator_reserve_250bp	1500	47	0	1547	1547	False	True
+g7736	constitutive_both_strains	Histone H2A	g7737	divergent	False	1213	913	neighbour_CDS_plus_300bp	913	41	0	954	954	False	True
+g3665	constitutive_both_strains	ATP synthase subunit 5, mitochondrial	g3664	divergent	False	791	491	neighbour_CDS_plus_300bp	491	0	0	0	0	False	True
+g10493	constitutive_both_strains	Mitochondrial import inner membrane translocase subunit TIM8	g10494	tandem	False	2092	1842	terminator_reserve_250bp	1500	191	0	1691	1691	False	True
+g1954	constitutive_both_strains	Large ribosomal subunit protein uL29	g1953	divergent	False	996	696	neighbour_CDS_plus_300bp	696	56	0	752	752	False	True
+g7480	constitutive_both_strains	Isocitrate dehydrogenase [NAD(+)] 1, mitochondrial	g7479	tandem	False	6102	5852	terminator_reserve_250bp	1500	30	0	1530	1530	False	True
+g1554	constitutive_both_strains	Fatty acid elongase 3	g1555	tandem	False	1104	854	terminator_reserve_250bp	854	8	0	862	862	False	True
+g12259	constitutive_both_strains	Sphingolipid C9-methyltransferase	g12260	divergent	False	6373	6073	neighbour_CDS_plus_300bp	1500	687	1	2187	1522	True	True
+g16053	constitutive_both_strains	Prohibitin-1	g16052	tandem	False	3398	3148	terminator_reserve_250bp	1500	0	0	0	0	False	True
+g5995	constitutive_both_strains	Large ribosomal subunit protein uL23	g5996	divergent	False	610	310	neighbour_CDS_plus_300bp	310	40	0	350	350	False	True
+g7023	constitutive_both_strains	Large ribosomal subunit protein eL21B	g7022	tandem	False	2374	2124	terminator_reserve_250bp	1500	35	0	1535	1535	False	True
+g11415	constitutive_both_strains	NADH dehydrogenase [ubiquinone] iron-sulfur protein 8-B, mitochondrial	g11414	tandem	False	4464	4214	terminator_reserve_250bp	1500	0	0	0	0	False	True
+g8481	constitutive_both_strains	Small ribosomal subunit protein eS6	g8480	tandem	False	1281	1031	terminator_reserve_250bp	1031	514	1	1545	1061	True	True
+g13297	constitutive_both_strains	Elongation factor 1-beta	g13296	divergent	False	2761	2461	neighbour_CDS_plus_300bp	1500	61	0	1561	1561	False	True
+g1827	late_inducible_both_strains	Probable dual specificity protein phosphatase DDB_G0269404	g1828	divergent	False	2399	2099	neighbour_CDS_plus_300bp	1500	430	0	1930	1930	False	True
+g4898	late_inducible_both_strains	Oxidoreductase NAD-binding domain-containing protein 1	g4897	divergent	False	3214	2914	neighbour_CDS_plus_300bp	1500	79	0	1579	1579	False	True
+g11838	late_inducible_both_strains		g11837	tandem	False	10374	10124	terminator_reserve_250bp	1500	354	0	1854	1854	False	True
+g7377	late_inducible_both_strains	Sulfotransferase ssu-1	g7376	tandem	False	1036	786	terminator_reserve_250bp	786	93	0	879	879	False	True
+g10467	late_inducible_both_strains	Carnitine monooxygenase oxygenase subunit	g10466	tandem	False	2475	2225	terminator_reserve_250bp	1500	192	0	1692	1692	False	True
+g9469	constitutive_both_strains	Histone H3	g9468	divergent	False	7287	6987	neighbour_CDS_plus_300bp	1500	0	0	0	0	False	False
+g827	constitutive_both_strains	ATPase 4, plasma membrane-type	g826	tandem	False	6141	5891	terminator_reserve_250bp	1500	0	0	0	0	False	False
+g14332	constitutive_both_strains	Cytochrome c	g14330	tandem	False	3583	3333	terminator_reserve_250bp	1500	773	1	2273	1551	True	False
+g9516	constitutive_both_strains	14-3-3 protein homolog	g9517	tandem	False	6024	5774	terminator_reserve_250bp	1500	1027	1	2527	1530	True	False
+g2766	constitutive_both_strains	Mitochondrial phosphate carrier protein	g2765	divergent	False	6849	6549	neighbour_CDS_plus_300bp	1500	26	0	1526	1526	False	False
+g10990	constitutive_both_strains	Ubiquitin-ribosomal protein eS31 fusion protein	g10991	tandem	False	1739	1489	terminator_reserve_250bp	1489	912	1	2401	1570	True	False
+g7486	constitutive_both_strains	Eukaryotic translation initiation factor 5A-4	g7487	tandem	False	5431	5181	terminator_reserve_250bp	1500	0	0	0	0	False	False
+g4716	constitutive_both_strains	GDP-mannose 3,5-epimerase	g4717	tandem	False	5350	5100	terminator_reserve_250bp	1500	0	0	0	0	False	False
+g14039	constitutive_both_strains	Ras-related protein RABE1d	g14038	divergent	False	8597	8297	neighbour_CDS_plus_300bp	1500	135	0	1635	1635	False	False
+g9184	constitutive_both_strains	Large ribosomal subunit protein eL20w	g9185	divergent	False	243	0	neighbour_CDS_plus_300bp	0	33	0	0	0	False	False
+g13101	constitutive_both_strains	Large ribosomal subunit protein eL29	g13100	divergent	False	822	522	neighbour_CDS_plus_300bp	522	0	0	0	0	False	False
+g10764	constitutive_both_strains	Rho-related protein rac1B	g10766	divergent	False	2325	2025	neighbour_CDS_plus_300bp	1500	1603	1	3103	1592	True	False
+g2695	constitutive_both_strains	Small ubiquitin-related modifier 4	g2694	tandem	True	1784	1534	terminator_reserve_250bp	1500	0	0	0	0	False	False
+g278	constitutive_both_strains	GTP-binding nuclear protein GSP1/Ran	g279	tandem	False	25	0	terminator_reserve_250bp	0	28	0	0	0	False	False
+g8769	constitutive_both_strains	Small ribosomal subunit protein eS24z	g8770	tandem	False	1936	1686	terminator_reserve_250bp	1500	51	0	1551	1551	False	False
+g6082	constitutive_both_strains	Small ribosomal subunit protein uS4y	g6083	divergent	False	346	46	neighbour_CDS_plus_300bp	0	31	0	0	0	False	False
+g7563	constitutive_both_strains	Cytochrome c1 1, heme protein, mitochondrial	g7562	tandem	False	4099	3849	terminator_reserve_250bp	1500	0	0	0	0	False	False
+g4866	constitutive_both_strains	Large ribosomal subunit protein eL13	g4865	divergent	True	1609	2726	neighbour_TSS_minus_100bp	1500	0	0	0	0	False	False
+g140	constitutive_both_strains	Histone H4 variant TH011	g141	divergent	False	3687	3387	neighbour_CDS_plus_300bp	1500	123	0	1623	1623	False	False
+g3309	constitutive_both_strains	Cytochrome b-c1 complex subunit 6-1, mitochondrial	g3308	divergent	False	1328	1028	neighbour_CDS_plus_300bp	1028	851	1	1879	1056	True	False
+g13935	constitutive_both_strains	ATP-dependent RNA helicase eIF4A	g13936	divergent	False	143	0	neighbour_CDS_plus_300bp	0	0	0	0	0	False	False
+g11249	late_inducible_both_strains	Sulfide dehydrogenase [flavocytochrome c] flavoprotein chain	g11248	tandem	False	4496	4246	terminator_reserve_250bp	1500	0	0	0	0	False	False
