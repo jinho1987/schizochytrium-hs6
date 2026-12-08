@@ -128,7 +128,7 @@ most two per protein family, each with at least 1,000 bp of free upstream space
 
 ### The first round, ready to order
 
-[`ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md) turns the twelve proposed
+[`ORDER_SHEET_round1`](ORDER_SHEET_round1.html) turns the twelve proposed
 promoters into something a vendor can quote: MoClo overhangs attached
 (`GGAG ... TACT` for promoter alone, `GGAG ... AATG` for promoter + 5'UTR),
 per-enzyme type IIS site counts recomputed on the sequences actually being
@@ -233,7 +233,7 @@ minimal functional length, which expression data alone cannot give.
 | `key_promoters_promUTR_genomic.fasta` | trimmed promoter + genomic 5'UTR (38 records) |
 | `key_promoters_promUTR_spliced.fasta` | trimmed promoter + spliced 5'UTR (38 records) |
 | `promoter_variants_summary.tsv` | per-gene trim basis, space given up, variant lengths |
-| `ORDER_SHEET_round1.md` | the first round written up for ordering |
+| `ORDER_SHEET_round1.md` | the first round written up for ordering (served as `.html`) |
 | `order_sheet_round1.tsv` | per-part lengths, GC, per-enzyme site counts, risks |
 | `order_sheet_round1_primers.tsv` | primers with tails, Tm and GC |
 | `order_sheet_round1_synthesis.fasta` | synthesis-ready fragments, overhangs attached (23) |
