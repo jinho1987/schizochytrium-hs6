@@ -148,8 +148,19 @@ exists only once the part is flanked. BbsI is used instead.
 
 Synthesis is 16.8 kb across 12 fragments for the promoter-only set, or 33.6 kb
 across 23 for both part types. The one real synthesis risk is `g10467`, which
-carries a **20 bp poly-T run** 318 bp upstream of its TSS and may need to be
-ordered short of it or amplified instead.
+carries a **20 bp poly-T run** 298–318 bp upstream of its TSS;
+[`RUNFREE_VARIANTS`](RUNFREE_VARIANTS.html) builds both ways round it.
+
+Note which way a truncation has to go. The promoter is anchored at its **3'**
+end, so stopping below a run keeps the TSS-proximal side and discards
+everything upstream — for `g10467` that leaves **298 bp**, not most of the
+promoter, and the existing 500 bp tier does not avoid the run either. The
+alternative keeps the full 1,487 bp and shortens the run itself, at the cost of
+a deliberate edit: poly-dA/dT tracts upstream of a TSS influence nucleosome
+positioning in some organisms, so that is a real change. Both are provided, and
+the pair is informative — if the 298 bp fragment works, the 1.2 kb above it was
+never needed. `g11838` is the easy case (truncating costs 331 bp and stays
+native); `g7377` and `g4898` can only be collapsed.
 
 The primers are not screened for specificity and the Tm values are
 nearest-neighbour estimates, not a supplier's numbers — both are stated in the
@@ -237,9 +248,12 @@ minimal functional length, which expression data alone cannot give.
 | `order_sheet_round1.tsv` | per-part lengths, GC, per-enzyme site counts, risks |
 | `order_sheet_round1_primers.tsv` | primers with tails, Tm and GC |
 | `order_sheet_round1_synthesis.fasta` | synthesis-ready fragments, overhangs attached (23) |
+| `RUNFREE_VARIANTS.md` | homopolymer workarounds (served as `.html`) |
+| `runfree_variants.tsv` | those variants, with what each gives up |
+| `runfree_variants_synthesis.fasta` | those variants, overhangs attached (12) |
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
-| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `compare_3lib_vs_6lib.py` for the robustness check |
+| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
 
 Larger inputs — the assembly, annotation, BAMs and raw reads — are not in this
 repository; see the root README.

@@ -1,0 +1,13 @@
+gene_id	part	variant	protein	largest_run	limiting_run	bp_below_all_runs	runs_flagged	promoter_bp	promoter_bp_lost	part_bp	max_homopolymer	GC	native_sequence	enzymes_clean	enzyme_recommended	synthesis_fragment_bp	recommendation	mean_TPM
+g4898	promoter	runcollapsed	Oxidoreductase NAD-binding domain-containing protein 1	Tx8 at 1411-1418	Tx8 at 1411-1418	82	1	1499	1	1499	7	0.467	False	SapI	SapI	1527	collapse	733.8
+g4898	promoter_5UTR	runcollapsed	Oxidoreductase NAD-binding domain-containing protein 1	Tx8 at 1411-1418	Tx8 at 1411-1418	82	1	1499	1	1578	7	0.463	False	SapI	SapI	1606	collapse	733.8
+g11838	promoter	truncated		Tx9 at 323-331	Tx9 at 323-331	1169	2	1169	331	1169	6	0.518	True	BsaI	BsaI	1195	truncate	291.6
+g11838	promoter_5UTR	truncated		Tx9 at 323-331	Tx9 at 323-331	1169	2	1169	331	1523	6	0.503	True	BsaI	BsaI	1549	truncate	291.6
+g11838	promoter	runcollapsed		Tx9 at 323-331	Tx9 at 323-331	1169	2	1497	3	1497	7	0.514	False	BsaI	BsaI	1523	truncate	291.6
+g11838	promoter_5UTR	runcollapsed		Tx9 at 323-331	Tx9 at 323-331	1169	2	1497	3	1851	7	0.502	False	BsaI	BsaI	1877	truncate	291.6
+g7377	promoter	runcollapsed	Sulfotransferase ssu-1	Ax9 at 529-537	Ax8 at 583-590	196	2	783	3	783	7	0.388	False	BsaI,BbsI	BsaI	809	collapse	138.6
+g7377	promoter_5UTR	runcollapsed	Sulfotransferase ssu-1	Ax9 at 529-537	Ax8 at 583-590	196	2	783	3	876	7	0.403	False	BsaI,BbsI	BsaI	902	collapse	138.6
+g10467	promoter	truncated	Carnitine monooxygenase oxygenase subunit	Tx20 at 1183-1202	Tx20 at 1183-1202	298	1	298	1202	298	7	0.305	True	BsaI,BsmBI,BbsI,SapI	BsaI	324	either; the truncated one is only 298 bp	101.8
+g10467	promoter_5UTR	truncated	Carnitine monooxygenase oxygenase subunit	Tx20 at 1183-1202	Tx20 at 1183-1202	298	1	298	1202	490	7	0.41	True	BsaI,BsmBI,BbsI	BsaI	516	either; the truncated one is only 298 bp	101.8
+g10467	promoter	runcollapsed	Carnitine monooxygenase oxygenase subunit	Tx20 at 1183-1202	Tx20 at 1183-1202	298	1	1487	13	1487	7	0.381	False	BsaI,BsmBI,BbsI	BsaI	1513	either; the truncated one is only 298 bp	101.8
+g10467	promoter_5UTR	runcollapsed	Carnitine monooxygenase oxygenase subunit	Tx20 at 1183-1202	Tx20 at 1183-1202	298	1	1487	13	1679	7	0.403	False	BsaI,BsmBI,BbsI	BsaI	1705	either; the truncated one is only 298 bp	101.8
