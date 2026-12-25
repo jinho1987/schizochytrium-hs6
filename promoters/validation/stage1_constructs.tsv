@@ -1,0 +1,27 @@
+construct_id	role	test_promoter	test_part	test_part_bp	leader	reference_cassette	assembly_enzyme	predicted_class	mean_TPM	CV_all6	log2_68h_vs_20h	upstream_neighbour	flags	synthesis_risk	clones_target	strain_stage1	notes
+S1-g1020-P	test	g1020	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	constitutive	2759.3	0.086	-0.07	divergent	5UTR_intron_bridged		8	#4	
+S1-g1020-PU	test	g1020	promoter_5UTR	1557	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	constitutive	2759.3	0.086	-0.07	divergent	5UTR_intron_bridged		8	#4	the native 5'UTR here is the SPLICED form; the intron-containing form is in key_promoters_promUTR_genomic.fasta (Stage 3b)
+S1-g7001-P	test	g7001	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	constitutive	1144.2	0.081	-0.18	divergent	5UTR_intron_bridged		8	#4	
+S1-g7001-PU	test	g7001	promoter_5UTR	1570	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	constitutive	1144.2	0.081	-0.18	divergent	5UTR_intron_bridged		8	#4	the native 5'UTR here is the SPLICED form; the intron-containing form is in key_promoters_promUTR_genomic.fasta (Stage 3b)
+S1-g35-P	test	g35	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	constitutive	1845.6	0.103	0.02	tandem	5UTR_intron_bridged		8	#4	
+S1-g35-PU	test	g35	promoter_5UTR	1549	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	constitutive	1845.6	0.103	0.02	tandem	5UTR_intron_bridged		8	#4	the native 5'UTR here is the SPLICED form; the intron-containing form is in key_promoters_promUTR_genomic.fasta (Stage 3b)
+S1-g227-P	test	g227	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BbsI	constitutive	1605.2	0.11	0.34	tandem			8	#4	same DNA as S1-g227-PU (the standard leader is g227's own); an assembly-route replicate, drop it to save clones
+S1-g227-PU	benchmark	g227	promoter_5UTR	1550	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BbsI	constitutive	1605.2	0.11	0.34	tandem			8	#4	
+S1-g3711-P	test	g3711	promoter	1088	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	constitutive	1054.6	0.067	0.03	divergent			8	#4	
+S1-g3711-PU	test	g3711	promoter_5UTR	1134	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	constitutive	1054.6	0.067	0.03	divergent			8	#4	
+S1-g5973-P	test	g5973	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BbsI	constitutive	2087.1	0.115	0.3	tandem			8	#4	no promoter+5'UTR part (estimated 5'UTR 0 bp); first CDS exon has 0.23 of median depth, the lowest of the twelve - check the start by RACE first
+S1-g10972-P	test	g10972	promoter	1074	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	constitutive	1112.7	0.09	-0.06	divergent			8	#4	
+S1-g10972-PU	test	g10972	promoter_5UTR	1225	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	constitutive	1112.7	0.09	-0.06	divergent			8	#4	
+S1-g1827-P	test	g1827	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BsmBI	late_inducible	928.8	0.591	2.9	divergent			8	#4	
+S1-g1827-PU	test	g1827	promoter_5UTR	1930	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsmBI	late_inducible	928.8	0.591	2.9	divergent			8	#4	
+S1-g4898-P	test	g4898	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	none clean (see ordering_additions)	late_inducible	733.8	0.622	2.88	divergent		>=8bp homopolymer (8)	8	#4	no clean 4-nt enzyme for the native sequence: assemble by HiFi/Gibson, or use g4898-dom (two bases changed) from ordering_additions
+S1-g4898-PU	test	g4898	promoter_5UTR	1579	native 5'UTR (spliced)	g7110 (promoter_5UTR)	none clean (see ordering_additions)	late_inducible	733.8	0.622	2.88	divergent		>=8bp homopolymer (8)	8	#4	no clean 4-nt enzyme for the native sequence: assemble by HiFi/Gibson, or use g4898-dom (two bases changed) from ordering_additions
+S1-g11838-P	test	g11838	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	late_inducible	291.6	0.6	2.7	tandem		>=8bp homopolymer (9)	8	#4	
+S1-g11838-PU	test	g11838	promoter_5UTR	1854	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	late_inducible	291.6	0.6	2.7	tandem		>=8bp homopolymer (9)	8	#4	
+S1-g7377-P	test	g7377	promoter	786	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	late_inducible	138.6	0.625	2.52	tandem		>=8bp homopolymer (9)	8	#4	
+S1-g7377-PU	test	g7377	promoter_5UTR	879	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	late_inducible	138.6	0.625	2.52	tandem		>=8bp homopolymer (9)	8	#4	
+S1-g10467-P	test	g10467	promoter	1500	standard leader LDR-g227	g7110 (promoter_5UTR)	BsaI	late_inducible	101.8	0.562	2.49	tandem		>=8bp homopolymer (20)	8	#4	20 bp poly-T at 298-318 bp from the TSS; run-free variants in runfree_variants.tsv (BsaI fragments; overhangs verified)
+S1-g10467-PU	test	g10467	promoter_5UTR	1692	native 5'UTR (spliced)	g7110 (promoter_5UTR)	BsaI	late_inducible	101.8	0.562	2.49	tandem		>=8bp homopolymer (20)	8	#4	20 bp poly-T at 298-318 bp from the TSS; run-free variants in runfree_variants.tsv (BsaI fragments; overhangs verified)
+S1-NEG	negative					g7110 (promoter_5UTR)								test cassette has no promoter; reference cassette intact	8	#4	
+S1-SWAP	bias control					g7110 (promoter_5UTR)								g227 drives the REFERENCE reporter and g7110 the TEST reporter (reporters exchanged)	8	#4	
+S1-LAB	positive					g7110 (promoter_5UTR)								the promoter that drives your working marker, placed in the test cassette (fill in; skip if none)	8	#4	

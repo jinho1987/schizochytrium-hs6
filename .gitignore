@@ -3,6 +3,7 @@
 # ...except the promoter sequences, which are small (31-77 kB) and are the
 # point of promoters/
 !promoters/*.fasta
+!promoters/validation/*.fasta
 *.fa
 *.gtf
 *.gff3
@@ -15,3 +16,4 @@
 .DS_Store
 Thumbs.db
 ~$*
+__pycache__/

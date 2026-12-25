@@ -1,0 +1,84 @@
+gene_id	length_bp	full_length	GC	max_homopolymer	BsaI	BsmBI	BbsI	SapI	assembly_enzyme	synthesis_risk
+g1020	150	False	0.48	4	0	0	0	0	BsaI	
+g1020	300	False	0.433	5	0	0	0	0	BsaI	
+g1020	500	False	0.454	5	0	0	0	0	BsaI	
+g1020	750	False	0.469	5	0	0	0	0	BsaI	
+g1020	1000	False	0.442	5	0	0	0	0	BsaI	
+g1020	1500	True	0.448	6	0	1	0	0	BsaI	
+g7001	150	False	0.547	3	0	0	0	0	BsaI	
+g7001	300	False	0.523	5	0	0	0	0	BsaI	
+g7001	500	False	0.486	5	0	0	0	0	BsaI	
+g7001	750	False	0.459	5	0	0	0	0	BsaI	
+g7001	1000	False	0.457	5	0	0	2	0	BsaI	
+g7001	1500	True	0.434	6	0	0	2	0	BsaI	
+g35	150	False	0.633	6	0	0	0	0	BsaI	
+g35	300	False	0.61	6	0	0	0	0	BsaI	
+g35	500	False	0.596	6	0	1	0	0	BsaI	
+g35	750	False	0.532	6	0	1	0	0	BsaI	
+g35	1000	False	0.522	6	0	1	0	0	BsaI	
+g35	1500	True	0.485	6	0	1	0	0	BsaI	
+g227	150	False	0.42	5	0	0	0	0	BsaI	
+g227	300	False	0.45	5	0	1	0	0	BsaI	
+g227	500	False	0.456	5	1	1	0	0	BbsI	
+g227	750	False	0.523	5	1	1	0	0	BbsI	
+g227	1000	False	0.508	5	1	1	0	0	BbsI	
+g227	1500	True	0.485	6	1	1	0	1	BbsI	
+g3711	150	False	0.473	5	0	0	0	0	BsaI	
+g3711	300	False	0.42	7	0	0	0	0	BsaI	
+g3711	500	False	0.372	7	0	0	0	0	BsaI	
+g3711	750	False	0.351	7	0	0	0	0	BsaI	
+g3711	1000	False	0.349	7	0	0	0	0	BsaI	
+g3711	1088	True	0.354	7	0	0	1	0	BsaI	
+g5973	150	False	0.533	6	0	0	0	1	BsaI	
+g5973	300	False	0.527	7	0	0	0	1	BsaI	
+g5973	500	False	0.452	7	0	1	0	1	BsaI	
+g5973	750	False	0.407	7	0	1	0	1	BsaI	
+g5973	1000	False	0.439	7	0	1	0	1	BsaI	
+g5973	1500	True	0.467	7	0	1	0	1	BbsI	
+g10972	150	False	0.487	4	0	1	0	0	BsaI	
+g10972	300	False	0.483	4	0	1	0	0	BsaI	
+g10972	500	False	0.422	5	0	1	0	0	BsaI	
+g10972	750	False	0.436	5	0	1	0	0	BsaI	
+g10972	1000	False	0.44	5	0	1	1	0	BsaI	
+g10972	1074	True	0.44	5	0	1	2	0	BsaI	
+g1827	150	False	0.487	4	0	0	1	0	BsaI	
+g1827	300	False	0.513	4	1	0	1	0	BsmBI	
+g1827	500	False	0.572	6	1	0	1	0	BsmBI	
+g1827	750	False	0.572	6	3	0	1	0	BsmBI	
+g1827	1000	False	0.516	6	3	0	1	0	BsmBI	
+g1827	1500	True	0.455	6	3	0	1	0	BsmBI	
+g4898	150	False	0.367	8	0	0	0	0	BsaI	>=8bp homopolymer
+g4898	300	False	0.377	8	0	0	1	0	BsaI	>=8bp homopolymer
+g4898	500	False	0.416	8	0	0	1	0	BsaI	>=8bp homopolymer
+g4898	750	False	0.464	8	0	1	1	0	BsaI	>=8bp homopolymer
+g4898	1000	False	0.486	8	0	1	1	0	BsaI	>=8bp homopolymer
+g4898	1500	True	0.467	8	2	2	1	0	none clean	>=8bp homopolymer
+g11838	150	False	0.487	6	0	0	0	0	BsaI	
+g11838	300	False	0.533	6	0	0	0	0	BsaI	
+g11838	500	False	0.494	6	0	0	0	0	BsaI	
+g11838	750	False	0.516	6	0	0	1	1	BsaI	
+g11838	1000	False	0.525	6	0	1	1	1	BsaI	
+g11838	1500	True	0.513	9	0	1	2	1	BsaI	>=8bp homopolymer
+g7377	150	False	0.367	4	0	0	0	1	BsaI	
+g7377	300	False	0.343	9	0	0	0	1	BsaI	>=8bp homopolymer
+g7377	500	False	0.366	9	0	1	0	1	BsaI	>=8bp homopolymer
+g7377	750	False	0.388	9	0	1	0	1	BsaI	>=8bp homopolymer
+g7377	786	True	0.387	9	0	1	0	1	BsaI	>=8bp homopolymer
+g10467	150	False	0.28	7	0	0	0	0	BsaI	
+g10467	300	False	0.303	7	0	0	0	0	BsaI	
+g10467	500	False	0.292	20	0	0	0	0	BsaI	>=8bp homopolymer
+g10467	750	False	0.353	20	0	0	0	0	BsaI	>=8bp homopolymer
+g10467	1000	False	0.358	20	0	0	0	0	BsaI	>=8bp homopolymer
+g10467	1500	True	0.378	20	0	0	0	1	BsaI	>=8bp homopolymer
+g7110	150	False	0.633	7	0	0	0	0	BsaI	
+g7110	300	False	0.553	7	0	0	0	0	BsaI	
+g7110	500	False	0.45	7	0	0	0	0	BsaI	
+g7110	750	False	0.448	7	0	0	0	0	BsaI	
+g7110	1000	False	0.446	7	0	0	0	0	BsaI	
+g7110	1500	True	0.442	7	0	0	0	0	BsaI	
+g14250	150	False	0.42	5	0	0	0	0	BsaI	
+g14250	300	False	0.443	5	0	0	0	0	BsaI	
+g14250	500	False	0.426	5	0	0	0	0	BsaI	
+g14250	750	False	0.439	6	0	0	0	0	BsaI	
+g14250	1000	False	0.43	6	0	0	0	0	BsaI	
+g14250	1500	True	0.409	6	0	0	0	0	BsaI	

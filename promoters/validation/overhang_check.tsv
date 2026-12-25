@@ -1,0 +1,46 @@
+file	fragment	enzyme	left_overhang	right_overhang	overhangs_correct
+round-1 order	g1020|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g1020|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g7001|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g7001|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g35|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g35|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g227|promoter|BbsI	BbsI	GAGC	ATAC	False
+round-1 order	g227|promoter_5UTR|BbsI	BbsI	GAGC	GAAT	False
+round-1 order	g3711|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g3711|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g5973|promoter|BbsI	BbsI	GAGA	ATAC	False
+round-1 order	g10972|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g10972|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g1827|promoter|BsmBI	BsmBI	GGAG	TACT	True
+round-1 order	g1827|promoter_5UTR|BsmBI	BsmBI	GGAG	AATG	True
+round-1 order	g4898|promoter|SapI	SapI	GGA	ACT	False
+round-1 order	g4898|promoter_5UTR|SapI	SapI	GGA	ATG	False
+round-1 order	g11838|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g11838|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g7377|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g7377|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+round-1 order	g10467|promoter|BsaI	BsaI	GGAG	TACT	True
+round-1 order	g10467|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+run-free variants	g4898|promoter|runcollapsed|SapI	SapI	GGA	ACT	False
+run-free variants	g4898|promoter_5UTR|runcollapsed|SapI	SapI	GGA	ATG	False
+run-free variants	g11838|promoter|truncated|BsaI	BsaI	GGAG	TACT	True
+run-free variants	g11838|promoter_5UTR|truncated|BsaI	BsaI	GGAG	AATG	True
+run-free variants	g11838|promoter|runcollapsed|BsaI	BsaI	GGAG	TACT	True
+run-free variants	g11838|promoter_5UTR|runcollapsed|BsaI	BsaI	GGAG	AATG	True
+run-free variants	g7377|promoter|runcollapsed|BsaI	BsaI	GGAG	TACT	True
+run-free variants	g7377|promoter_5UTR|runcollapsed|BsaI	BsaI	GGAG	AATG	True
+run-free variants	g10467|promoter|truncated|BsaI	BsaI	GGAG	TACT	True
+run-free variants	g10467|promoter_5UTR|truncated|BsaI	BsaI	GGAG	AATG	True
+run-free variants	g10467|promoter|runcollapsed|BsaI	BsaI	GGAG	TACT	True
+run-free variants	g10467|promoter_5UTR|runcollapsed|BsaI	BsaI	GGAG	AATG	True
+ordering_additions	g227|promoter|BbsI	BbsI	GGAG	TACT	True
+ordering_additions	g227|promoter_5UTR|BbsI	BbsI	GGAG	AATG	True
+ordering_additions	g5973|promoter|BbsI	BbsI	GGAG	TACT	True
+ordering_additions	g4898-dom|promoter|BsaI	BsaI	GGAG	TACT	True
+ordering_additions	g4898-dom|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+ordering_additions	g7110|promoter|BsaI	BsaI	GGAG	TACT	True
+ordering_additions	g7110|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+ordering_additions	g14250|promoter|BsaI	BsaI	GGAG	TACT	True
+ordering_additions	g14250|promoter_5UTR|BsaI	BsaI	GGAG	AATG	True
+ordering_additions	LDR-g227|leader|BsaI	BsaI	TACT	AATG	True

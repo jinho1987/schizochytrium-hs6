@@ -130,6 +130,8 @@ most two per protein family, each with at least 1,000 bp of free upstream space
 
 ### The first round, ready to order
 
+> **Check before ordering.** Seven of the 35 synthesis fragments in `order_sheet_round1_synthesis.fasta` and `runfree_variants_synthesis.fasta` do not give the intended overhangs when digested: those for `g227` and `g5973` (BbsI needs a 2-nt spacer, the sheet uses 1) and `g4898` (SapI leaves a 3-nt overhang, not 4). The other 28 are correct. Corrected fragments, the reason, and a script that checks any future order are in [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §0 and [`validation/`](validation/). The original files are unchanged.
+
 [`ORDER_SHEET_round1`](ORDER_SHEET_round1.html) turns the twelve proposed
 promoters into something a vendor can quote: MoClo overhangs attached
 (`GGAG ... TACT` for promoter alone, `GGAG ... AATG` for promoter + 5'UTR),
@@ -231,6 +233,14 @@ reporter, compare against a known promoter control, and measure activity at 20,
 44 and 68 h in both #4 and HS6. Then use the truncation series to find the
 minimal functional length, which expression data alone cannot give.
 
+The staged procedure that does this is in
+[`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md): a two-reporter ratiometric
+design that cancels copy number and position, controls for autofluorescence and
+for integration into the promoter's own locus, physiological-state sampling
+instead of clock time alone, a pre-registered prediction table, power
+calculations, and gates between stages. It adds one promoter to the order
+(`g7110`, as the in-cis reference) and a standard leader.
+
 ## Files
 
 | file | contents |
@@ -256,7 +266,9 @@ minimal functional length, which expression data alone cannot give.
 | `ko/` | Korean translation of this page, the order sheet and the workarounds |
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
-| `code/` | `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
+| `VALIDATION_PROTOCOL.md` | staged test of the candidates in cells |
+| `validation/` | Stage 1 construct list, corrected and additional fragments, truncation ladder, overhang check, power table |
+| `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
 
 Larger inputs — the assembly, annotation, BAMs and raw reads — are not in this
 repository; see the root README.
