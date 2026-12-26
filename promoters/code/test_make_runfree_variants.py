@@ -24,9 +24,12 @@ What it checks
         derived here from the trimmed promoters: the run collapsed to 7 bp, or the
         3' stretch below the last run. No run of 8 bp or more is left.
      3. The FASTA and the table agree: enzyme, length, domestication flag.
-     4. Fragments that were already correct are byte-identical to the committed ones.
+     4. The committed run-free files are up to date: the FASTA is byte-identical to a
+        fresh run and the table agrees with it. This fails if the generator is changed
+        without regenerating the files, or the other way round.
      5. The domesticated fragments (g4898) equal the separately built g4898-dom parts
-        of validation/ordering_additions.fasta, with the run collapsed.
+        of validation/crosscheck_parts.fasta (or ordering_additions.fasta if an order
+        file is out of date), with the run collapsed.
 
 Run:  python3 test_make_runfree_variants.py       (exit status 1 if anything fails)
 Needs pandas, like the generator. Nothing is written inside the repository.
@@ -244,9 +247,11 @@ check(not bad, "all %d fragments: intended overhangs, two sites each, no SapI" %
 print("\nB2. the sequence inside each fragment, derived independently")
 trimmed = {h.split("|")[0]: s for h, s in read_fasta(P / "key_promoters_trimmed.fasta")}
 spliced = {h.split("|")[0]: s for h, s in read_fasta(P / "key_promoters_promUTR_spliced.fasta")}
-adds_path = P / "validation" / "ordering_additions.fasta"
-adds = ({tuple(h.split("|")[:2]): core_of(s, enzyme_of(h)) for h, s in read_fasta(adds_path)}
-        if adds_path.exists() else {})                 # bare parts, flanks stripped
+adds = {}                                           # bare parts, flanks stripped
+for name in ("crosscheck_parts.fasta", "ordering_additions.fasta"):   # where the manifest puts them
+    path = P / "validation" / name
+    if path.exists():
+        adds.update({tuple(h.split("|")[:2]): core_of(s, enzyme_of(h)) for h, s in read_fasta(path)})
 genes = {g for g, _, _ in new}
 expected, want_keys = {}, set()
 for g in genes:
@@ -276,7 +281,7 @@ check(set(new) == want_keys, "the set of variants equals the one derived from th
       "(%d)" % len(want_keys), "extra: %s; missing: %s" % (sorted(set(new) - want_keys), sorted(want_keys - set(new))))
 wrong = [k for k, (h, s) in new.items() if expected.get(k) is None or core_of(s, enzyme_of(h)) != expected[k]]
 check(not wrong, "every fragment holds exactly the expected sequence (run collapsed to %d bp, or the "
-      "3' stretch below the last run; domesticated parts compared with ordering_additions.fasta)" % COLLAPSE_TO,
+      "3' stretch below the last run; domesticated parts compared with the manifest's g4898-dom)" % COLLAPSE_TO,
       ", ".join("%s %s %s" % k for k in wrong))
 left_runs = [k for k, (h, s) in new.items() if longest_run(core_of(s, enzyme_of(h))) >= RUN_FLAG]
 check(not left_runs, "no variant carries a run of %d bp or more" % RUN_FLAG, ", ".join("%s %s %s" % k for k in left_runs))
@@ -294,18 +299,24 @@ for key, (header, seq) in sorted(new.items()):
         mism.append("%s %s %s" % key)
 check(not mism, "enzyme, length, domestication flag and native-sequence flag match the fragments", "; ".join(mism))
 
-print("\nB4. fragments that were already correct did not change")
+print("\nB4. the committed run-free files are up to date")
 committed = records(P / "runfree_variants_synthesis.fasta")
-ok_before = [k for k, (h, s) in committed.items() if check_fragment(s, enzyme_of(h), k[1])[2]]
-diff = [k for k in ok_before if k not in new or new[k][1] != committed[k][1]]
-check(len(ok_before) > 0 and not diff,
-      "%d committed fragments with the intended overhangs are byte-identical" % len(ok_before),
+diff = sorted(k for k in set(committed) | set(new) if committed.get(k) != new.get(k))
+check(len(committed) > 0 and not diff,
+      "all %d committed fragments are byte-identical to a fresh run (header and sequence)" % len(committed),
       ", ".join("%s %s %s" % k for k in diff))
+ctable = tsv(P / "runfree_variants.tsv")
+cols = ("enzyme_recommended", "enzymes_clean", "domestication_needed", "domestication_changes",
+        "synthesis_fragment_bp", "native_sequence", "max_homopolymer")
+stale = [k for k in table if k not in ctable or any(ctable[k].get(c) != table[k][c] for c in cols)]
+check(set(ctable) == set(table) and not stale,
+      "the committed table agrees with a fresh run (enzyme, length, domestication, run length)",
+      ", ".join("%s %s %s" % k for k in stale))
 
 print("\nB5. domesticated fragments against the separately built g4898-dom")
 flagged = [k for k, (h, s) in new.items() if h.endswith("|domesticated")]
 if not adds:
-    print("  skipped: %s not found" % adds_path.name)
+    print("  skipped: %s not found" % "crosscheck_parts.fasta")
 else:
     wrong = [k for k in flagged if enzyme_of(new[k][0]) != "BsaI" or (k[0] + "-dom", k[1]) not in adds
              or n_sites(core_of(new[k][1], "BsaI"), "BsaI") != 0]

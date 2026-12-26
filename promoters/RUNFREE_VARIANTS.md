@@ -47,17 +47,30 @@ version is offered.
 around, and mild enough that accepting it is reasonable. The collapsed
 version removes a single base.
 
+**`g4898`** also needs domestication: no enzyme that can carry a 4-nt fusion
+site is clean (internal sites: BsaI 2, BsmBI 2, BbsI 1), and SapI, which cuts
+nowhere inside, leaves a 3-nt overhang. Its run-free fragments are therefore
+BsaI fragments with 2 single-base changes (`domestication_changes`; the FASTA
+header says `domesticated`); `make_order_sheet.py` makes the same change. The
+alternative is to assemble the native sequence without a type IIS enzyme (HiFi
+or Gibson).
+
 ## Checks
 
 Every variant was re-examined rather than assumed:
 
 - the type IIS enzyme is re-picked on each variant, because both operations
   move sequence against the overhang junctions and can create or remove a
-  site; all variants came out clean for an enzyme, so none needs domestication
+  site. Only enzymes that can carry a 4-nt fusion site are considered
+  (BsaI, BsmBI, BbsI); SapI leaves a 3-nt overhang and is never chosen.
+- 10 of the 12 variants came out clean for an enzyme; the other 2 (g4898) needed
+  domestication, as noted above
 - after either fix, **no variant carries a run of 8 bp or more**
-- all 12 records: exactly two enzyme sites, correct overhangs, correct length,
-  and for truncated parts the sequence is a verbatim substring of the native
-  promoter
+- all 12 records: exactly two enzyme sites and, for truncated parts, a sequence
+  that is a verbatim 3' stretch of the native promoter (both checked when this
+  file is generated; nothing is written if one fails)
+- the overhangs each fragment gives after digestion are checked by simulation:
+  `python code/verify_overhangs.py runfree_variants_synthesis.fasta`
 
 ## Files
 

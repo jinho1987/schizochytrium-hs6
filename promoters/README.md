@@ -130,7 +130,7 @@ most two per protein family, each with at least 1,000 bp of free upstream space
 
 ### The first round, ready to order
 
-> **Check before ordering.** Seven of the 35 synthesis fragments in `order_sheet_round1_synthesis.fasta` and `runfree_variants_synthesis.fasta` do not give the intended overhangs when digested: those for `g227` and `g5973` (BbsI needs a 2-nt spacer, the sheet uses 1) and `g4898` (SapI leaves a 3-nt overhang, not 4). The other 28 are correct. Corrected fragments, the reason, and a script that checks any future order are in [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §0 and [`validation/`](validation/). The original files are unchanged: `code/make_order_sheet.py` and `code/make_runfree_variants.py` have since been fixed (enzyme-specific spacer, SapI never chosen), but these files were made before the fix and have not been regenerated.
+> **Order files checked.** The first version of the order sheet and the run-free file gave the wrong overhang for 7 of their 35 synthesis fragments: `g227` and `g5973` (BbsI cuts 2 nt from its site, the sheet used a 1-nt spacer) and `g4898` (SapI leaves a 3-nt overhang, not 4). The generators were fixed and both files regenerated, and all 35 fragments now give the intended overhangs in a simulated digestion ([`code/verify_overhangs.py`](code/verify_overhangs.py)); the tests repeat the check offline and fail if a committed order file is out of date. One consequence: `g4898` has no enzyme left that is both clean and able to make a 4-nt fusion site, so its fragments are now **domesticated** for BsaI (two single-base changes). What changed, and the native-sequence alternative, are in [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §0.1. This is a computer simulation; nothing has been tested at the bench yet.
 
 [`ORDER_SHEET_round1`](ORDER_SHEET_round1.html) turns the twelve proposed
 promoters into something a vendor can quote: MoClo overhangs attached
@@ -138,12 +138,17 @@ promoters into something a vendor can quote: MoClo overhangs attached
 per-enzyme type IIS site counts recomputed on the sequences actually being
 ordered, and PCR primers for amplifying the same parts from genomic DNA.
 
-**No domestication is needed.** Every part has at least one type IIS enzyme that
-cuts nowhere inside it, so no base of any promoter is altered — nine are clean
-for BsaI, with BbsI for `g227` and `g5973`, BsmBI for `g1827` and SapI for
-`g4898`. Note that the `type_IIS_sites` column in `cloning_round1_proposed.tsv`
-was measured on the earlier length-refined regions and does **not** apply to the
-trimmed sequences; the order sheet's counts supersede it.
+**One promoter is domesticated.** Every part has at least one type IIS enzyme
+that cuts nowhere inside it and can make a 4-nt fusion site, except `g4898`
+(internal sites: BsaI 2, BsmBI 2, BbsI 1; SapI cuts nowhere inside but leaves a
+3-nt overhang). So eight of the twelve promoters assemble with BsaI as they are,
+`g1827` with BsmBI, and `g227` and `g5973` with BbsI. `g4898` is ordered with
+two single-base changes (C to T and A to G, 1,309 and 1,202 bp from the TSS) so
+that it can use BsaI too; assembling its native sequence needs HiFi or Gibson
+instead. Every other promoter keeps its native sequence. Note that the
+`type_IIS_sites` column in `cloning_round1_proposed.tsv` was measured on the
+earlier length-refined regions and does **not** apply to the trimmed sequences;
+the order sheet's counts supersede it.
 
 One trap worth repeating: a site can be created by the overhang. BsaI cuts
 nowhere inside `g5973`'s promoter, but the part begins `ACC`, and `GGAG` in
@@ -267,8 +272,8 @@ calculations, and gates between stages. It adds one promoter to the order
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
 | `VALIDATION_PROTOCOL.md` | staged test of the candidates in cells |
-| `validation/` | Stage 1 construct list, corrected and additional fragments, truncation ladder, overhang check, power table |
-| `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `test_make_order_sheet.py` and `test_make_runfree_variants.py` run the two generators offline and check them; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
+| `validation/` | Stage 1 construct list, additional fragments to order (reference promoters, standard leader), independently rebuilt cross-check parts, truncation ladder, overhang check, power table |
+| `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `test_make_order_sheet.py` and `test_make_runfree_variants.py` run the two generators offline, check them by simulated digestion and fail if the committed order files are out of date; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
 
 Larger inputs — the assembly, annotation, BAMs and raw reads — are not in this
 repository; see the root README.

@@ -12,8 +12,8 @@ Two part types per promoter, both anchored on the same estimated TSS:
 - **`promoter`** - trimmed promoter only, MoClo overhangs `GGAG ... TACT`
 - **`promoter_5UTR`** - trimmed promoter + spliced native 5'UTR, `GGAG ... AATG`
 
-Ordering the promoter-only set is 16762 bp of synthesis across 12 fragments;
-both sets together are 33569 bp across 23 fragments. The PCR route costs
+Ordering the promoter-only set is 16764 bp of synthesis across 12 fragments;
+both sets together are 33571 bp across 23 fragments. The PCR route costs
 46 oligos instead.
 
 | gene | product | TPM | part bp | fragment bp | enzyme | notes |
@@ -21,12 +21,12 @@ both sets together are 33569 bp across 23 fragments. The PCR route costs
 | `g1020` | Peptidyl-prolyl cis-trans isomerase | 2759 | 1500 | 1526 | BsaI | - |
 | `g7001` | Large ribosomal subunit protein P1 | 1144 | 1500 | 1526 | BsaI | - |
 | `g35` | Ubiquitin-conjugating enzyme E2-17 kDa | 1846 | 1500 | 1526 | BsaI | - |
-| `g227` | Elongation factor 2 | 1605 | 1500 | 1526 | BbsI | - |
+| `g227` | Elongation factor 2 | 1605 | 1500 | 1528 | BbsI | - |
 | `g3711` | Large ribosomal subunit protein eL28 | 1055 | 1088 | 1114 | BsaI | - |
-| `g5973` | Cytochrome c oxidase subunit 6b-3 | 2087 | 1500 | 1526 | BbsI | - |
+| `g5973` | Cytochrome c oxidase subunit 6b-3 | 2087 | 1500 | 1528 | BbsI | - |
 | `g10972` | Legumain | 1113 | 1074 | 1100 | BsaI | - |
 | `g1827` | Probable dual specificity protein phosphatase DDB_G0269404 | 929 | 1500 | 1526 | BsmBI | - |
-| `g4898` | Oxidoreductase NAD-binding domain-containing protein 1 | 734 | 1500 | 1528 | SapI | >=8bp homopolymer (8) |
+| `g4898` | Oxidoreductase NAD-binding domain-containing protein 1 | 734 | 1500 | 1526 | BsaI | >=8bp homopolymer (8); domesticated |
 | `g11838` | *no SwissProt hit* | 292 | 1500 | 1526 | BsaI | >=8bp homopolymer (9) |
 | `g7377` | Sulfotransferase ssu-1 | 139 | 786 | 812 | BsaI | >=8bp homopolymer (9) |
 | `g10467` | Carnitine monooxygenase oxygenase subunit | 102 | 1500 | 1526 | BsaI | >=8bp homopolymer (20) |
@@ -37,10 +37,14 @@ Counts were recomputed **on the sequences actually being ordered**. The
 `type_IIS_sites` column in `cloning_round1_proposed.tsv` was measured on the
 earlier length-refined regions and does not apply to these.
 
-Every part has at least one enzyme that cuts nowhere inside it, so **no
-domestication is needed** - no base of any promoter is altered. Nine of the
-twelve are clean for BsaI; `g227` and `g5973` take BbsI, `g1827` BsmBI and
-`g4898` SapI.
+Every part has at least one enzyme that cuts nowhere inside it and can carry a
+4-nt fusion site, except `g4898` (internal sites: BsaI 2, BsmBI 2, BbsI 1). SapI
+is not an option, since it leaves a 3-nt overhang. Those promoters are therefore
+**domesticated** for BsaI, one base changed per site (`domestication_changes`;
+the FASTA header says `domesticated`), and every other promoter keeps its native
+sequence. The alternative is to assemble the native sequence without a type IIS
+enzyme (HiFi or Gibson assembly). 8 of the 12 promoters assemble with BsaI as
+they are; `g1827` with BsmBI; `g227`, `g5973` with BbsI.
 
 `g5973` is the one case worth explaining: BsaI cuts nowhere in the promoter,
 but the part begins `ACC`, and the MoClo `GGAG` overhang in front of it spells
@@ -69,6 +73,11 @@ synthesised fragment are the same molecule. Annealing Tm 61.2-62.9 C,
 largest within-pair difference 1.0 C. Full oligo lengths are 31-57 nt,
 since the 5' end is pinned to the part boundary and only the length can vary -
 an AT-rich boundary therefore needs a long annealing stretch to reach 62 C.
+
+For the domesticated promoter(s) `g4898` the primers amplify the native
+template, which still carries the internal site(s), so the PCR product needs the
+same base changes (for example by overlap PCR) before Golden Gate; the `note`
+column of the primer table says so.
 
 Two things this does **not** do, both of which matter before you order:
 

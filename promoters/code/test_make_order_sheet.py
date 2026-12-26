@@ -13,9 +13,13 @@ What it checks
   2. No fragment uses SapI, and each carries exactly two sites of its own enzyme.
   3. The FASTA, the order table and the primer table agree with one another:
      enzyme, length, domestication flag, and primer tails equal to the fragment ends.
-  4. Fragments built with BsaI or BsmBI are byte-identical to the committed ones.
+  4. The committed order files are up to date: the FASTA is byte-identical to a fresh
+     run, and the order and primer tables agree with it on enzyme, length,
+     domestication and primers. This fails if a generator is changed without
+     regenerating the files, or the other way round.
   5. The BbsI fragments and the domesticated g4898 equal the parts that
-     make_assay_manifest.py builds separately (validation/ordering_additions.fasta).
+     make_assay_manifest.py builds separately (validation/crosscheck_parts.fasta, or
+     ordering_additions.fasta if an order file is out of date).
 
 Run:  python3 test_make_order_sheet.py        (exit status 1 if anything fails)
 Needs pandas, like the generator. Nothing is written inside the repository.
@@ -139,22 +143,33 @@ for key, (header, seq) in sorted(new.items()):
 check(not mism, "enzyme, length, domestication flag and primer tails match the fragments",
       "; ".join(mism))
 
-# ---- 4. the correct fragments did not change -------------------------------------
-print("\n4. BsaI and BsmBI fragments are unchanged")
+# ---- 4. the committed files are what the generator produces now ----------------------
+print("\n4. the committed order files are up to date")
 committed = records(P / "order_sheet_round1_synthesis.fasta")
-same = [k for k, (h, s) in committed.items() if enzyme_of(h) in ("BsaI", "BsmBI")]
-diff = [k for k in same if k not in new or new[k][1] != committed[k][1]]
-check(len(same) > 0 and not diff,
-      "%d BsaI/BsmBI fragments are byte-identical to the committed ones" % len(same),
+diff = sorted(k for k in set(committed) | set(new) if committed.get(k) != new.get(k))
+check(len(committed) > 0 and not diff,
+      "all %d committed fragments are byte-identical to a fresh run (header and sequence)" % len(committed),
       ", ".join("%s %s" % k for k in diff))
+ctable, cprimers = tsv(P / "order_sheet_round1.tsv"), tsv(P / "order_sheet_round1_primers.tsv")
+cols = ("enzyme_recommended", "enzymes_clean", "domestication_needed", "domestication_changes",
+        "synthesis_fragment_bp", "synthesis_risk")
+pcols = ("enzyme", "fwd_primer", "rev_primer", "product_bp", "note")
+stale = [k for k in table if k not in ctable or k not in cprimers
+         or any(ctable[k].get(c) != table[k][c] for c in cols)
+         or any(cprimers[k].get(c) != primers[k][c] for c in pcols)]
+check(set(ctable) == set(table) == set(cprimers) and not stale,
+      "the committed order and primer tables agree with a fresh run (enzyme, length, "
+      "domestication, primers)", ", ".join("%s %s" % k for k in stale))
 
 # ---- 5. cross-check against the separately built parts ----------------------------
 print("\n5. against the parts that make_assay_manifest.py builds")
-adds_path = P / "validation" / "ordering_additions.fasta"
-if not adds_path.exists():
-    print("  skipped: %s not found" % adds_path.name)
+adds = {}
+for name in ("crosscheck_parts.fasta", "ordering_additions.fasta"):   # where the manifest puts them
+    if (P / "validation" / name).exists():
+        adds.update(records(P / "validation" / name))
+if not adds:
+    print("  skipped: no manifest output found under validation/")
 else:
-    adds = records(adds_path)
     wrong, n = [], 0
     for (gene, part), (header, seq) in sorted(new.items()):
         if enzyme_of(header) == "BbsI":

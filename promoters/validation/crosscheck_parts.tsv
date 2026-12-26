@@ -1,0 +1,8 @@
+gene_id	part	reason	enzyme	part_bp	fragment_bp	overhang_ok	note
+g227	promoter	BbsI part with the 2-nt spacer, rebuilt independently; identical to the round-1 fragment	BbsI	1500	1528	True	
+g227	promoter_5UTR	BbsI part with the 2-nt spacer, rebuilt independently; identical to the round-1 fragment	BbsI	1550	1578	True	
+g5973	promoter	BbsI part with the 2-nt spacer, rebuilt independently; identical to the round-1 fragment	BbsI	1500	1528	True	
+g4898	promoter	native sequence: no clean 4-nt enzyme	none	1500			no 4-nt-overhang enzyme is clean; assemble the native sequence enzyme-free (HiFi/Gibson) from PCR if it is wanted
+g4898-dom	promoter	domesticated BsaI part (two bases changed), rebuilt independently; identical to the round-1 fragment	BsaI	1500	1526	True	BsaI@192 C>T (1309 bp from TSS); BsaI@299 A>G (1202 bp from TSS)
+g4898	promoter_5UTR	native sequence: no clean 4-nt enzyme	none	1579			no 4-nt-overhang enzyme is clean; assemble the native sequence enzyme-free (HiFi/Gibson) from PCR if it is wanted
+g4898-dom	promoter_5UTR	domesticated BsaI part (two bases changed), rebuilt independently; identical to the round-1 fragment	BsaI	1579	1605	True	BsaI@192 C>T (1309 bp from TSS); BsaI@299 A>G (1202 bp from TSS)

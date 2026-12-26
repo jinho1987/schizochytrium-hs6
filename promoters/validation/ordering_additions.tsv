@@ -1,11 +1,4 @@
 gene_id	part	reason	enzyme	part_bp	fragment_bp	overhang_ok	note
-g227	promoter	replaces round-1 fragment (BbsI needs a 2-nt spacer)	BbsI	1500	1528	True	
-g227	promoter_5UTR	replaces round-1 fragment (BbsI needs a 2-nt spacer)	BbsI	1550	1578	True	
-g5973	promoter	replaces round-1 fragment (BbsI needs a 2-nt spacer)	BbsI	1500	1528	True	
-g4898	promoter	round-1 SapI fragment cannot give a 4-nt overhang	none	1500			no 4-nt-overhang enzyme is clean; native sequence: use enzyme-free (HiFi/Gibson) assembly from PCR
-g4898-dom	promoter	OPTION: BsaI-compatible by changing the native sequence	BsaI	1500	1526	True	BsaI@192 C>T (1309 bp from TSS); BsaI@299 A>G (1202 bp from TSS)
-g4898	promoter_5UTR	round-1 SapI fragment cannot give a 4-nt overhang	none	1579			no 4-nt-overhang enzyme is clean; native sequence: use enzyme-free (HiFi/Gibson) assembly from PCR
-g4898-dom	promoter_5UTR	OPTION: BsaI-compatible by changing the native sequence	BsaI	1579	1605	True	BsaI@192 C>T (1309 bp from TSS); BsaI@299 A>G (1202 bp from TSS)
 g7110	promoter	in-cis reference promoter (flat, unidirectional, no type IIS sites)	BsaI	1500	1526	True	
 g7110	promoter_5UTR	in-cis reference promoter (flat, unidirectional, no type IIS sites)	BsaI	1550	1576	True	
 g14250	promoter	in-cis reference promoter (flat, unidirectional, no type IIS sites)	BsaI	1500	1526	True	

@@ -4,23 +4,28 @@ Everything is read from this repository (nothing from the manuscript drive), so
 it can be re-run by anyone. Writes to ../validation/:
 
   stage1_constructs.tsv         the Stage 1 construct list (26 rows)
-  ordering_additions.tsv/.fasta parts to ADD to or REPLACE in the round-1 order:
-                                  - corrected BbsI fragments (g227, g5973)
+  ordering_additions.tsv/.fasta parts to ORDER IN ADDITION to the round-1 order sheet:
                                   - in-cis reference promoters (g7110, g14250)
                                   - the standard 5'UTR (leader) part
-                                  - optional domesticated g4898 (see below)
+                                  - and any part rebuilt here that differs from the
+                                    committed round-1 fragment (none while
+                                    order_sheet_round1_synthesis.fasta is current)
+  crosscheck_parts.tsv/.fasta   parts rebuilt here independently of make_order_sheet.py
+                                that are already in the round-1 sheet and match it byte
+                                for byte: the BbsI parts (g227, g5973) and the
+                                domesticated g4898 (g4898-dom). NOT to be ordered again;
+                                the two test scripts use them as a reference.
   stage3_truncation_ladder.tsv  5' truncations of every round-1 + reference promoter
   overhang_check.tsv            digestion check of every fragment in the repo and here
 
-Why a corrected set exists. make_order_sheet.py and make_runfree_variants.py used to
-flank every part with one spacer length and a 4-nt overhang, whatever the enzyme.
-That is right for BsaI and BsmBI. BbsI cuts 2 nt from its site, so its fragments
-yield GAGN instead of GGAG; SapI leaves a 3-nt overhang and cannot give a 4-nt
-fusion site. Of the 35 fragments in order_sheet_round1_synthesis.fasta and
-runfree_variants_synthesis.fasta, 28 are fine and 7 are not (see verify_overhangs.py).
-Both scripts now use the enzyme-specific spacer and never pick SapI, but the order
-files in this folder were made before that fix and have not been regenerated, so
-they are left untouched.
+History. make_order_sheet.py and make_runfree_variants.py first flanked every part
+with one spacer length and a 4-nt overhang, whatever the enzyme. That is right for
+BsaI and BsmBI. BbsI cuts 2 nt from its site, so its fragments yielded GAGN instead
+of GGAG; SapI leaves a 3-nt overhang and cannot give a 4-nt fusion site. 7 of the 35
+fragments were wrong (see verify_overhangs.py). Both scripts now use the
+enzyme-specific spacer and never pick SapI, and the order files in this folder have
+been regenerated with them. g4898 has no clean 4-nt enzyme, so it is domesticated for
+BsaI (two bases changed); the native sequence needs enzyme-free assembly.
 
 Run from anywhere:  python3 make_assay_manifest.py
 Self-test: the script first rebuilds the 23 round-1 parts and requires the site
@@ -159,48 +164,64 @@ for r in order:
         same_frag += 1
     else:
         differ += 1
-print("self-test: site counts agree for %d/%d parts; %d fragments byte-identical to the repo's; "
-      "%d give the wrong overhangs in the repo (made before the spacer fix) and are rebuilt "
-      "with enzyme-specific geometry" % (ok_counts, len(order), same_frag, differ))
+print("self-test: site counts agree for %d/%d parts; %d committed fragments are byte-identical to "
+      "the independent rebuild%s" % (ok_counts, len(order), same_frag,
+                                      "" if not differ else
+                                      "; %d give the wrong overhangs (order files made before the spacer "
+                                      "fix) and are replaced in ordering_additions" % differ))
 
 
-# ------------------------------------------------- ordering additions & fixes --
-additions, fasta_out = [], []
+# ------------------------------------------------- ordering additions & checks --
+FIELDS = ["gene_id", "part", "reason", "enzyme", "part_bp", "fragment_bp", "overhang_ok", "note"]
+additions, fasta_out = [], []          # to order, in addition to the round-1 sheet
+crosscheck, cross_fasta = [], []       # rebuilt here and already in the round-1 sheet
 
 
-def add(gene, part, core, why, note=""):
+def add(gene, part, core, why, note="", same_as=None, why_same=None):
+    """Build one part. `same_as` is the round-1 fragment it should equal. If it does, the
+    part is already in the order sheet: it goes to the cross-check list (reason `why_same`)
+    and must not be ordered again. Otherwise it is something to order and goes to the
+    additions. A part with no clean enzyme has no fragment and is recorded as a note."""
     enzyme, clean = choose_enzyme(core, part)
     if enzyme is None:
-        additions.append({"gene_id": gene, "part": part, "reason": why, "enzyme": "none",
-                          "part_bp": len(core), "fragment_bp": "", "overhang_ok": "",
-                          "note": ("no 4-nt-overhang enzyme is clean; " + note).strip("; ")})
+        crosscheck.append({"gene_id": gene, "part": part, "reason": why, "enzyme": "none",
+                           "part_bp": len(core), "fragment_bp": "", "overhang_ok": "",
+                           "note": ("no 4-nt-overhang enzyme is clean; " + note).strip("; ")})
         return None
     frag = flank(core, enzyme, part)
     ok = check_fragment(frag, enzyme, part)[2]
-    additions.append({"gene_id": gene, "part": part, "reason": why, "enzyme": enzyme,
-                      "part_bp": len(core), "fragment_bp": len(frag), "overhang_ok": ok,
-                      "note": note})
-    fasta_out.append(">%s|%s|%s_synthesis_%dbp\n%s\n" % (gene, part, enzyme, len(frag), frag))
+    already = same_as is not None and frag == same_as
+    row = {"gene_id": gene, "part": part, "reason": why_same if already else why,
+           "enzyme": enzyme, "part_bp": len(core), "fragment_bp": len(frag),
+           "overhang_ok": ok, "note": note}
+    record = ">%s|%s|%s_synthesis_%dbp\n%s\n" % (gene, part, enzyme, len(frag), frag)
+    (crosscheck if already else additions).append(row)
+    (cross_fasta if already else fasta_out).append(record)
     return enzyme
 
 
-# (a) corrected: the round-1 parts whose recommended enzyme was BbsI or SapI
+# (a) the round-1 parts that use BbsI (2-nt spacer), rebuilt here and compared with the sheet
 for r in order:
     if r["enzyme_recommended"] == "BbsI":
-        add(r["gene_id"], r["part"], part_sequence(r["gene_id"], r["part"]),
-            "replaces round-1 fragment (BbsI needs a 2-nt spacer)")
+        g, part = r["gene_id"], r["part"]
+        add(g, part, part_sequence(g, part), "replaces round-1 fragment (BbsI needs a 2-nt spacer)",
+            same_as=repo_frags[(g, part)],
+            why_same="BbsI part with the 2-nt spacer, rebuilt independently; identical to the "
+                     "round-1 fragment")
 
-# (b) g4898: BsaI 2 sites, BsmBI 2, BbsI 1 -> no 4-nt enzyme is clean. Round 1 chose SapI,
-#     which cannot make GGAG. Options: domesticate (below) or assemble without Golden Gate.
+# (b) g4898: BsaI 2 sites, BsmBI 2, BbsI 1 -> no 4-nt enzyme is clean for the native sequence.
+#     The order sheet domesticates it for BsaI (two bases changed); rebuilt separately here.
 for part in ("promoter", "promoter_5UTR"):
     core = part_sequence("g4898", part)
-    add("g4898", part, core, "round-1 SapI fragment cannot give a 4-nt overhang",
-        "native sequence: use enzyme-free (HiFi/Gibson) assembly from PCR")
+    add("g4898", part, core, "native sequence: no clean 4-nt enzyme",
+        "assemble the native sequence enzyme-free (HiFi/Gibson) from PCR if it is wanted")
     assert core.startswith(trimmed["g4898"])         # promoter, then (for the 5'UTR part) its UTR
     dom, notes = domesticate(core, "BsaI", tss=len(trimmed["g4898"]))
     assert not sites(dom, "BsaI")
-    add("g4898-dom", part, dom, "OPTION: BsaI-compatible by changing the native sequence",
-        "; ".join(notes))
+    add("g4898-dom", part, dom, "replaces round-1 SapI fragment (SapI cannot give a 4-nt overhang)",
+        "; ".join(notes), same_as=repo_frags.get(("g4898", part)),
+        why_same="domesticated BsaI part (two bases changed), rebuilt independently; identical "
+                 "to the round-1 fragment")
 
 # (c) in-cis reference promoters, not in round 1
 for g in REFERENCE_GENES:
@@ -215,15 +236,25 @@ assert spliced[g].startswith(trimmed[g])
 leader = spliced[g][len(trimmed[g]):]
 add("LDR-" + g, "leader", leader, "standard 5'UTR for every promoter-only construct")
 
-with open(V / "ordering_additions.tsv", "w", newline="") as fh:
-    w = csv.DictWriter(fh, fieldnames=list(additions[0]), delimiter="\t")
-    w.writeheader()
-    w.writerows(additions)
+
+def write_tsv(path, rows):
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, delimiter="\t")
+        w.writeheader()
+        w.writerows(rows)
+
+
+write_tsv(V / "ordering_additions.tsv", additions)
 (V / "ordering_additions.fasta").write_text("".join(fasta_out))
-print("ordering_additions: %d rows, %d fragments written" % (len(additions), len(fasta_out)))
-for a in additions:
-    print("  %-10s %-14s %-6s %5s bp  ok=%-5s %s" % (a["gene_id"], a["part"], a["enzyme"],
-                                                    a["part_bp"], a["overhang_ok"], a["reason"]))
+write_tsv(V / "crosscheck_parts.tsv", crosscheck)
+(V / "crosscheck_parts.fasta").write_text("".join(cross_fasta))
+print("ordering_additions: %d rows, %d fragments written (to order)" % (len(additions), len(fasta_out)))
+print("crosscheck_parts: %d rows, %d fragments written (already in the round-1 sheet)"
+      % (len(crosscheck), len(cross_fasta)))
+for label, rows_ in (("order", additions), ("cross-check", crosscheck)):
+    for a in rows_:
+        print("  %-11s %-10s %-14s %-6s %5s bp  ok=%-5s %s" % (label, a["gene_id"], a["part"], a["enzyme"],
+                                                              a["part_bp"], a["overhang_ok"], a["reason"]))
 
 
 # ----------------------------------------------------------- stage 1 table --
@@ -236,6 +267,16 @@ def predicted(gene):
             "flags": k.get("flags", "")}
 
 
+def assembly_for(core, part):
+    """(enzyme, domesticated): an enzyme that is clean for the native part, else the first
+    one that is clean after domestication, which is what make_order_sheet.py orders."""
+    enzyme, _ = choose_enzyme(core, part)
+    if enzyme:
+        return enzyme, False
+    dom, _ = domesticate(core, ASSEMBLY_ENZYMES[0])
+    return (ASSEMBLY_ENZYMES[0], True) if usable(dom, ASSEMBLY_ENZYMES[0], part) else (None, False)
+
+
 def construct_note(gene, part):
     notes = []
     if gene == "g227" and part == "promoter":
@@ -245,8 +286,8 @@ def construct_note(gene, part):
         notes.append("no promoter+5'UTR part (estimated 5'UTR 0 bp); first CDS exon has 0.23 of median depth, "
                      "the lowest of the twelve - check the start by RACE first")
     if gene == "g4898":
-        notes.append("no clean 4-nt enzyme for the native sequence: assemble by HiFi/Gibson, or use g4898-dom "
-                     "(two bases changed) from ordering_additions")
+        notes.append("no clean 4-nt enzyme for the native sequence: the order sheet carries g4898-dom "
+                     "(BsaI, two bases changed); the native sequence needs HiFi/Gibson (Stage 3f compares them)")
     if gene == "g10467":
         notes.append("20 bp poly-T at 298-318 bp from the TSS; run-free variants in runfree_variants.tsv "
                      "(BsaI fragments; overhangs verified)")
@@ -261,13 +302,14 @@ rows = []
 for r in order:
     g, part = r["gene_id"], r["part"]
     core = part_sequence(g, part)
-    enzyme, _ = choose_enzyme(core, part)
+    enzyme, domesticated = assembly_for(core, part)
     leader_note = "native 5'UTR (spliced)" if part == "promoter_5UTR" else "standard leader LDR-%s" % STD_LEADER_GENE
     role = "benchmark" if g == "g227" and part == "promoter_5UTR" else "test"
     rows.append({"construct_id": "S1-%s-%s" % (g, "P" if part == "promoter" else "PU"),
                  "role": role, "test_promoter": g, "test_part": part, "test_part_bp": len(core),
                  "leader": leader_note, "reference_cassette": "%s (promoter_5UTR)" % ref_gene,
-                 "assembly_enzyme": enzyme or "none clean (see ordering_additions)",
+                 "assembly_enzyme": ((enzyme + ", domesticated" if domesticated else enzyme)
+                                    or "none clean"),
                  **predicted(g), "synthesis_risk": r["synthesis_risk"],
                  "clones_target": CLONES_TARGET, "strain_stage1": "#4",
                  "notes": construct_note(g, part)})
@@ -313,7 +355,8 @@ print("stage3_truncation_ladder: %d fragments for %d promoters" % (len(ladder), 
 check = []
 for label, path in [("round-1 order", P / "order_sheet_round1_synthesis.fasta"),
                     ("run-free variants", P / "runfree_variants_synthesis.fasta"),
-                    ("ordering_additions", V / "ordering_additions.fasta")]:
+                    ("ordering_additions", V / "ordering_additions.fasta"),
+                    ("cross-check parts", V / "crosscheck_parts.fasta")]:
     for h, s in read_fasta(path):
         f = h.split("|")
         enz = next((e for e in ENZYMES if e in h), None)
@@ -324,6 +367,6 @@ with open(V / "overhang_check.tsv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(check[0]), delimiter="\t")
     w.writeheader()
     w.writerows(check)
-for label in ("round-1 order", "run-free variants", "ordering_additions"):
+for label in ("round-1 order", "run-free variants", "ordering_additions", "cross-check parts"):
     sub = [c for c in check if c["file"] == label]
     print("overhang check, %-18s %d fragments, %d wrong" % (label, len(sub), sum(not c["overhangs_correct"] for c in sub)))

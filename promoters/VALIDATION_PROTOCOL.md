@@ -17,22 +17,22 @@ Cloning the 1–1.5 kb in front of a reporter and reading it out at 20, 44 and 6
 
 Three findings that change what to buy.
 
-**0.1 Seven fragments in the current order files do not give the intended overhangs.** [`code/verify_overhangs.py`](code/verify_overhangs.py) simulates the digestion of each synthesis fragment. Of 35 fragments in `order_sheet_round1_synthesis.fasta` and `runfree_variants_synthesis.fasta`, 28 are right and 7 are not:
+**0.1 The first version of the order files had seven fragments with the wrong overhangs. They are corrected.** [`code/verify_overhangs.py`](code/verify_overhangs.py) simulates the digestion of each synthesis fragment. Of the 35 fragments in the first version of `order_sheet_round1_synthesis.fasta` and `runfree_variants_synthesis.fasta`, 28 were right and 7 were not:
 
 | fragments | enzyme | left overhang produced | cause |
 |---|---|---|---|
-| g227 promoter, g227 promoter_5UTR, g5973 promoter | BbsI | `GAGN` (wanted `GGAG`) | BbsI cuts 2 nt from its site; the sheet uses a 1-nt spacer |
+| g227 promoter, g227 promoter_5UTR, g5973 promoter | BbsI | `GAGN` (wanted `GGAG`) | BbsI cuts 2 nt from its site; the sheet used a 1-nt spacer |
 | g4898 promoter, g4898 promoter_5UTR, and the same two run-collapsed variants | SapI | `GGA`, 3 nt (wanted `GGAG`) | SapI leaves a 3-nt overhang and cannot make a 4-nt fusion site |
 
-The BsaI and BsmBI fragments are correct (`make_assay_manifest.py` rebuilds the 18 in the round-1 sheet byte for byte). The PCR primers share the tails of these fragments, so the PCR route inherits the same fault. Nothing in the original files has been changed.
+The BsaI and BsmBI fragments were correct. The PCR primers share the tails of these fragments, so the PCR route had the same fault.
 
-Both generators, [`code/make_order_sheet.py`](code/make_order_sheet.py) and [`code/make_runfree_variants.py`](code/make_runfree_variants.py), have since been fixed: each uses the enzyme-specific spacer and never picks SapI, and [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) and [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) check their output offline against the digestion simulation. The order files in this folder were made before the fix and have not been regenerated. Re-running the generators corrects the three BbsI fragments in the order sheet, turns the two g4898 fragments in each file into BsaI fragments with the same two-base change as `g4898-dom` (below), and leaves the other 28 identical.
+**What was done.** Both generators, [`code/make_order_sheet.py`](code/make_order_sheet.py) and [`code/make_runfree_variants.py`](code/make_runfree_variants.py), now use the enzyme-specific spacer and never pick SapI, and both order files were regenerated with them. In the order sheet the three BbsI fragments got the 2-nt spacer (g227 promoter 1,528 bp, g227 promoter_5UTR 1,578 bp, g5973 promoter 1,528 bp), and the two g4898 fragments became BsaI fragments with the two-base change described below (1,526 and 1,605 bp); the PCR primer table changed with them. In the run-free file the two g4898 variants changed in the same way (1,525 and 1,604 bp). The sequences of the other 28 fragments are unchanged. All 35 fragments now give the intended overhangs in the digestion simulation, and [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) and [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) repeat that check offline and fail if a committed order file no longer matches its generator. **If an order was placed from the first version, these seven fragments, and the primers that go with them, are the ones to replace.** The result is a computer simulation of the digest; no fragment has been cloned yet.
 
-Corrected fragments are in [`validation/ordering_additions.fasta`](validation/ordering_additions.fasta) (`.tsv` alongside): g227 ×2 and g5973 with a 2-nt BbsI spacer, all checked by simulated digestion.
+The same parts were rebuilt independently by `make_assay_manifest.py` and are in [`validation/crosscheck_parts.fasta`](validation/crosscheck_parts.fasta) (`.tsv` alongside). They are identical to the order sheet, so **do not order them a second time**: they are the reference that the tests compare against, and they would show a regression in either code path.
 
-**g4898 has no clean 4-nt enzyme** for its native sequence (BsaI 2 sites, BsmBI 2, BbsI 1). Two options: assemble the native sequence by HiFi/Gibson from PCR, or use the two-base domesticated version `g4898-dom` (C>T at 192 and A>G at 299 from the promoter's 5′ end, i.e. 1,309 and 1,202 bp from the TSS, in the distal part). The g4898 ladder fragments of 1,000 bp or shorter stop short of the two BsaI sites, which lie 1,202 and 1,309 bp from the TSS, so they are clean for BsaI as they stand.
+**g4898 has no clean 4-nt enzyme** for its native sequence (BsaI 2 sites, BsmBI 2, BbsI 1). The order sheet and the run-free file therefore carry the two-base domesticated version `g4898-dom` for BsaI (C>T at 192 and A>G at 299 from the promoter's 5′ end, i.e. 1,309 and 1,202 bp from the TSS, in the distal part), marked `domesticated` in the FASTA header and listed in the `domestication_changes` column of the tables. To test the native sequence, assemble it by HiFi/Gibson from PCR; Stage 3f compares the two. The PCR primers amplify the native template, so for the domesticated parts the PCR product needs the same two base changes (for example by overlap PCR) before Golden Gate. The g4898 ladder fragments of 1,000 bp or shorter stop short of the two BsaI sites, which lie 1,202 and 1,309 bp from the TSS, so they are clean for BsaI as they stand.
 
-**0.2 Add an in-cis reference promoter: g7110.** Stage 1 needs a second, invariant promoter in every construct (see §2). Among the tandem constitutive promoters that the repository marks reliable and unflagged, `g7110` (ribosomal protein uL6) combines the lowest CV (0.074), one of the flattest profiles (log2 68 h/20 h = −0.01), a 50 bp intron-free 5′UTR, no site for any of BsaI, BsmBI, BbsI or SapI, and moderate strength (774 TPM, about half of g227) so the reference reporter does not dominate. `g14250` (eL27; 757 TPM, CV 0.115) is the backup. Neither is in round 1; fragments for both are in `ordering_additions.fasta`, together with the **standard leader** `LDR-g227` (g227's own 50 bp spliced 5′UTR) used by every promoter-only construct.
+**0.2 Add an in-cis reference promoter: g7110.** Stage 1 needs a second, invariant promoter in every construct (see §2). Among the tandem constitutive promoters that the repository marks reliable and unflagged, `g7110` (ribosomal protein uL6) combines the lowest CV (0.074), one of the flattest profiles (log2 68 h/20 h = −0.01), a 50 bp intron-free 5′UTR, no site for any of BsaI, BsmBI, BbsI or SapI, and moderate strength (774 TPM, about half of g227) so the reference reporter does not dominate. `g14250` (eL27; 757 TPM, CV 0.115) is the backup. Neither is in round 1; fragments for both are in [`validation/ordering_additions.fasta`](validation/ordering_additions.fasta), the parts to order in addition to the round-1 sheet, together with the **standard leader** `LDR-g227` (g227's own 50 bp spliced 5′UTR) used by every promoter-only construct.
 
 **0.3 The order contains promoters only.** A working cassette also needs the pieces in §3.2. Reporters are in neither repository; terminators can be taken from the genomics repo.
 
@@ -83,7 +83,7 @@ Cassettes are in tandem, with a spacer of at least 200 bp and different terminat
 
 ### 3.3 Enzymes
 
-Eight of the twelve promoters assemble with BsaI. g227 and g5973 need BbsI, g1827 BsmBI, and g4898 has none (§0.1). Because the enzyme differs, every new part should be free of all four sites; then each promoter can use its own enzyme without changing any other part.
+Eight of the twelve promoters assemble with BsaI as they are. g227 and g5973 need BbsI, g1827 BsmBI, and g4898 has no clean enzyme, so the order sheet carries it domesticated for BsaI (§0.1). Because the enzyme differs, every new part should be free of all four sites; then each promoter can use its own enzyme without changing any other part.
 
 ### 3.4 Controls
 
@@ -252,7 +252,7 @@ Two outputs: the Spearman correlation between ln(TPM) and ln(R) at 44 h, and the
 | read-through between cassettes | `S1-NEG` has signal | longer spacer, stronger terminator, orientation swap |
 | stable reporter hides induction | protein ratio flatter than mRNA ratio | trust RT-qPCR; destabilised reporter variant |
 | clumping | wide FSC, poor singlet gate | brief sonication or syringe passage before flow |
-| g4898 will not clone | repeated assembly failure | HiFi/Gibson, or `g4898-dom` |
+| g4898 will not clone | repeated assembly failure | HiFi/Gibson from PCR, native or domesticated |
 
 ## 8. Effort, roughly
 
@@ -276,11 +276,12 @@ The design still needs the following from the lab:
 | file | contents |
 |---|---|
 | [`validation/stage1_constructs.tsv`](validation/stage1_constructs.tsv) | the 26 Stage 1 constructs with enzyme, prediction and notes |
-| [`validation/ordering_additions.fasta`](validation/ordering_additions.fasta), [`.tsv`](validation/ordering_additions.tsv) | corrected BbsI fragments, g7110 and g14250, the standard leader, the g4898 options |
+| [`validation/ordering_additions.fasta`](validation/ordering_additions.fasta), [`.tsv`](validation/ordering_additions.tsv) | the reference promoters g7110 and g14250 and the standard leader: parts to order in addition to the round-1 sheet |
+| [`validation/crosscheck_parts.fasta`](validation/crosscheck_parts.fasta), [`.tsv`](validation/crosscheck_parts.tsv) | the BbsI parts and the domesticated g4898, rebuilt independently of the generators and identical to the order sheet (not to be ordered again); the `.tsv` also records the native g4898, for which no clean enzyme exists |
 | [`validation/stage3_truncation_ladder.tsv`](validation/stage3_truncation_ladder.tsv) | 83 truncations of the 14 promoters with enzyme and risks |
-| [`validation/overhang_check.tsv`](validation/overhang_check.tsv) | digest check of every fragment in the repository and in the additions |
+| [`validation/overhang_check.tsv`](validation/overhang_check.tsv) | digest check of every fragment in the repository, the additions and the cross-check parts |
 | [`validation/power_table.tsv`](validation/power_table.tsv) | clones per construct for 80% power |
 | [`code/verify_overhangs.py`](code/verify_overhangs.py) | digestion check; use it on any future order |
-| [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py), [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) | run `make_order_sheet.py` and `make_runfree_variants.py` on this repository's inputs, with no manuscript drive, and check their output with the digestion simulation; the second also feeds its generator a synthetic set that forces BbsI and domestication |
+| [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py), [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) | run `make_order_sheet.py` and `make_runfree_variants.py` on this repository's inputs, with no manuscript drive, and check their output with the digestion simulation; the second also feeds its generator a synthetic set that forces BbsI and domestication; both fail if the committed order files are out of date |
 | [`code/make_assay_manifest.py`](code/make_assay_manifest.py) | builds everything under `validation/`; first re-derives the round-1 parts and checks them against the order sheet |
 | [`code/power_analysis.py`](code/power_analysis.py) | the power table (needs numpy and scipy) |
