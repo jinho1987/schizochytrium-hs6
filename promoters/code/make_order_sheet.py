@@ -20,6 +20,19 @@ Overhangs follow the MoClo / plant syntax convention (Weber 2011, Engler 2014),
 so the parts drop into a level-0 promoter position. If your lab uses different
 fusion sites, change OVERHANG below -- nothing else depends on it.
 
+Enzyme geometry matters as much as the overhang. Each enzyme cuts a fixed distance
+from its recognition site, and that distance sets how many bases must sit between
+the site and the overhang: 1 for BsaI and BsmBI, 2 for BbsI (see CUT). SapI leaves a
+3-nt overhang, so it cannot carry a 4-nt fusion site: it is counted, never chosen.
+An earlier version used a 1-nt spacer for every enzyme, which gave BbsI and SapI
+fragments the wrong overhangs. verify_overhangs.py checks fragments by simulated
+digestion, and test_make_order_sheet.py runs this script and checks its output.
+
+Usage:  python make_order_sheet.py [--data-dir DIR] [--out-dir DIR]
+With no arguments it reads and writes promoter_candidates/ on the manuscript drive,
+as before. --data-dir lets it run without the drive: this repository's promoters/
+folder holds a copy of every input. --out-dir keeps the outputs out of that folder.
+
 Caveats stated in the output, not buried here:
   - Tm is a nearest-neighbour estimate (SantaLucia unified, 50 mM monovalent,
     250 nM primer). Check against your supplier's calculator before ordering.
@@ -29,10 +42,12 @@ Caveats stated in the output, not buried here:
     fewest bases, not because any base is known to be unimportant. A site close
     to the TSS is flagged rather than silently mutated.
 """
+import argparse
 import io
 import os
 import re
 import sys
+import textwrap
 from math import log
 
 import pandas as pd
@@ -41,15 +56,21 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 # MoClo level-0 fusion sites: promoter alone ends TACT, promoter+5'UTR ends AATG
 OVERHANG = {"promoter": ("GGAG", "TACT"), "promoter_5UTR": ("GGAG", "AATG")}
-ENZ = {  # name: (recognition, spacer+overhang length, preference order)
+ENZ = {  # name: recognition site
     "BsaI":  "GGTCTC",
     "BsmBI": "CGTCTC",
     "BbsI":  "GAAGAC",
     "SapI":  "GCTCTTC",
 }
-PREF = ["BsaI", "BsmBI", "BbsI", "SapI"]
+# Where each enzyme cuts, as (top strand, bottom strand) offsets from the 3' end of
+# its recognition site. The top offset is the number of spacer bases between site
+# and overhang; the difference is the overhang length. verify_overhangs.py holds an
+# independent copy of this table and simulates the digestion.
+CUT = {"BsaI": (1, 5), "BsmBI": (1, 5), "BbsI": (2, 6), "SapI": (1, 4)}
+PREF = ["BsaI", "BsmBI", "BbsI", "SapI"]                   # order of preference
+USABLE = [e for e in PREF if CUT[e][1] - CUT[e][0] == 4]   # can carry a 4-nt fusion site
 BUFFER = "GC"          # 5' buffer so the enzyme has room to sit
-SPACER = "A"           # the single N between recognition site and overhang
+SPACER_BASE = "A"      # filler base between recognition site and overhang
 TSS_GUARD = 100        # a site this close to the TSS is flagged, not mutated
 TM_TARGET, TM_LO, TM_HI = 62.0, 58.0, 66.0
 PRIMER_MIN, PRIMER_MAX = 18, 45
@@ -59,6 +80,16 @@ COMP = str.maketrans("ACGTN", "TGCAN")
 
 def rc(s):
     return s.translate(COMP)[::-1]
+
+
+def spacer_for(enzyme):
+    """The filler bases between recognition site and overhang that make `enzyme`
+    cut so that the overhang is exactly a 4-nt MoClo fusion site."""
+    top, bottom = CUT[enzyme]
+    if bottom - top != 4:
+        raise ValueError("%s leaves a %d-nt overhang, so it cannot carry a 4-nt "
+                         "MoClo fusion site" % (enzyme, bottom - top))
+    return SPACER_BASE * top
 
 
 # ---- nearest-neighbour Tm (SantaLucia & Hicks 2004 unified parameters) ----
@@ -163,10 +194,18 @@ def find_root():
         p = dr + "/1. Manuscript/2. HS6/"
         if os.path.isdir(p):
             return p
-    raise SystemExit("manuscript folder not found")
+    raise SystemExit("manuscript folder not found; pass --data-dir (this repository's "
+                     "promoters/ folder holds a copy of every input)")
 
 
-O = find_root() + "promoter_candidates/"
+ap = argparse.ArgumentParser(description="Build the round-1 order sheet.")
+ap.add_argument("--data-dir", help="folder with the inputs (default: promoter_candidates/ "
+                                    "on the manuscript drive)")
+ap.add_argument("--out-dir", help="folder for the outputs (default: the data folder)")
+args = ap.parse_args()
+O = (args.data_dir or find_root() + "promoter_candidates/").rstrip("/\\") + "/"   # inputs
+W = args.out_dir.rstrip("/\\") + "/" if args.out_dir else O                       # outputs
+os.makedirs(W, exist_ok=True)
 
 
 def read_fasta(p):
@@ -205,19 +244,30 @@ for g, r in cl.iterrows():
         L, Rv = OVERHANG[part]
 
         def flank(s, e):
-            """The orderable molecule: buffer, site, spacer, overhang, part, ..."""
-            return (BUFFER + ENZ[e] + SPACER + L + s
-                    + Rv + rc(SPACER) + rc(ENZ[e]) + BUFFER)
+            """The orderable molecule: buffer, site, spacer, overhang, part, ...
+            The spacer length depends on the enzyme (see CUT)."""
+            sp = spacer_for(e)
+            return (BUFFER + ENZ[e] + sp + L + s
+                    + Rv + rc(sp) + rc(ENZ[e]) + BUFFER)
 
         # An enzyme is only usable if the ASSEMBLED fragment carries exactly the
         # two intended sites. Joining an overhang to the part can create a third
         # -- GGAG followed by a part starting ACC spells GAGACC, a reverse BsaI
-        # site -- which counting sites in the part alone does not catch.
+        # site -- which counting sites in the part alone does not catch. Only
+        # enzymes that can carry a 4-nt fusion site are candidates (USABLE): SapI
+        # is counted for the table but never chosen.
         counts = {e: len(sites(core, ENZ[e])) for e in PREF}
-        clean = [e for e in PREF
+        clean = [e for e in USABLE
                  if counts[e] == 0 and len(sites(flank(core, e), ENZ[e])) == 2]
-        junction_only = [e for e in PREF if counts[e] == 0 and e not in clean]
-        use = clean[0] if clean else PREF[0]
+        junction_only = [e for e in USABLE if counts[e] == 0 and e not in clean]
+        use = clean[0] if clean else USABLE[0]
+        if not clean:
+            print("!! %s %s: no enzyme that can carry a 4-nt fusion site is clean (%s)%s. "
+                  "Domesticating for %s; or assemble the native sequence enzyme-free "
+                  "(HiFi/Gibson)."
+                  % (g, part, ", ".join("%s %d" % (e, counts[e]) for e in USABLE),
+                     "; SapI cuts nowhere inside but leaves a 3-nt overhang"
+                     if counts["SapI"] == 0 else "", use))
 
         # distance of a position from the TSS (the promoter's 3' end)
         plen = len(prom)
@@ -229,14 +279,18 @@ for g, r in cl.iterrows():
             seq_out, notes = domesticate(core, ENZ[use], use, tss_dist_of)
 
         frag_seq = flank(seq_out, use)
-        frag.append(">%s|%s|%s_synthesis_%dbp\n%s\n" % (g, part, use, len(frag_seq), frag_seq))
+        if len(sites(frag_seq, ENZ[use])) != 2:      # the two ends, nothing inside
+            print("!! %s %s: %d %s sites in the final fragment, expected 2"
+                  % (g, part, len(sites(frag_seq, ENZ[use])), use))
+        frag.append(">%s|%s|%s_synthesis_%dbp%s\n%s\n"
+                    % (g, part, use, len(frag_seq), "|domesticated" if notes else "", frag_seq))
 
         # PCR route: amplify the native sequence, tails carry the same overhangs
         f_an, f_tm, f_gc, f_run = pick_primer(core, False)
         r_an, r_tm, r_gc, r_run = pick_primer(core, True)
         # Take both tails straight off the fragment rather than rebuilding them,
         # so the PCR product and the synthetic fragment cannot drift apart.
-        head = len(BUFFER + ENZ[use] + SPACER + L)
+        head = len(BUFFER + ENZ[use] + spacer_for(use) + L)
         f_tail = frag_seq[:head]
         r_tail = rc(frag_seq[-head:])
         prim.append({"gene_id": g, "part": part, "enzyme": use,
@@ -245,7 +299,10 @@ for g, r in cl.iterrows():
                      "rev_primer": r_tail + r_an, "rev_anneal_nt": len(r_an),
                      "rev_Tm_C": round(r_tm, 1), "rev_GC": round(r_gc, 3),
                      "dTm_C": round(abs(f_tm - r_tm), 1),
-                     "product_bp": len(frag_seq)})
+                     "product_bp": len(frag_seq),
+                     "note": ("the native template keeps its internal %s site(s): add the "
+                              "domestication changes (e.g. overlap PCR) before Golden Gate"
+                              % use if notes else "")})
 
         rows.append({"gene_id": g, "kind": r["kind"], "protein": r["protein"],
                      "part": part, "part_bp": len(core),
@@ -275,16 +332,16 @@ _band = p.set_index(["gene_id", "part"])
 d["PCR_Tm_in_band"] = [bool(TM_LO <= _band.loc[(g, k), "fwd_Tm_C"] <= TM_HI
                             and TM_LO <= _band.loc[(g, k), "rev_Tm_C"] <= TM_HI)
                        for g, k in zip(d.gene_id, d.part)]
-d.to_csv(O + "order_sheet_round1.tsv", sep="\t", index=False)
-p.to_csv(O + "order_sheet_round1_primers.tsv", sep="\t", index=False)
-io.open(O + "order_sheet_round1_synthesis.fasta", "w", encoding="utf-8",
+d.to_csv(W + "order_sheet_round1.tsv", sep="\t", index=False)
+p.to_csv(W + "order_sheet_round1_primers.tsv", sep="\t", index=False)
+io.open(W + "order_sheet_round1_synthesis.fasta", "w", encoding="utf-8",
         newline="\n").write("".join(frag))
 
 pd.set_option("display.width", 250)
 print("parts: %d (%d promoter-only, %d promoter+5'UTR)"
       % (len(d), (d.part == "promoter").sum(), (d.part == "promoter_5UTR").sum()))
 print("\nenzyme that needs no domestication:")
-print(d.groupby("part").enzyme_recommended.value_counts().to_string())
+print(d[~d.domestication_needed].groupby("part").enzyme_recommended.value_counts().to_string())
 print("\nparts needing domestication: %d" % d.domestication_needed.sum())
 if d.domestication_needed.any():
     print(d[d.domestication_needed][["gene_id", "part", "enzyme_recommended",
@@ -307,6 +364,45 @@ print("\nwrote order_sheet_round1.tsv, order_sheet_round1_primers.tsv, "
       "order_sheet_round1_synthesis.fasta")
 
 # ------------------------------------------------------------- order sheet --
+# The enzyme-choice paragraph is built from the results above, so it cannot drift
+# out of step with them.
+prom_rows = d[d.part == "promoter"]
+dd = d[d.domestication_needed].drop_duplicates("gene_id").set_index("gene_id")
+
+
+def _names(gs):
+    return ", ".join("`%s`" % g for g in gs)
+
+
+by_enz = {e: [g for g, en, dm in zip(prom_rows.gene_id, prom_rows.enzyme_recommended,
+                                     prom_rows.domestication_needed) if en == e and not dm]
+          for e in USABLE}
+_rest = "; ".join("%s with %s" % (_names(by_enz[e]), e) for e in USABLE[1:] if by_enz[e])
+_assign = "%d of the %d promoters assemble with %s as they are%s." % (
+    len(by_enz[USABLE[0]]), len(prom_rows), USABLE[0], "; " + _rest if _rest else "")
+_lead = ("Every part has at least one enzyme that cuts nowhere inside it and can carry "
+         "a 4-nt fusion site")
+if len(dd):
+    _who = "; ".join("%s (internal sites: %s)"
+                     % (_names([g]), ", ".join("%s %d" % (e, dd.loc[g, e]) for e in USABLE))
+                     for g in dd.index)
+    enz_md = textwrap.wrap(
+        "%s, except %s. SapI is not an option, since it leaves a 3-nt overhang. Those "
+        "promoters are therefore **domesticated** for %s, one base changed per site "
+        "(`domestication_changes`; the FASTA header says `domesticated`), and every other "
+        "promoter keeps its native sequence. The alternative is to assemble the native "
+        "sequence without a type IIS enzyme (HiFi or Gibson assembly). %s"
+        % (_lead, _who, USABLE[0], _assign), 80)
+    pcr_dom_md = textwrap.wrap(
+        "For the domesticated promoter(s) %s the primers amplify the native template, which "
+        "still carries the internal site(s), so the PCR product needs the same base changes "
+        "(for example by overlap PCR) before Golden Gate; the `note` column of the primer "
+        "table says so." % _names(dd.index), 80) + [""]
+else:
+    enz_md = textwrap.wrap("%s, so **no domestication is needed** - no base of any promoter "
+                           "is altered. %s" % (_lead, _assign), 80)
+    pcr_dom_md = []
+
 md = ["# Cloning round 1 order sheet",
       "",
       "Generated by `code/make_order_sheet.py` from `cloning_round1_proposed.tsv`,",
@@ -335,7 +431,9 @@ for _, r in d[d.part == "promoter"].iterrows():
               % (r.gene_id, r.protein if isinstance(r.protein, str) else "*no SwissProt hit*",
                  round(r.mean_TPM), r.part_bp,
                  r.synthesis_fragment_bp, r.enzyme_recommended,
-                 r.synthesis_risk or "-"))
+                 "; ".join(x for x in (r.synthesis_risk,
+                                       "domesticated" if r.domestication_needed else "")
+                           if x) or "-"))
 md += ["",
        "## Type IIS enzyme choice",
        "",
@@ -343,10 +441,7 @@ md += ["",
        "`type_IIS_sites` column in `cloning_round1_proposed.tsv` was measured on the",
        "earlier length-refined regions and does not apply to these.",
        "",
-       "Every part has at least one enzyme that cuts nowhere inside it, so **no",
-       "domestication is needed** - no base of any promoter is altered. Nine of the",
-       "twelve are clean for BsaI; `g227` and `g5973` take BbsI, `g1827` BsmBI and",
-       "`g4898` SapI.",
+       *enz_md,
        "",
        "`g5973` is the one case worth explaining: BsaI cuts nowhere in the promoter,",
        "but the part begins `ACC`, and the MoClo `GGAG` overhang in front of it spells",
@@ -379,6 +474,7 @@ md += ["",
        "since the 5' end is pinned to the part boundary and only the length can vary -",
        "an AT-rich boundary therefore needs a long annealing stretch to reach 62 C.",
        "",
+       *pcr_dom_md,
        "Two things this does **not** do, both of which matter before you order:",
        "",
        "- **No specificity check.** The primers are not screened against the assembly.",
@@ -396,6 +492,6 @@ md += ["",
        "| `runfree_variants.tsv` | those variants tabulated |",
        "| `runfree_variants_synthesis.fasta` | those variants, overhangs attached |",
        ""]
-io.open(O + "ORDER_SHEET_round1.md", "w", encoding="utf-8",
+io.open(W + "ORDER_SHEET_round1.md", "w", encoding="utf-8",
         newline="\n").write("\n".join(md))
 print("wrote ORDER_SHEET_round1.md")

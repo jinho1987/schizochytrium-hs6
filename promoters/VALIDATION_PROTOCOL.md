@@ -26,6 +26,8 @@ Three findings that change what to buy.
 
 The BsaI and BsmBI fragments are correct (`make_assay_manifest.py` rebuilds the 18 in the round-1 sheet byte for byte). The PCR primers share the tails of these fragments, so the PCR route inherits the same fault. Nothing in the original files has been changed.
 
+The generator, [`code/make_order_sheet.py`](code/make_order_sheet.py), has since been fixed: it uses the enzyme-specific spacer and never picks SapI, and [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) checks its output offline against the digestion simulation. The order files in this folder were made before the fix and have not been regenerated. Re-running the generator corrects the three BbsI fragments, turns the two g4898 fragments into BsaI fragments with the same two-base change as `g4898-dom` (below), and leaves the other 18 identical. `code/make_runfree_variants.py` still has the 1-nt spacer.
+
 Corrected fragments are in [`validation/ordering_additions.fasta`](validation/ordering_additions.fasta) (`.tsv` alongside): g227 ×2 and g5973 with a 2-nt BbsI spacer, all checked by simulated digestion.
 
 **g4898 has no clean 4-nt enzyme** for its native sequence (BsaI 2 sites, BsmBI 2, BbsI 1). Two options: assemble the native sequence by HiFi/Gibson from PCR, or use the two-base domesticated version `g4898-dom` (C>T at 192 and A>G at 299 from the promoter's 5′ end, i.e. 1,309 and 1,202 bp from the TSS, in the distal part). The g4898 ladder fragments of 1,000 bp or shorter stop short of the two BsaI sites, which lie 1,202 and 1,309 bp from the TSS, so they are clean for BsaI as they stand.
@@ -279,5 +281,6 @@ The design still needs the following from the lab:
 | [`validation/overhang_check.tsv`](validation/overhang_check.tsv) | digest check of every fragment in the repository and in the additions |
 | [`validation/power_table.tsv`](validation/power_table.tsv) | clones per construct for 80% power |
 | [`code/verify_overhangs.py`](code/verify_overhangs.py) | digestion check; use it on any future order |
+| [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) | runs `make_order_sheet.py` on this repository's inputs, with no manuscript drive, and checks its output with the digestion simulation |
 | [`code/make_assay_manifest.py`](code/make_assay_manifest.py) | builds everything under `validation/`; first re-derives the round-1 parts and checks them against the order sheet |
 | [`code/power_analysis.py`](code/power_analysis.py) | the power table (needs numpy and scipy) |

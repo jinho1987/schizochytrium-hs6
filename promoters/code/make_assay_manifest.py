@@ -12,18 +12,20 @@ it can be re-run by anyone. Writes to ../validation/:
   stage3_truncation_ladder.tsv  5' truncations of every round-1 + reference promoter
   overhang_check.tsv            digestion check of every fragment in the repo and here
 
-Why a corrected set exists. make_order_sheet.py flanks every part with one
+Why a corrected set exists. make_order_sheet.py used to flank every part with one
 spacer length and a 4-nt overhang, whatever the enzyme. That is right for BsaI
 and BsmBI. BbsI cuts 2 nt from its site, so its fragments yield GAGN instead of
 GGAG; SapI leaves a 3-nt overhang and cannot give a 4-nt fusion site. Of the 35
 fragments in order_sheet_round1_synthesis.fasta and runfree_variants_synthesis.fasta,
-28 are fine and 7 are not (see verify_overhangs.py). The original files are
-left untouched.
+28 are fine and 7 are not (see verify_overhangs.py). make_order_sheet.py now uses the
+enzyme-specific spacer and never picks SapI, but the order files in this folder were
+made before that fix and have not been regenerated, so they are left untouched.
+make_runfree_variants.py still has the 1-nt spacer.
 
 Run from anywhere:  python3 make_assay_manifest.py
 Self-test: the script first rebuilds the 23 round-1 parts and requires the site
-counts to match order_sheet_round1.tsv and every BsaI/BsmBI fragment to be
-byte-identical to order_sheet_round1_synthesis.fasta.
+counts to match order_sheet_round1.tsv and every committed fragment that gives the
+intended overhangs to be byte-identical to order_sheet_round1_synthesis.fasta.
 """
 import csv
 import re
@@ -133,6 +135,10 @@ def part_sequence(gene, part):
 
 
 # ---------------------------------------------------------------- self-test --
+# Every committed fragment that gives the intended overhangs must be exactly what is
+# rebuilt here. Those that do not (BbsI with the old 1-nt spacer, SapI) are counted and
+# rebuilt below. If make_order_sheet.py has since been re-run with the spacer fix, every
+# fragment qualifies, the domesticated g4898 included (rebuilt with domesticate() above).
 ok_counts = same_frag = differ = 0
 for r in order:
     g, part = r["gene_id"], r["part"]
@@ -141,15 +147,16 @@ for r in order:
     assert all(counts[e] == int(r[e]) for e in ENZYMES), "site counts differ for %s %s" % (g, part)
     ok_counts += 1
     enzyme_repo = r["enzyme_recommended"]
-    if enzyme_repo in ("BsaI", "BsmBI"):
-        mine = flank(core, enzyme_repo, part)
-        assert mine == repo_frags[(g, part)], "fragment differs for %s %s" % (g, part)
+    if enzyme_repo in ASSEMBLY_ENZYMES and check_fragment(repo_frags[(g, part)], enzyme_repo, part)[2]:
+        built = domesticate(core, enzyme_repo)[0] if r["domestication_needed"] == "True" else core
+        assert flank(built, enzyme_repo, part) == repo_frags[(g, part)], \
+            "fragment differs for %s %s" % (g, part)
         same_frag += 1
     else:
         differ += 1
-print("self-test: site counts agree for %d/%d parts; %d BsaI/BsmBI fragments byte-identical "
-      "to the repo's; %d BbsI/SapI parts rebuilt with enzyme-specific geometry"
-      % (ok_counts, len(order), same_frag, differ))
+print("self-test: site counts agree for %d/%d parts; %d fragments byte-identical to the repo's; "
+      "%d give the wrong overhangs in the repo (made before the spacer fix) and are rebuilt "
+      "with enzyme-specific geometry" % (ok_counts, len(order), same_frag, differ))
 
 
 # ------------------------------------------------- ordering additions & fixes --
