@@ -22,8 +22,8 @@
 - **`promoter`** — 절단된 프로모터 단독, MoClo overhang `GGAG ... TACT`
 - **`promoter_5UTR`** — 절단된 프로모터 + 스플라이싱된 천연 5'UTR, `GGAG ... AATG`
 
-프로모터 단독 세트만 주문하면 조각 12개에 합성 16,762 bp입니다. 두 유형을 모두
-주문하면 조각 23개에 33,569 bp입니다. PCR 경로를 택하면 대신 올리고 46개가
+프로모터 단독 세트만 주문하면 조각 12개에 합성 16,764 bp입니다. 두 유형을 모두
+주문하면 조각 23개에 33,571 bp입니다. PCR 경로를 택하면 대신 올리고 46개가
 필요합니다.
 
 | 유전자 | 산물 | TPM | 부품 bp | 조각 bp | 효소 | 비고 |
@@ -31,12 +31,12 @@
 | `g1020` | Peptidyl-prolyl cis-trans isomerase | 2759 | 1500 | 1526 | BsaI | – |
 | `g7001` | Large ribosomal subunit protein P1 | 1144 | 1500 | 1526 | BsaI | – |
 | `g35` | Ubiquitin-conjugating enzyme E2-17 kDa | 1846 | 1500 | 1526 | BsaI | – |
-| `g227` | Elongation factor 2 | 1605 | 1500 | 1526 | BbsI | – |
+| `g227` | Elongation factor 2 | 1605 | 1500 | 1528 | BbsI | – |
 | `g3711` | Large ribosomal subunit protein eL28 | 1055 | 1088 | 1114 | BsaI | – |
-| `g5973` | Cytochrome c oxidase subunit 6b-3 | 2087 | 1500 | 1526 | BbsI | – |
+| `g5973` | Cytochrome c oxidase subunit 6b-3 | 2087 | 1500 | 1528 | BbsI | – |
 | `g10972` | Legumain | 1113 | 1074 | 1100 | BsaI | – |
 | `g1827` | Probable dual specificity protein phosphatase | 929 | 1500 | 1526 | BsmBI | – |
-| `g4898` | Oxidoreductase NAD-binding domain protein 1 | 734 | 1500 | 1528 | SapI | 단일염기 반복 8 bp |
+| `g4898` | Oxidoreductase NAD-binding domain protein 1 | 734 | 1500 | 1526 | BsaI | 단일염기 반복 8 bp; 인식서열 제거(domesticated) |
 | `g11838` | *SwissProt 히트 없음* | 292 | 1500 | 1526 | BsaI | 단일염기 반복 9 bp |
 | `g7377` | Sulfotransferase ssu-1 | 139 | 786 | 812 | BsaI | 단일염기 반복 9 bp |
 | `g10467` | Carnitine monooxygenase oxygenase subunit | 102 | 1500 | 1526 | BsaI | 단일염기 반복 20 bp |
@@ -47,10 +47,14 @@
 `cloning_round1_proposed.tsv`의 `type_IIS_sites` 열은 이전 단계의 길이 보정
 영역에서 측정한 값이므로 이 서열들에는 적용되지 않습니다.
 
-모든 부품에 대해 내부를 전혀 자르지 않는 효소가 최소 하나 존재하므로,
-**인식서열 제거(domestication)가 필요하지 않습니다** — 어떤 프로모터의 염기도
-바뀌지 않습니다. 12개 중 9개가 BsaI로 깨끗하고, `g227`과 `g5973`은 BbsI,
-`g1827`은 BsmBI, `g4898`은 SapI를 씁니다.
+모든 부품에는 내부를 전혀 자르지 않으면서 4-nt 융합 부위(fusion site)를 만들 수
+있는 효소가 최소 하나 존재합니다. 예외는 `g4898`(내부 인식서열: BsaI 2개,
+BsmBI 2개, BbsI 1개)입니다. SapI는 3-nt overhang을 남기므로 선택지가 아닙니다.
+그래서 이 프로모터는 BsaI용으로 **인식서열 제거(domestication)를 했으며**,
+인식서열마다 염기 1개를 바꿨습니다(`domestication_changes` 열, FASTA 머리글의
+`domesticated` 표기). 나머지 프로모터는 천연 서열을 그대로 씁니다. 대안은 타입
+IIS 효소 없이 천연 서열을 조립하는 것입니다(HiFi 또는 Gibson 조립). 12개 중
+8개는 그대로 BsaI로 조립되고, `g1827`은 BsmBI, `g227`과 `g5973`은 BbsI를 씁니다.
 
 `g5973`은 따로 설명할 가치가 있습니다. BsaI는 이 프로모터 내부를 전혀 자르지
 않지만, 부품이 `ACC`로 시작하므로 앞에 MoClo `GGAG` overhang이 붙으면
@@ -76,9 +80,13 @@
 [`order_sheet_round1_primers.tsv`](../order_sheet_round1_primers.tsv)에 있습니다.
 프라이머 tail은 합성 조각과 동일한 인식서열, spacer, overhang을 담고 있으므로
 PCR 산물과 합성 조각은 같은 분자가 됩니다. 결합 부위의 Tm은 61.2–62.9 °C이고,
-쌍 내부의 최대 차이는 1.0 °C입니다. 올리고 전체 길이는 35–57 nt입니다. 5' 말단이
+쌍 내부의 최대 차이는 1.0 °C입니다. 올리고 전체 길이는 31–57 nt입니다. 5' 말단이
 부품 경계에 고정되어 길이만 조절할 수 있으므로, AT가 풍부한 경계에서는 62 °C에
 도달하기 위해 결합 구간이 길어집니다.
+
+인식서열 제거를 한 `g4898`의 프라이머는 내부 인식서열이 그대로 남아 있는 천연
+주형을 증폭합니다. 따라서 Golden Gate 전에 PCR 산물에 같은 염기 변경을 넣어야
+합니다(예: overlap PCR). 프라이머 표의 `note` 열에도 이 내용이 적혀 있습니다.
 
 주문 전에 반드시 확인해야 할, 이 문서가 **하지 않은** 두 가지:
 
