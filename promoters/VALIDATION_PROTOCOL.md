@@ -26,7 +26,7 @@ Three findings that change what to buy.
 
 The BsaI and BsmBI fragments are correct (`make_assay_manifest.py` rebuilds the 18 in the round-1 sheet byte for byte). The PCR primers share the tails of these fragments, so the PCR route inherits the same fault. Nothing in the original files has been changed.
 
-The generator, [`code/make_order_sheet.py`](code/make_order_sheet.py), has since been fixed: it uses the enzyme-specific spacer and never picks SapI, and [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) checks its output offline against the digestion simulation. The order files in this folder were made before the fix and have not been regenerated. Re-running the generator corrects the three BbsI fragments, turns the two g4898 fragments into BsaI fragments with the same two-base change as `g4898-dom` (below), and leaves the other 18 identical. `code/make_runfree_variants.py` still has the 1-nt spacer.
+Both generators, [`code/make_order_sheet.py`](code/make_order_sheet.py) and [`code/make_runfree_variants.py`](code/make_runfree_variants.py), have since been fixed: each uses the enzyme-specific spacer and never picks SapI, and [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) and [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) check their output offline against the digestion simulation. The order files in this folder were made before the fix and have not been regenerated. Re-running the generators corrects the three BbsI fragments in the order sheet, turns the two g4898 fragments in each file into BsaI fragments with the same two-base change as `g4898-dom` (below), and leaves the other 28 identical.
 
 Corrected fragments are in [`validation/ordering_additions.fasta`](validation/ordering_additions.fasta) (`.tsv` alongside): g227 ×2 and g5973 with a 2-nt BbsI spacer, all checked by simulated digestion.
 
@@ -281,6 +281,6 @@ The design still needs the following from the lab:
 | [`validation/overhang_check.tsv`](validation/overhang_check.tsv) | digest check of every fragment in the repository and in the additions |
 | [`validation/power_table.tsv`](validation/power_table.tsv) | clones per construct for 80% power |
 | [`code/verify_overhangs.py`](code/verify_overhangs.py) | digestion check; use it on any future order |
-| [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py) | runs `make_order_sheet.py` on this repository's inputs, with no manuscript drive, and checks its output with the digestion simulation |
+| [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py), [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) | run `make_order_sheet.py` and `make_runfree_variants.py` on this repository's inputs, with no manuscript drive, and check their output with the digestion simulation; the second also feeds its generator a synthetic set that forces BbsI and domestication |
 | [`code/make_assay_manifest.py`](code/make_assay_manifest.py) | builds everything under `validation/`; first re-derives the round-1 parts and checks them against the order sheet |
 | [`code/power_analysis.py`](code/power_analysis.py) | the power table (needs numpy and scipy) |

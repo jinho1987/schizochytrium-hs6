@@ -12,15 +12,15 @@ it can be re-run by anyone. Writes to ../validation/:
   stage3_truncation_ladder.tsv  5' truncations of every round-1 + reference promoter
   overhang_check.tsv            digestion check of every fragment in the repo and here
 
-Why a corrected set exists. make_order_sheet.py used to flank every part with one
-spacer length and a 4-nt overhang, whatever the enzyme. That is right for BsaI
-and BsmBI. BbsI cuts 2 nt from its site, so its fragments yield GAGN instead of
-GGAG; SapI leaves a 3-nt overhang and cannot give a 4-nt fusion site. Of the 35
-fragments in order_sheet_round1_synthesis.fasta and runfree_variants_synthesis.fasta,
-28 are fine and 7 are not (see verify_overhangs.py). make_order_sheet.py now uses the
-enzyme-specific spacer and never picks SapI, but the order files in this folder were
-made before that fix and have not been regenerated, so they are left untouched.
-make_runfree_variants.py still has the 1-nt spacer.
+Why a corrected set exists. make_order_sheet.py and make_runfree_variants.py used to
+flank every part with one spacer length and a 4-nt overhang, whatever the enzyme.
+That is right for BsaI and BsmBI. BbsI cuts 2 nt from its site, so its fragments
+yield GAGN instead of GGAG; SapI leaves a 3-nt overhang and cannot give a 4-nt
+fusion site. Of the 35 fragments in order_sheet_round1_synthesis.fasta and
+runfree_variants_synthesis.fasta, 28 are fine and 7 are not (see verify_overhangs.py).
+Both scripts now use the enzyme-specific spacer and never pick SapI, but the order
+files in this folder were made before that fix and have not been regenerated, so
+they are left untouched.
 
 Run from anywhere:  python3 make_assay_manifest.py
 Self-test: the script first rebuilds the 23 round-1 parts and requires the site
@@ -99,16 +99,21 @@ def choose_enzyme(core, part):
     return (clean[0] if clean else None), clean
 
 
-def domesticate(core, enzyme):
+def domesticate(core, enzyme, tss=None):
     """One transition at the central base of each internal site. Returns (seq, notes)
-    where notes give position (1-based, from the 5' end) and distance to the TSS
-    (the 3' end of the promoter). A choice made for convenience, not because the
-    base is known to be unimportant."""
+    where notes give position (1-based, from the 5' end) and distance to the TSS.
+    The TSS is the 3' end of the promoter, which is the end of `core` for a
+    promoter-only part but NOT for promoter + 5'UTR: pass `tss` (the promoter's
+    length) there, or the distance is overstated by the length of the UTR.
+    A choice made for convenience, not because the base is known to be unimportant."""
+    tss = len(core) if tss is None else tss
     seq, notes = list(core), []
     for pos, _ in sites(core, enzyme):
         mid = pos + len(ENZYMES[enzyme][0]) // 2
         new = {"A": "G", "G": "A", "C": "T", "T": "C"}[core[mid]]
-        notes.append("%s@%d %s>%s (%d bp from TSS)" % (enzyme, mid + 1, core[mid], new, len(core) - mid))
+        where = ("%d bp from TSS" % (tss - mid) if mid < tss
+                 else "%d bp downstream of TSS" % (mid - tss + 1))
+        notes.append("%s@%d %s>%s (%s)" % (enzyme, mid + 1, core[mid], new, where))
         seq[mid] = new
     return "".join(seq), notes
 
@@ -191,7 +196,8 @@ for part in ("promoter", "promoter_5UTR"):
     core = part_sequence("g4898", part)
     add("g4898", part, core, "round-1 SapI fragment cannot give a 4-nt overhang",
         "native sequence: use enzyme-free (HiFi/Gibson) assembly from PCR")
-    dom, notes = domesticate(core, "BsaI")
+    assert core.startswith(trimmed["g4898"])         # promoter, then (for the 5'UTR part) its UTR
+    dom, notes = domesticate(core, "BsaI", tss=len(trimmed["g4898"]))
     assert not sites(dom, "BsaI")
     add("g4898-dom", part, dom, "OPTION: BsaI-compatible by changing the native sequence",
         "; ".join(notes))

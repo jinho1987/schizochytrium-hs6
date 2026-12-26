@@ -130,7 +130,7 @@ most two per protein family, each with at least 1,000 bp of free upstream space
 
 ### The first round, ready to order
 
-> **Check before ordering.** Seven of the 35 synthesis fragments in `order_sheet_round1_synthesis.fasta` and `runfree_variants_synthesis.fasta` do not give the intended overhangs when digested: those for `g227` and `g5973` (BbsI needs a 2-nt spacer, the sheet uses 1) and `g4898` (SapI leaves a 3-nt overhang, not 4). The other 28 are correct. Corrected fragments, the reason, and a script that checks any future order are in [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §0 and [`validation/`](validation/). The original files are unchanged: `code/make_order_sheet.py` has since been fixed (enzyme-specific spacer, SapI never chosen), but these files were made before the fix and have not been regenerated. `code/make_runfree_variants.py` still has the 1-nt spacer.
+> **Check before ordering.** Seven of the 35 synthesis fragments in `order_sheet_round1_synthesis.fasta` and `runfree_variants_synthesis.fasta` do not give the intended overhangs when digested: those for `g227` and `g5973` (BbsI needs a 2-nt spacer, the sheet uses 1) and `g4898` (SapI leaves a 3-nt overhang, not 4). The other 28 are correct. Corrected fragments, the reason, and a script that checks any future order are in [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §0 and [`validation/`](validation/). The original files are unchanged: `code/make_order_sheet.py` and `code/make_runfree_variants.py` have since been fixed (enzyme-specific spacer, SapI never chosen), but these files were made before the fix and have not been regenerated.
 
 [`ORDER_SHEET_round1`](ORDER_SHEET_round1.html) turns the twelve proposed
 promoters into something a vendor can quote: MoClo overhangs attached
@@ -268,7 +268,7 @@ calculations, and gates between stages. It adds one promoter to the order
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
 | `VALIDATION_PROTOCOL.md` | staged test of the candidates in cells |
 | `validation/` | Stage 1 construct list, corrected and additional fragments, truncation ladder, overhang check, power table |
-| `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `test_make_order_sheet.py` runs the order-sheet generator offline and checks it; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
+| `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `test_make_order_sheet.py` and `test_make_runfree_variants.py` run the two generators offline and check them; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
 
 Larger inputs — the assembly, annotation, BAMs and raw reads — are not in this
 repository; see the root README.
