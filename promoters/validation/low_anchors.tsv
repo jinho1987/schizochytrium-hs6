@@ -1,5 +1,9 @@
-target_TPM	gene_id	mean_TPM	min_TPM	CV_all6	log2_strain	log2_68h_vs_20h	protein	space_upstream_of_CDS_bp	window_bp	upstream_neighbour	enzymes_clean	GC	max_homopolymer
-3	g11075	4.5	3.7	0.094	-0.21	-0.04	DNA polymerase lambda	1081	1081	tandem	BsaI,BsmBI,BbsI,SapI	0.423	9
-10	g7485	16.6	15.5	0.05	-0.0	-0.0	Metabotropic glutamate receptor-like protein O	2564	1500	divergent	BsaI,BbsI,SapI	0.437	5
-30	g9294	30.7	29.4	0.024	0.0	-0.0		2324	1500	tandem	BsaI,SapI	0.407	9
-100	g11809	74.5	72.1	0.039	-0.04	0.05	Methylenetetrahydrofolate dehydrogenase [NAD(+)]	7593	1500	divergent	BbsI,SapI	0.427	8
+gene_id	part	role	protein	mean_TPM	CV_all6	first_CDS_exon_support	est_5UTR_len_bp	promoter_bp	part_bp	orientation	trim_basis	upstream_neighbour_gene	enzyme	enzymes_clean	max_homopolymer	GC	synthesis_fragment_bp
+g14074	promoter	low_expression_anchor	Dehydrogenase/reductase SDR family member 13	5.2	0.109	1.01	14	1500	1500	divergent	neighbour_CDS_plus_300bp	g14073	BsaI	BsaI	8	0.395	1526
+g14074	promoter_5UTR	low_expression_anchor	Dehydrogenase/reductase SDR family member 13	5.2	0.109	1.01	14	1500	1514	divergent	neighbour_CDS_plus_300bp	g14073	BsaI	BsaI	8	0.394	1540
+g13653	promoter	low_expression_anchor	U-box domain-containing protein 52	17.5	0.064	0.98	260	472	472	divergent	neighbour_CDS_plus_300bp	g13652	BsaI	BsaI,BsmBI,BbsI	4	0.396	498
+g13653	promoter_5UTR	low_expression_anchor	U-box domain-containing protein 52	17.5	0.064	0.98	260	472	732	divergent	neighbour_CDS_plus_300bp	g13652	BsmBI	BsmBI,BbsI	4	0.434	758
+g14439	promoter	low_expression_anchor	MAP kinase kinase kinase SSK2	45.6	0.036	1.4	127	1500	1500	tandem	terminator_reserve_250bp	g14438	BsaI	BsaI,BsmBI	6	0.455	1526
+g14439	promoter_5UTR	low_expression_anchor	MAP kinase kinase kinase SSK2	45.6	0.036	1.4	127	1500	1627	tandem	terminator_reserve_250bp	g14438	BsaI	BsaI,BsmBI	6	0.456	1653
+g582	promoter	low_expression_anchor	Protein disulfide-isomerase 1	144.3	0.041	1.53	213	1182	1182	divergent	neighbour_CDS_plus_300bp	g583	BsmBI	BsmBI,BbsI	8	0.39	1208
+g582	promoter_5UTR	low_expression_anchor	Protein disulfide-isomerase 1	144.3	0.041	1.53	213	1182	1395	divergent	neighbour_CDS_plus_300bp	g583	BsmBI	BsmBI,BbsI	8	0.404	1421

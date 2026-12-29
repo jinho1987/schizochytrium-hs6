@@ -13,6 +13,15 @@ reviewed; the genome assembly has not yet been deposited, so coordinates here
 refer to an assembly without an accession and will need remapping once one
 exists.
 
+## Start here
+
+| | |
+|---|---|
+| **The sequences** | [`SEQUENCES.md`](SEQUENCES.md) — every file, what is in it, which to use |
+| **What to order** | [`ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md), plus [`validation/REPLACEMENT_ORDER.md`](validation/REPLACEMENT_ORDER.md) for 7 corrected fragments |
+| **How to test them** | [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) — read *At a glance* first |
+| **한국어** | [`ko/`](ko/) |
+
 ## What the selection optimises
 
 Performance first: strong expression, stable across the six libraries, and
@@ -132,7 +141,7 @@ most two per protein family, each with at least 1,000 bp of free upstream space
 
 > **Order files checked.** The first version of the order sheet and the run-free file gave the wrong overhang for 7 of their 35 synthesis fragments: `g227` and `g5973` (BbsI cuts 2 nt from its site, the sheet used a 1-nt spacer) and `g4898` (SapI leaves a 3-nt overhang, not 4). The generators were fixed and both files regenerated, and all 35 fragments now give the intended overhangs in a simulated digestion ([`code/verify_overhangs.py`](code/verify_overhangs.py)); the tests repeat the check offline and fail if a committed order file is out of date. One consequence: `g4898` has no enzyme left that is both clean and able to make a 4-nt fusion site, so its fragments are now **domesticated** for BsaI (two single-base changes). What changed, and the native-sequence alternative, are in [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §0.1. This is a computer simulation; nothing has been tested at the bench yet.
 
-[`ORDER_SHEET_round1`](ORDER_SHEET_round1.html) turns the twelve proposed
+[`ORDER_SHEET_round1`](ORDER_SHEET_round1.md) turns the twelve proposed
 promoters into something a vendor can quote: MoClo overhangs attached
 (`GGAG ... TACT` for promoter alone, `GGAG ... AATG` for promoter + 5'UTR),
 per-enzyme type IIS site counts recomputed on the sequences actually being
@@ -158,7 +167,7 @@ exists only once the part is flanked. BbsI is used instead.
 Synthesis is 16.8 kb across 12 fragments for the promoter-only set, or 33.6 kb
 across 23 for both part types. The one real synthesis risk is `g10467`, which
 carries a **20 bp poly-T run** 298–318 bp upstream of its TSS;
-[`RUNFREE_VARIANTS`](RUNFREE_VARIANTS.html) builds both ways round it.
+[`RUNFREE_VARIANTS`](RUNFREE_VARIANTS.md) builds both ways round it.
 
 Note which way a truncation has to go. The promoter is anchored at its **3'**
 end, so stopping below a run keeps the TSS-proximal side and discards
@@ -239,12 +248,31 @@ reporter, compare against a known promoter control, and measure activity at 20,
 minimal functional length, which expression data alone cannot give.
 
 The staged procedure that does this is in
-[`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md): a two-reporter ratiometric
-design that cancels copy number and position, controls for autofluorescence and
-for integration into the promoter's own locus, physiological-state sampling
-instead of clock time alone, a pre-registered prediction table, power
-calculations, and gates between stages. It adds one promoter to the order
-(`g7110`, as the in-cis reference) and a standard leader.
+**[`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md)** — start at its *At a
+glance* table: a two-reporter ratiometric design that cancels copy number and
+position, controls for autofluorescence and for integration into the promoter's
+own locus, physiological-state sampling instead of clock time alone, a
+pre-registered prediction table, power calculations, and gates between stages. It
+adds one promoter to the order (`g7110`, as the in-cis reference) and a standard
+leader.
+
+Two limits of the panel are worth knowing before you spend anything, both because
+the candidates were selected *on* RNA-seq abundance (§6.5):
+
+- The seven constitutive candidates span only **2.6-fold** in predicted strength,
+  and most adjacent pairs differ by 3–15%. Separating those would take 128–3,129
+  clones each, against the 8 that resolve 2-fold. **They are one band, not a
+  ladder** — rank across the band, not within it, and use the paired constructs
+  in §6.5 for the choices that matter.
+- Because the predictor barely varies, the rank correlation that the whole
+  selection rests on is attenuated before anything is measured. Four
+  **low-expression anchors** (5.2–144 TPM,
+  [`validation/low_anchors.tsv`](validation/low_anchors.tsv)) widen the range from
+  2.6-fold to **531-fold** for four extra constructs, which is what makes the
+  question answerable at all.
+
+**If you are spending money: run Stage 0 before ordering the full panel.** About
+three weeks, and it tells you whether the 26-construct screen is worth building.
 
 ## Files
 
@@ -268,10 +296,11 @@ calculations, and gates between stages. It adds one promoter to the order
 | `RUNFREE_VARIANTS.md` | homopolymer workarounds |
 | `runfree_variants.tsv` | those variants, with what each gives up |
 | `runfree_variants_synthesis.fasta` | those variants, overhangs attached (12) |
-| `ko/` | Korean translation of this page, the order sheet and the workarounds |
+| `ko/` | Korean translation of this page, the sequence index, the protocol summary, the order sheet and the workarounds |
 | `tss_estimates_6libs.tsv` | per-gene transcript start estimate, all 219 candidates |
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
-| `VALIDATION_PROTOCOL.md` | staged test of the candidates in cells |
+| `VALIDATION_PROTOCOL.md` | staged test of the candidates in cells; start at *At a glance* |
+| `SEQUENCES.md` | index of every sequence file: what is in it and which to use for what |
 | `validation/` | Stage 1 construct list, additional fragments to order (reference promoters, standard leader), independently rebuilt cross-check parts, truncation ladder, overhang check, power table |
 | `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `test_make_order_sheet.py` and `test_make_runfree_variants.py` run the two generators offline, check them by simulated digestion and fail if the committed order files are out of date; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
 

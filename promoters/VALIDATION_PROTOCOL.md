@@ -4,6 +4,40 @@ A staged procedure for testing the endogenous promoter candidates in cells, in H
 
 **This is a design. None of it has been run.** The thresholds are defaults chosen so that each stage has a clear pass or fail; they are meant to be revised with the numbers from Stage 0. The candidates themselves are computational predictions from six RNA-seq libraries with no replicates.
 
+## At a glance
+
+| | |
+|---|---|
+| **What is tested** | 12 candidate promoters + 4 low-expression anchors + 2 reference promoters, in strain #4 first, then HS6 |
+| **How** | two reporter cassettes on one construct — the test promoter drives reporter A, a fixed reference promoter (`g7110`) drives reporter B — and the readout is the **A/B ratio in the same cell**, which cancels copy number and landing site |
+| **Unit of replication** | independent clones, not wells. Wells measure pipetting; clones measure the promoter |
+| **Primary readout** | flow cytometry, median per-cell ratio, 10,000 singlets |
+| **Clones needed** | 8 per construct resolves a 2× difference at `s` = 0.3. `s` (the between-clone SD of ln ratio) is unknown in this host and is what Stage 0 measures |
+| **Timeline** | Stage 0 ≈ 3–4 weeks, Stage 1 ≈ 6 weeks, full path ≈ 30 weeks |
+| **Cost control** | **run Stage 0 before ordering the full panel.** It tells you whether the 26-construct screen is worth building |
+
+**What this screen can and cannot conclude.** It can place the panel against a
+4.5 TPM promoter, call constitutive versus late-inducible, identify promoters at
+least 2× from the benchmark, and test whether RNA-seq abundance predicts activity
+across three orders of magnitude. It **cannot** rank the seven constitutive
+candidates against each other: they span 2.6-fold, most adjacent pairs differ by
+3–15%, and separating those would take 128–3,129 clones apiece. Treat them as one
+band, and use the paired constructs in §6.5 for the two or three choices that
+actually matter.
+
+| stage | what it settles | gate |
+|---|---|---|
+| **0** before ordering | kill curve, autofluorescence per strain, reporter choice, delivery, and `s` | G0: ≥10× background, `s` ≤ 0.5, native-locus integration rate known |
+| **1** primary screen | 26 constructs × 8 clones in #4, at 20/44/68 h | G1: ≥6 clones pass QC; ratio ≥0.3 of benchmark, or ≥3× induction |
+| **2** robustness | strain, carbon, temperature; stability over 30 generations; burden | G2: rank band holds, <2× drift, ≥90% still expressing, ≤5% growth cost |
+| **3** architecture | truncation ladder, leader and intron, terminator, orientation | G3: a minimal promoter, a leader and a terminator per winner |
+| **4** application | marker strength, knockout cassettes, Cas9 reporter disruption, episomes | — |
+| **5** pooled (optional) | barcoded screen of the remaining candidates | decide after Stage 0 |
+
+A **finished toolkit** is three constitutive promoters spanning ≥5-fold, one
+promoter induced ≥4-fold, a minimal version ≤500 bp, agreement between #4 and HS6
+within 1.5-fold, and stability over 30 generations.
+
 ## The problem the protocol is built around
 
 Cloning the 1–1.5 kb in front of a reporter and reading it out at 20, 44 and 68 h is the right idea. Four things in this system decide whether the numbers can be trusted, and each gets a specific control below.
@@ -294,26 +328,40 @@ criteria so that only strength differs
 ([`code/pick_low_anchors.py`](code/pick_low_anchors.py),
 [`validation/low_anchors.tsv`](validation/low_anchors.tsv)):
 
-| anchor | mean TPM | CV | log2 strain | log2 68/20 h | free upstream | clean enzymes |
-|---|---|---|---|---|---|---|
-| `g11075` DNA polymerase lambda | 4.5 | 0.094 | −0.21 | −0.04 | 1,081 bp | all four |
-| `g7485` metabotropic glutamate receptor-like | 16.6 | 0.050 | 0.00 | 0.00 | 2,564 bp | BsaI, BbsI |
-| `g9294` (no SwissProt hit) | 30.7 | 0.024 | 0.00 | 0.00 | 2,324 bp | BsaI |
-| `g11809` methylenetetrahydrofolate dehydrogenase | 74.5 | 0.039 | −0.04 | +0.05 | 7,593 bp | BbsI |
+| anchor | protein | mean TPM | CV | support | 5'UTR | promoter | enzyme |
+|---|---|---|---|---|---|---|---|
+| `g14074` | dehydrogenase/reductase SDR 13 | 5.2 | 0.109 | 1.01 | 14 bp | 1,500 bp | BsaI |
+| `g13653` | U-box domain-containing protein 52 | 17.5 | 0.064 | 0.98 | 260 bp | 472 bp | BsaI / BsmBI |
+| `g14439` | MAP kinase kinase kinase SSK2 | 45.6 | 0.036 | 1.40 | 127 bp | 1,500 bp | BsaI |
+| `g582` | protein disulfide-isomerase 1 | 144.3 | 0.041 | 1.53 | 213 bp | 1,182 bp | BsmBI |
 
-Four anchors take the constitutive comparison from a 2.6× to a **613×** spread in
-the predictor, at a cost of four constructs. They are anchors for the
-regression, not toolkit candidates — a promoter at 4.5 TPM is not something to
-build with. Their CVs (0.024–0.094) are at or below the panel's, so they are not
-noisy outliers dragging a line.
+Four anchors take the constitutive comparison from a 2.6× to a **531×** spread in
+the predictor, for four constructs. They are anchors for the regression, not
+toolkit candidates — a promoter at 5 TPM is not something to build with. Their
+CVs (0.036–0.109) are at or below the panel's, so they are not noisy points
+dragging a line, and all four are strain-neutral and flat over time.
 
-Two cautions. **No transcript start is estimated outside the 219 candidates**, so
-these windows are measured from the annotated start codon and still contain the
-5'UTR; run `estimate_5utr.py` on the four before cutting fragments, or order them
-as `PU`-equivalent full regions, which are robust to a mis-placed start.
-`g11075` and `g9294` carry a 9 bp homopolymer. SapI appears in the clean-enzyme
-column for some of them but cannot make a 4-nt fusion site (§0.1), so read it as
-unavailable.
+**These were screened with the estimator, not just picked on expression**, and
+that step mattered. Of the first four chosen on expression alone, three failed:
+at 0.5–1.6 CPM median CDS depth — against the estimator's own 0.3 CPM floor —
+`g7485` and `g11809` had an unsupported first CDS exon and a revised gene model,
+and `g11075` returned a 0 bp leader because the walk stopped immediately. Low
+expression is exactly the regime where a coverage-based transcript start is least
+reliable. So the shortlist was widened to 48 genes, `estimate_5utr.py` was run
+over all of them, and only genes whose start survived were kept
+([`code/pick_low_anchors.py`](code/pick_low_anchors.py),
+[`code/finalize_low_anchors.py`](code/finalize_low_anchors.py)). 25 of 48
+survived both the quality filter and the cut; the lowest CV in each decade won.
+Their fragments are cut on exactly the panel's geometry — anchored on the
+estimated TSS, pulled back from the neighbour by the same reserves, flanked with
+the same fusion sites — so an anchor and a panel promoter differ only in the
+sequence being tested. All eight parts pass the digest check.
+
+Compare the anchors with the panel's **`PU`** constructs. A `P` part replaces the
+native leader with `LDR-g227`, and for a promoter whose leader has never been
+characterised that swap is one more thing to go wrong. `g13653`'s promoter is
+472 bp, trimmed hard by a divergent neighbour; it is above the 300 bp floor but
+is the one anchor where a truncation artefact could be mistaken for weakness.
 
 **With both additions** the screen can state: how far the panel sits above a
 4.5 TPM promoter, whether ln(TPM) predicts ln(R) across three orders of
@@ -391,7 +439,7 @@ The design still needs the following from the lab:
 | [`validation/stage3_truncation_ladder.tsv`](validation/stage3_truncation_ladder.tsv) | 83 truncations of the 14 promoters with enzyme and risks |
 | [`validation/overhang_check.tsv`](validation/overhang_check.tsv) | digest check of every fragment in the repository, the additions and the cross-check parts |
 | [`validation/power_table.tsv`](validation/power_table.tsv) | clones per construct for 80% power |
-| [`validation/low_anchors.tsv`](validation/low_anchors.tsv), [`.fasta`](validation/low_anchors.fasta) | four low-expression anchor promoters that widen the predictor range from 2.6× to 613× (§6.5) |
+| [`validation/low_anchors.tsv`](validation/low_anchors.tsv), [`.fasta`](validation/low_anchors.fasta) | four low-expression anchor promoters (8 parts) that widen the predictor range from 2.6× to 531× (§6.5) |
 | [`code/verify_overhangs.py`](code/verify_overhangs.py) | digestion check; use it on any future order |
 | [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py), [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) | run `make_order_sheet.py` and `make_runfree_variants.py` on this repository's inputs, with no manuscript drive, and check their output with the digestion simulation; the second also feeds its generator a synthetic set that forces BbsI and domestication; both fail if the committed order files are out of date |
 | [`code/make_assay_manifest.py`](code/make_assay_manifest.py) | builds everything under `validation/`; first re-derives the round-1 parts and checks them against the order sheet |

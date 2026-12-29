@@ -1,6 +1,6 @@
 # 1차 클로닝 세트 주문서
 
-영문 원본: [`ORDER_SHEET_round1`](../ORDER_SHEET_round1.html) —
+영문 원본: [`ORDER_SHEET_round1`](../ORDER_SHEET_round1.md) —
 `code/make_order_sheet.py`가 `cloning_round1_proposed.tsv`,
 `key_promoters_trimmed.fasta`, `key_promoters_promUTR_spliced.fasta`에서
 생성합니다.

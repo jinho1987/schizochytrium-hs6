@@ -1,6 +1,6 @@
 # 단일염기 반복 대처
 
-영문 원본: [`RUNFREE_VARIANTS`](../RUNFREE_VARIANTS.html) —
+영문 원본: [`RUNFREE_VARIANTS`](../RUNFREE_VARIANTS.md) —
 `code/make_runfree_variants.py`가 생성합니다.
 
 > **번역본입니다.** 영문 페이지가 기준이며, 실제 서열은

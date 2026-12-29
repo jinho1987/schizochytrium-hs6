@@ -29,7 +29,8 @@ so the upstream space here is measured from the annotated start codon and the
 window therefore still contains the 5'UTR. Run estimate_5utr.py on the chosen
 anchors before cutting fragments:
 
-    LIBS=6 TAG=anchors GENES=<anchor id list> python3 estimate_5utr.py
+    CANDS=<file whose first column lists the anchors> TAG=anchors_ \
+        python3 estimate_5utr.py
 """
 import io
 import os
@@ -41,7 +42,7 @@ import pandas as pd
 sys.stdout.reconfigure(encoding="utf-8")
 
 TARGETS = [3, 10, 30, 100]      # TPM decades to anchor at
-N_PER_BIN = 1
+N_PER_BIN = int(os.environ.get("N_PER_BIN", "1"))   # raise it to build a shortlist to screen
 CV_MAX = 0.45                   # stable across the six libraries
 STRAIN_MAX = 0.5                # similar in both strains, log2
 FLAT_MAX = 0.6                  # not inducible: we want strength, not timing
@@ -159,8 +160,11 @@ for t in TARGETS:
 a = pd.DataFrame(rows)
 if a.empty:
     raise SystemExit("no anchors met the criteria; relax CV_MAX or SPACE_MIN")
-a.drop(columns=["seq"]).to_csv(O + "validation_low_anchors.tsv", sep="\t", index=False)
-io.open(O + "validation_low_anchors.fasta", "w", encoding="utf-8", newline="\n").write(
+SUF = os.environ.get("SUF", "")
+a.drop(columns=["seq"]).to_csv(O + "validation_low_anchors%s.tsv" % SUF, sep="\t", index=False)
+io.open(O + "anchors_gene_list%s.tsv" % SUF, "w", encoding="utf-8", newline="\n").write(
+    "gene_id\n" + "".join(g + "\n" for g in a.gene_id))
+io.open(O + "validation_low_anchors%s.fasta" % SUF, "w", encoding="utf-8", newline="\n").write(
     "".join(">%s|%s|%dbp_upstream_of_CDS_start(TSS NOT estimated)\n%s\n"
             % (r.gene_id, r.protein or "no SwissProt hit", len(r.seq), r.seq)
             for _, r in a.iterrows()))

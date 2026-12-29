@@ -63,7 +63,7 @@ is not a problem anywhere.
 Because the promoter is anchored at its **3'** end, truncating below a run
 keeps the TSS-proximal side and discards everything upstream. For `g10467`
 that leaves 298 bp, not most of the promoter. Both workarounds are built:
-see [`RUNFREE_VARIANTS`](RUNFREE_VARIANTS.html).
+see [`RUNFREE_VARIANTS`](RUNFREE_VARIANTS.md).
 
 ## Primers, if amplifying instead of synthesising
 

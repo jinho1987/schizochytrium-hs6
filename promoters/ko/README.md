@@ -17,6 +17,21 @@ HS6과 그 모균주 #4에서 유전자 발현을 구동할 수 있는 프로모
 나오는 좌표는 **등록번호가 없는 조립본 기준**이며 등록 후 다시 매핑해야
 합니다.
 
+## 먼저 볼 문서
+
+| | |
+|---|---|
+| **서열** | [`SEQUENCES.md`](SEQUENCES.md) — 전체 서열 파일 색인과 용도별 선택 기준 |
+| **주문할 것** | [`ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md), 교체된 7개 단편은 [`REPLACEMENT_ORDER.md`](../validation/REPLACEMENT_ORDER.md) |
+| **검증 방법** | [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) — "한눈에 보기"부터 |
+| **호모폴리머 대안** | [`RUNFREE_VARIANTS.md`](RUNFREE_VARIANTS.md) |
+
+> **비용이 드는 일을 시작하기 전에:** 전체 패널을 주문하기 전에 **0단계**를 먼저
+> 수행하십시오(약 3주). 26개 construct 스크리닝을 지을 가치가 있는지를 알려줍니다.
+> 또한 항시발현형 후보 7개는 예측 세기가 2.6배 범위 안에 몰려 있어 **서로 순위를
+> 매길 수 없습니다.** 자세한 내용과 해결책은
+> [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) §6.5에 있습니다.
+
 ## 선정 기준
 
 성능을 우선했습니다. 발현이 강하고, 6개 라이브러리에서 안정적이며, 두 균주에서
@@ -138,7 +153,7 @@ divergent 인접 유전자라면 조각의 먼 쪽 끝이 그 유전자의 프�
 > site)를 만들 수 있는 효소가 남지 않아, 이제 BsaI용으로
 > **인식서열 제거(domestication)를 한** 서열(염기 2개 변경)로 주문합니다.
 > 무엇이 바뀌었는지와 천연 서열을 쓰는 대안은 영문
-> [`VALIDATION_PROTOCOL`](../VALIDATION_PROTOCOL.html) §0.1에 있습니다. 이것은
+> [`VALIDATION_PROTOCOL`](VALIDATION_PROTOCOL.md) §0.1에 있습니다. 이것은
 > 컴퓨터 시뮬레이션이며, 아직 실험대에서 검증된 것은 없습니다.
 
 [`주문서 (한국어)`](ORDER_SHEET_round1.md)는 제안된 12개 프로모터를 업체에

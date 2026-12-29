@@ -22,7 +22,12 @@ def _find_share():
 D = _find_share()
 print("share:", D)
 UP, DOWN, MINJ, K, GAP, FLOOR = 2000, 400, 20, 25, 60, 0.3
-cands = [l.split("\t")[0] for l in open(D + "promoter_candidates/promoter_candidates_with_regions.tsv")][1:]
+# CANDS lets the same estimator run on a different gene list (the low-expression
+# anchors, for instance) without touching the default run. First column = gene id,
+# one header line skipped.
+CANDS = os.environ.get("CANDS") or (D + "promoter_candidates/promoter_candidates_with_regions.tsv")
+cands = [l.split("\t")[0].strip() for l in open(CANDS)][1:]
+print("gene list:", CANDS, "(%d genes)" % len(cands))
 genes, cds, tx2g = {}, {}, {}
 for l in open(D + "omics_260720/HS6_Genome/braker.gff3"):
     f = l.rstrip("\n").split("\t")
