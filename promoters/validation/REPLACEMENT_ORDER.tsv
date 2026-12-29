@@ -1,0 +1,8 @@
+gene_id	part	variant	file	old_enzyme	new_enzyme	old_bp	new_bp	part_sequence_changed	reason	new_header
+g227	promoter	-	order_sheet_round1_synthesis.fasta	BbsI	BbsI	1526	1528	no	spacer corrected to 2 nt for BbsI; BbsI cuts 2 nt from its site; the first version used 1 nt; 1526 -> 1528 bp	g227|promoter|BbsI_synthesis_1528bp
+g227	promoter_5UTR	-	order_sheet_round1_synthesis.fasta	BbsI	BbsI	1576	1578	no	spacer corrected to 2 nt for BbsI; BbsI cuts 2 nt from its site; the first version used 1 nt; 1576 -> 1578 bp	g227|promoter_5UTR|BbsI_synthesis_1578bp
+g4898	promoter	-	order_sheet_round1_synthesis.fasta	SapI	BsaI	1528	1526	yes	enzyme SapI -> BsaI (SapI cannot make a 4-nt fusion site); 1528 -> 1526 bp	g4898|promoter|BsaI_synthesis_1526bp|domesticated
+g4898	promoter	runcollapsed	runfree_variants_synthesis.fasta	SapI	BsaI	1527	1525	yes	enzyme SapI -> BsaI (SapI cannot make a 4-nt fusion site); 1527 -> 1525 bp	g4898|promoter|runcollapsed|BsaI_synthesis_1525bp|domesticated
+g4898	promoter_5UTR	-	order_sheet_round1_synthesis.fasta	SapI	BsaI	1607	1605	yes	enzyme SapI -> BsaI (SapI cannot make a 4-nt fusion site); 1607 -> 1605 bp	g4898|promoter_5UTR|BsaI_synthesis_1605bp|domesticated
+g4898	promoter_5UTR	runcollapsed	runfree_variants_synthesis.fasta	SapI	BsaI	1606	1604	yes	enzyme SapI -> BsaI (SapI cannot make a 4-nt fusion site); 1606 -> 1604 bp	g4898|promoter_5UTR|runcollapsed|BsaI_synthesis_1604bp|domesticated
+g5973	promoter	-	order_sheet_round1_synthesis.fasta	BbsI	BbsI	1526	1528	no	spacer corrected to 2 nt for BbsI; BbsI cuts 2 nt from its site; the first version used 1 nt; 1526 -> 1528 bp	g5973|promoter|BbsI_synthesis_1528bp
