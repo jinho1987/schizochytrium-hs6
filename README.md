@@ -13,6 +13,19 @@ dry-weight basis (see *Known issues* below) and will change before submission.
 Please do not cite these numbers as final, and contact the authors if you want
 to use or build on them.
 
+## Endogenous promoter candidates
+
+→ **[Promoter candidates for HS6 and strain #4](promoters/)**
+
+Promoters for driving expression in both strains, derived from the six RNA-seq
+libraries and anchored on transcript start sites estimated from coverage: 56 key
+genes, sequences in three length tiers plus neighbour-aware trimmed and
+promoter+5'UTR variants, a proposed 12-promoter first cloning round with an
+[order sheet](promoters/ORDER_SHEET_round1.md), a staged
+[validation protocol](promoters/VALIDATION_PROTOCOL.md), and a
+[Korean translation](promoters/ko/). These are predictions; none has been tested
+in cells.
+
 ## The page
 
 `index.html` is a self-contained summary of what the data supports — process
@@ -33,7 +46,7 @@ needs no build step; open it directly or serve it with GitHub Pages.
 | `analysis_1129/carbon_balance.csv` | fed-batch carbon balance on both harvest bases |
 | `analysis_1129/DRAFT_recovery_subsection.md` | manuscript text drafted from the above |
 | `analysis_1129/HS6_figures_for_Prism.xlsx` | every figure panel collated for GraphPad Prism, 30 sheets, all values validated against the manuscript |
-| [`promoters/`](promoters/) | endogenous promoter candidates for HS6 and #4: 56 key genes anchored on RNA-seq transcript start estimates, sequences in three length tiers, and a proposed 12-promoter cloning round — see [`promoters/README.md`](promoters/README.md) |
+| [`promoters/`](promoters/) | endogenous promoter candidates for HS6 and #4 — see the section above, or [`promoters/README.md`](promoters/README.md) |
 
 ## What is deliberately not here
 
