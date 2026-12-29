@@ -1,0 +1,5 @@
+target_TPM	gene_id	mean_TPM	min_TPM	CV_all6	log2_strain	log2_68h_vs_20h	protein	space_upstream_of_CDS_bp	window_bp	upstream_neighbour	enzymes_clean	GC	max_homopolymer
+3	g11075	4.5	3.7	0.094	-0.21	-0.04	DNA polymerase lambda	1081	1081	tandem	BsaI,BsmBI,BbsI,SapI	0.423	9
+10	g7485	16.6	15.5	0.05	-0.0	-0.0	Metabotropic glutamate receptor-like protein O	2564	1500	divergent	BsaI,BbsI,SapI	0.437	5
+30	g9294	30.7	29.4	0.024	0.0	-0.0		2324	1500	tandem	BsaI,SapI	0.407	9
+100	g11809	74.5	72.1	0.039	-0.04	0.05	Methylenetetrahydrofolate dehydrogenase [NAD(+)]	7593	1500	divergent	BbsI,SapI	0.427	8

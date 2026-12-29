@@ -152,7 +152,7 @@ Also in Stage 2: **stability**, 30 generations without selection (about five 1:1
 
 Expect a promoter × strain interaction for the inducible set: their predicted strain difference is 0.45–1.2 log2 units, against at most 0.38 for the constitutive set.
 
-**G2.** A promoter advances if its rank holds, its ratio varies by less than 2× across the conditions (constitutive), at least 90% of cells still express after 30 generations, and it costs no more than 5% in growth.
+**G2.** A promoter advances if its rank band holds (§6.5 — rank within the constitutive band is below the resolution of this design), its ratio varies by less than 2× across the conditions (constitutive), at least 90% of cells still express after 30 generations, and it costs no more than 5% in growth.
 
 ### 5.4 Stage 3, architecture
 
@@ -237,6 +237,116 @@ From `key_promoters_final.tsv`. Written here so the comparison is made against a
 
 Two outputs: the Spearman correlation between ln(TPM) and ln(R) at 44 h, and the class call from the 68 h / 20 h ratio (predicted 5.6–7.5× for the inducible set). With 12 promoters a correlation must reach **|ρ| = 0.58** to be distinguishable from chance, so a modest match will be inconclusive; the table of measured ratios is the useful result either way. A weak match means the TPM-based selection does not predict activity, and the likely causes are mRNA stability, a mis-placed start, or a leader or intron the construct lacks.
 
+### 6.5 Two limits of the panel as selected, and what removes them
+
+Both follow from the panel having been chosen *on the predictor*. Neither is a
+reason to change the candidates; both change what the screen can conclude and
+what else to put on the plate.
+
+**Limit 1 — resolution. The seven constitutive promoters are one band, not a
+ladder.** Their predicted strengths are 1055–2759 TPM, a 2.6-fold spread, and
+most adjacent pairs are far closer than that. Against the clone counts needed at
+`s` = 0.3 and α = 0.05/11 ([`code/power_analysis.py`](code/power_analysis.py)):
+
+| adjacent pair | predicted ratio | clones per construct for 80% power |
+|---|---|---|
+| `g7001` vs `g10972` (1144 vs 1113 TPM) | 1.03× | 3,129 |
+| `g10972` vs `g3711` (1113 vs 1055) | 1.06× | 850 |
+| `g5973` vs `g35` (2087 vs 1846) | 1.13× | 164 |
+| `g35` vs `g227` (1846 vs 1605) | 1.15× | 128 |
+| `g1020` vs `g5973` (2759 vs 2087) | 1.32× | 34 |
+| `g227` vs `g7001` (1605 vs 1144) | 1.40× | 24 |
+| whole constitutive arm, top vs bottom | 2.6× | 5 |
+
+Eight clones resolve about 2×. So six of the seven adjacent comparisons are out
+of reach at any clone count a lab would run (24 to 3,129 clones), and **G2's "its rank holds" is not a
+test the design can pass** for the constitutive set. Two consequences:
+
+- Report the constitutive arm as a band — "these seven are within 2-fold of one
+  another and all at least X-fold over background" — and rank only across the
+  band, not within it. A null result between two of them is not evidence they are
+  equal; it is the design's resolution.
+- For the two or three choices that actually matter, use a **paired construct**:
+  promoter X on reporter A and promoter Y on reporter B in place of g7110, plus
+  the reciprocal construct with the reporters exchanged. The X − Y contrast is
+  then within the same cell and the same plasmid, so between-clone variance drops
+  out of it entirely and the reciprocal cancels reporter bias. Two constructs
+  × 8 clones per pair. This is the only way to separate promoters differing by
+  less than 2× at a realistic scale. A paired construct has no invariant
+  reference, which is fine: the two test promoters normalise each other.
+
+**Limit 2 — range. The predictor barely varies, so the rank correlation is
+attenuated before any measurement.** Spearman's ρ between ln(TPM) and ln(R) is
+the protocol's headline comparison, but:
+
+| set | TPM range | fold |
+|---|---|---|
+| round-1 panel, constitutive | 1055–2759 | 2.6× |
+| all 219 candidates, 10th–90th percentile | 586–1093 | 1.9× |
+| round-1 panel, all 12 | 102–2759 | 27× |
+
+and the 27× figure is confounded with class — it comes from the inducible set
+being weak at 20 h, not from a strength gradient. Restriction of range plus
+measurement error both attenuate ρ, so a weak correlation here would not be
+evidence that TPM fails to predict activity. The fix is to extend the predictor
+downwards with genes that were never candidates, chosen by the *same* stability
+criteria so that only strength differs
+([`code/pick_low_anchors.py`](code/pick_low_anchors.py),
+[`validation/low_anchors.tsv`](validation/low_anchors.tsv)):
+
+| anchor | mean TPM | CV | log2 strain | log2 68/20 h | free upstream | clean enzymes |
+|---|---|---|---|---|---|---|
+| `g11075` DNA polymerase lambda | 4.5 | 0.094 | −0.21 | −0.04 | 1,081 bp | all four |
+| `g7485` metabotropic glutamate receptor-like | 16.6 | 0.050 | 0.00 | 0.00 | 2,564 bp | BsaI, BbsI |
+| `g9294` (no SwissProt hit) | 30.7 | 0.024 | 0.00 | 0.00 | 2,324 bp | BsaI |
+| `g11809` methylenetetrahydrofolate dehydrogenase | 74.5 | 0.039 | −0.04 | +0.05 | 7,593 bp | BbsI |
+
+Four anchors take the constitutive comparison from a 2.6× to a **613×** spread in
+the predictor, at a cost of four constructs. They are anchors for the
+regression, not toolkit candidates — a promoter at 4.5 TPM is not something to
+build with. Their CVs (0.024–0.094) are at or below the panel's, so they are not
+noisy outliers dragging a line.
+
+Two cautions. **No transcript start is estimated outside the 219 candidates**, so
+these windows are measured from the annotated start codon and still contain the
+5'UTR; run `estimate_5utr.py` on the four before cutting fragments, or order them
+as `PU`-equivalent full regions, which are robust to a mis-placed start.
+`g11075` and `g9294` carry a 9 bp homopolymer. SapI appears in the clean-enzyme
+column for some of them but cannot make a 4-nt fusion site (§0.1), so read it as
+unavailable.
+
+**With both additions** the screen can state: how far the panel sits above a
+4.5 TPM promoter, whether ln(TPM) predicts ln(R) across three orders of
+magnitude, which promoters differ from the benchmark by at least 2×, and — for
+the pairs built as paired constructs — a fine ranking within the band.
+
+### 6.6 Two measurement checks the gates do not yet include
+
+1. **Linearity, from data already collected.** Stage 1 measures copy number by
+   qPCR for every clone. Plot ln(ratio) against copy number for the benchmark
+   construct: if the in-cis normalisation works and neither reporter saturates,
+   the slope is flat. A positive slope means the reference cassette saturates
+   first; a negative one means the test reporter does. Either way the ratio stops
+   being proportional to promoter strength, and the strongest promoters are the
+   ones affected. Add to **G0**: the benchmark's ln(ratio) must not change by
+   more than 0.3 across the copy-number range seen.
+2. **Cross-day comparability.** The study runs 30 weeks on one flow cytometer.
+   Calibrate each session against fluorescence standard beads (MESF or ERF) and
+   report the ratio in calibrated units as well as raw, so Stage 1 and Stage 3
+   remain comparable after a lamp or detector change.
+
+### 6.7 Matching physiological state, concretely
+
+§4 asks for sampling times matched on state rather than clock time but does not
+say on what. Use **residual glucose** as the matching variable: it is measured in
+every run in this project, it is the variable that gates the lipid switch, and
+the two strains differ in it by about two-fold in time. Sample at a fixed set of
+glucose milestones — half of the initial charge consumed, exhaustion, and 24 h
+after exhaustion — and record clock time alongside. Report the strain comparison
+on milestones, and the time course on clock time, and say which is which. The
+class call (constitutive versus late-inducible) belongs on milestones, because
+"late" is a claim about phase.
+
 ## 7. Risks and what to do
 
 | risk | sign | response |
@@ -281,6 +391,7 @@ The design still needs the following from the lab:
 | [`validation/stage3_truncation_ladder.tsv`](validation/stage3_truncation_ladder.tsv) | 83 truncations of the 14 promoters with enzyme and risks |
 | [`validation/overhang_check.tsv`](validation/overhang_check.tsv) | digest check of every fragment in the repository, the additions and the cross-check parts |
 | [`validation/power_table.tsv`](validation/power_table.tsv) | clones per construct for 80% power |
+| [`validation/low_anchors.tsv`](validation/low_anchors.tsv), [`.fasta`](validation/low_anchors.fasta) | four low-expression anchor promoters that widen the predictor range from 2.6× to 613× (§6.5) |
 | [`code/verify_overhangs.py`](code/verify_overhangs.py) | digestion check; use it on any future order |
 | [`code/test_make_order_sheet.py`](code/test_make_order_sheet.py), [`code/test_make_runfree_variants.py`](code/test_make_runfree_variants.py) | run `make_order_sheet.py` and `make_runfree_variants.py` on this repository's inputs, with no manuscript drive, and check their output with the digestion simulation; the second also feeds its generator a synthetic set that forces BbsI and domestication; both fail if the committed order files are out of date |
 | [`code/make_assay_manifest.py`](code/make_assay_manifest.py) | builds everything under `validation/`; first re-derives the round-1 parts and checks them against the order sheet |

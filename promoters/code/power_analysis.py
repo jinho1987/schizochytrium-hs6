@@ -32,7 +32,13 @@ def power(n, delta, s, alpha):
     df = 2 * n - 2
     ncp = delta / (s * np.sqrt(2.0 / n))
     tc = stats.t.ppf(1 - alpha / 2, df)
-    return 1 - stats.nct.cdf(tc, df, ncp) + stats.nct.cdf(-tc, df, ncp)
+    p = 1 - stats.nct.cdf(tc, df, ncp) + stats.nct.cdf(-tc, df, ncp)
+    if np.isnan(p):
+        # scipy's non-central t returns NaN for a large noncentrality parameter.
+        # That happens only when the effect dwarfs the noise, where power is ~1;
+        # returning NaN would make min_n walk past the real answer in silence.
+        return 1.0 if ncp > tc else float("nan")
+    return p
 
 
 def min_n(delta, s, alpha, target=POWER, nmax=500):
