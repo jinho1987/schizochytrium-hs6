@@ -1,0 +1,49 @@
+gene_id	part	role	variant	enzyme	fragment_bp	domesticated	source_file	header	why	in_fresh_order	reason
+g1020	promoter	panel		BsaI	1526	False	order_sheet_round1_synthesis.fasta	g1020|promoter|BsaI_synthesis_1526bp	the 12-promoter first round	True	
+g1020	promoter_5UTR	panel		BsaI	1583	False	order_sheet_round1_synthesis.fasta	g1020|promoter_5UTR|BsaI_synthesis_1583bp	the 12-promoter first round	True	
+g7001	promoter	panel		BsaI	1526	False	order_sheet_round1_synthesis.fasta	g7001|promoter|BsaI_synthesis_1526bp	the 12-promoter first round	True	
+g7001	promoter_5UTR	panel		BsaI	1596	False	order_sheet_round1_synthesis.fasta	g7001|promoter_5UTR|BsaI_synthesis_1596bp	the 12-promoter first round	True	
+g35	promoter	panel		BsaI	1526	False	order_sheet_round1_synthesis.fasta	g35|promoter|BsaI_synthesis_1526bp	the 12-promoter first round	True	
+g35	promoter_5UTR	panel		BsaI	1575	False	order_sheet_round1_synthesis.fasta	g35|promoter_5UTR|BsaI_synthesis_1575bp	the 12-promoter first round	True	
+g227	promoter	panel		BbsI	1528	False	order_sheet_round1_synthesis.fasta	g227|promoter|BbsI_synthesis_1528bp	the 12-promoter first round	True	
+g227	promoter_5UTR	panel		BbsI	1578	False	order_sheet_round1_synthesis.fasta	g227|promoter_5UTR|BbsI_synthesis_1578bp	the 12-promoter first round	True	
+g3711	promoter	panel		BsaI	1114	False	order_sheet_round1_synthesis.fasta	g3711|promoter|BsaI_synthesis_1114bp	the 12-promoter first round	True	
+g3711	promoter_5UTR	panel		BsaI	1160	False	order_sheet_round1_synthesis.fasta	g3711|promoter_5UTR|BsaI_synthesis_1160bp	the 12-promoter first round	True	
+g5973	promoter	panel		BbsI	1528	False	order_sheet_round1_synthesis.fasta	g5973|promoter|BbsI_synthesis_1528bp	the 12-promoter first round	True	
+g10972	promoter	panel		BsaI	1100	False	order_sheet_round1_synthesis.fasta	g10972|promoter|BsaI_synthesis_1100bp	the 12-promoter first round	True	
+g10972	promoter_5UTR	panel		BsaI	1251	False	order_sheet_round1_synthesis.fasta	g10972|promoter_5UTR|BsaI_synthesis_1251bp	the 12-promoter first round	True	
+g1827	promoter	panel		BsmBI	1526	False	order_sheet_round1_synthesis.fasta	g1827|promoter|BsmBI_synthesis_1526bp	the 12-promoter first round	True	
+g1827	promoter_5UTR	panel		BsmBI	1956	False	order_sheet_round1_synthesis.fasta	g1827|promoter_5UTR|BsmBI_synthesis_1956bp	the 12-promoter first round	True	
+g4898	promoter	panel		BsaI	1526	True	order_sheet_round1_synthesis.fasta	g4898|promoter|BsaI_synthesis_1526bp|domesticated	the 12-promoter first round	False	superseded by the runcollapsed variant (collapse only; also domesticated for BsaI)
+g4898	promoter_5UTR	panel		BsaI	1605	True	order_sheet_round1_synthesis.fasta	g4898|promoter_5UTR|BsaI_synthesis_1605bp|domesticated	the 12-promoter first round	False	superseded by the runcollapsed variant (collapse only; also domesticated for BsaI)
+g11838	promoter	panel		BsaI	1526	False	order_sheet_round1_synthesis.fasta	g11838|promoter|BsaI_synthesis_1526bp	the 12-promoter first round	False	superseded by the truncated variant (1,169 bp native truncation clears the 9 bp T run)
+g11838	promoter_5UTR	panel		BsaI	1880	False	order_sheet_round1_synthesis.fasta	g11838|promoter_5UTR|BsaI_synthesis_1880bp	the 12-promoter first round	False	superseded by the truncated variant (1,169 bp native truncation clears the 9 bp T run)
+g7377	promoter	panel		BsaI	812	False	order_sheet_round1_synthesis.fasta	g7377|promoter|BsaI_synthesis_812bp	the 12-promoter first round	False	superseded by the runcollapsed variant (collapse only; no truncation clears the run)
+g7377	promoter_5UTR	panel		BsaI	905	False	order_sheet_round1_synthesis.fasta	g7377|promoter_5UTR|BsaI_synthesis_905bp	the 12-promoter first round	False	superseded by the runcollapsed variant (collapse only; no truncation clears the run)
+g10467	promoter	panel		BsaI	1526	False	order_sheet_round1_synthesis.fasta	g10467|promoter|BsaI_synthesis_1526bp	the 12-promoter first round	False	superseded by the runcollapsed variant (the 20 bp T run sits 298 bp from the TSS; truncating keeps only 298 bp, so the collapsed variant is preferred)
+g10467	promoter_5UTR	panel		BsaI	1718	False	order_sheet_round1_synthesis.fasta	g10467|promoter_5UTR|BsaI_synthesis_1718bp	the 12-promoter first round	False	superseded by the runcollapsed variant (the 20 bp T run sits 298 bp from the TSS; truncating keeps only 298 bp, so the collapsed variant is preferred)
+g7110	promoter	reference		BsaI	1526	False	validation/ordering_additions.fasta	g7110|promoter|BsaI_synthesis_1526bp	in-cis reference promoters and the standard leader	True	
+g7110	promoter_5UTR	reference		BsaI	1576	False	validation/ordering_additions.fasta	g7110|promoter_5UTR|BsaI_synthesis_1576bp	in-cis reference promoters and the standard leader	True	
+g14250	promoter	reference		BsaI	1526	False	validation/ordering_additions.fasta	g14250|promoter|BsaI_synthesis_1526bp	in-cis reference promoters and the standard leader	True	
+g14250	promoter_5UTR	reference		BsaI	1573	False	validation/ordering_additions.fasta	g14250|promoter_5UTR|BsaI_synthesis_1573bp	in-cis reference promoters and the standard leader	True	
+LDR-g227	leader	reference		BsaI	76	False	validation/ordering_additions.fasta	LDR-g227|leader|BsaI_synthesis_76bp	in-cis reference promoters and the standard leader	True	
+g14074	promoter	anchor	anchor	BsaI	1526	False	validation/low_anchors.fasta	g14074|promoter|anchor|BsaI_synthesis_1526bp	low-expression anchors that widen the predictor range	True	
+g14074	promoter_5UTR	anchor	anchor	BsaI	1540	False	validation/low_anchors.fasta	g14074|promoter_5UTR|anchor|BsaI_synthesis_1540bp	low-expression anchors that widen the predictor range	True	
+g13653	promoter	anchor	anchor	BsaI	498	False	validation/low_anchors.fasta	g13653|promoter|anchor|BsaI_synthesis_498bp	low-expression anchors that widen the predictor range	True	
+g13653	promoter_5UTR	anchor	anchor	BsmBI	758	False	validation/low_anchors.fasta	g13653|promoter_5UTR|anchor|BsmBI_synthesis_758bp	low-expression anchors that widen the predictor range	True	
+g14439	promoter	anchor	anchor	BsaI	1526	False	validation/low_anchors.fasta	g14439|promoter|anchor|BsaI_synthesis_1526bp	low-expression anchors that widen the predictor range	True	
+g14439	promoter_5UTR	anchor	anchor	BsaI	1653	False	validation/low_anchors.fasta	g14439|promoter_5UTR|anchor|BsaI_synthesis_1653bp	low-expression anchors that widen the predictor range	True	
+g582	promoter	anchor	anchor	BsmBI	1208	False	validation/low_anchors.fasta	g582|promoter|anchor|BsmBI_synthesis_1208bp	low-expression anchors that widen the predictor range	True	
+g582	promoter_5UTR	anchor	anchor	BsmBI	1421	False	validation/low_anchors.fasta	g582|promoter_5UTR|anchor|BsmBI_synthesis_1421bp	low-expression anchors that widen the predictor range	True	
+g4898	promoter	alternative	runcollapsed	BsaI	1525	True	runfree_variants_synthesis.fasta	g4898|promoter|runcollapsed|BsaI_synthesis_1525bp|domesticated	homopolymer workaround; replaces the panel part for this gene	True	
+g4898	promoter_5UTR	alternative	runcollapsed	BsaI	1604	True	runfree_variants_synthesis.fasta	g4898|promoter_5UTR|runcollapsed|BsaI_synthesis_1604bp|domesticated	homopolymer workaround; replaces the panel part for this gene	True	
+g11838	promoter	alternative	truncated	BsaI	1195	False	runfree_variants_synthesis.fasta	g11838|promoter|truncated|BsaI_synthesis_1195bp	homopolymer workaround; replaces the panel part for this gene	True	
+g11838	promoter_5UTR	alternative	truncated	BsaI	1549	False	runfree_variants_synthesis.fasta	g11838|promoter_5UTR|truncated|BsaI_synthesis_1549bp	homopolymer workaround; replaces the panel part for this gene	True	
+g11838	promoter	alternative	runcollapsed	BsaI	1523	False	runfree_variants_synthesis.fasta	g11838|promoter|runcollapsed|BsaI_synthesis_1523bp	homopolymer workaround; replaces the panel part for this gene	False	not the recommended variant for g11838
+g11838	promoter_5UTR	alternative	runcollapsed	BsaI	1877	False	runfree_variants_synthesis.fasta	g11838|promoter_5UTR|runcollapsed|BsaI_synthesis_1877bp	homopolymer workaround; replaces the panel part for this gene	False	not the recommended variant for g11838
+g7377	promoter	alternative	runcollapsed	BsaI	809	False	runfree_variants_synthesis.fasta	g7377|promoter|runcollapsed|BsaI_synthesis_809bp	homopolymer workaround; replaces the panel part for this gene	True	
+g7377	promoter_5UTR	alternative	runcollapsed	BsaI	902	False	runfree_variants_synthesis.fasta	g7377|promoter_5UTR|runcollapsed|BsaI_synthesis_902bp	homopolymer workaround; replaces the panel part for this gene	True	
+g10467	promoter	alternative	truncated	BsaI	324	False	runfree_variants_synthesis.fasta	g10467|promoter|truncated|BsaI_synthesis_324bp	homopolymer workaround; replaces the panel part for this gene	False	not the recommended variant for g10467
+g10467	promoter_5UTR	alternative	truncated	BsaI	516	False	runfree_variants_synthesis.fasta	g10467|promoter_5UTR|truncated|BsaI_synthesis_516bp	homopolymer workaround; replaces the panel part for this gene	False	not the recommended variant for g10467
+g10467	promoter	alternative	runcollapsed	BsaI	1513	False	runfree_variants_synthesis.fasta	g10467|promoter|runcollapsed|BsaI_synthesis_1513bp	homopolymer workaround; replaces the panel part for this gene	True	
+g10467	promoter_5UTR	alternative	runcollapsed	BsaI	1705	False	runfree_variants_synthesis.fasta	g10467|promoter_5UTR|runcollapsed|BsaI_synthesis_1705bp	homopolymer workaround; replaces the panel part for this gene	True	

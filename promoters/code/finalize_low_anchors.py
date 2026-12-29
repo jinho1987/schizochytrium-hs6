@@ -41,24 +41,15 @@ HOMOPOLYMER_MAX = 8
 MAXLEN, MINLEN = 1500, 300
 RESERVE_DIVERGENT_UNKNOWN, RESERVE_TANDEM, CLEAR_OF_NEIGHBOUR_TSS = 300, 250, 100
 OVERHANG = {"promoter": ("GGAG", "TACT"), "promoter_5UTR": ("GGAG", "AATG")}
-ENZ = {"BsaI": "GGTCTC", "BsmBI": "CGTCTC", "BbsI": "GAAGAC"}   # SapI cannot make a 4-nt site
+
+# Enzyme geometry, Tm and the primer picker come from oligo.py, the same module
+# make_order_sheet.py uses, so an anchor part and a panel part cannot be built to
+# different rules. USABLE excludes SapI, which leaves a 3-nt overhang.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from oligo import (ENZ, BUFFER, rc, spacer_for, sites, longest_run,  # noqa: E402
+                   gc, tm, pick_primer)
+
 PREF = ["BsaI", "BsmBI", "BbsI"]
-SPACER = {"BsaI": "A", "BsmBI": "A", "BbsI": "AA"}              # BbsI cuts 2 nt out
-BUFFER = "GC"
-COMP = str.maketrans("ACGTN", "TGCAN")
-
-
-def rc(s):
-    return s.translate(COMP)[::-1]
-
-
-def sites(s, rec):
-    return ([m.start() for m in re.finditer("(?=%s)" % rec, s)]
-            + [m.start() for m in re.finditer("(?=%s)" % rc(rec), s)])
-
-
-def longest_run(s):
-    return max((len(m.group(0)) for m in re.finditer(r"(.)\1*", s)), default=0)
 
 
 def find_root():
@@ -133,11 +124,15 @@ def cut(g, r):
 
 
 def flank(core, e, L, Rv):
-    return (BUFFER + ENZ[e] + SPACER[e] + L + core
-            + Rv + rc(SPACER[e]) + rc(ENZ[e]) + BUFFER)
+    sp = spacer_for(e)
+    return (BUFFER + ENZ[e] + sp + L + core
+            + Rv + rc(sp) + rc(ENZ[e]) + BUFFER)
 
 
 def clean_enzymes(core, L, Rv):
+    """Clean on the ASSEMBLED fragment, not the part alone: a fusion site plus the
+    first bases of a part can spell a new recognition site that does not exist in
+    either piece on its own."""
     return [e for e in PREF
             if not sites(core, ENZ[e]) and len(sites(flank(core, e, L, Rv), ENZ[e])) == 2]
 
@@ -178,7 +173,7 @@ for c in sorted(cands, key=lambda x: x["CV_all6"]):
     best.setdefault(c["target_TPM"], c)
 final = [best[k] for k in sorted(best)]
 
-rows, frag = [], []
+rows, frag, prim = [], [], []
 for c in final:
     for part in ("promoter", "promoter_5UTR"):
         core = c["prom"] if part == "promoter" else (c["prom"] + c["utr"])
@@ -186,6 +181,19 @@ for c in final:
         use = ([e for e in ("BsaI", "BsmBI") if e in c["clean"][part]] or c["clean"][part])[0]
         f = flank(core, use, L, Rv)
         frag.append(">%s|%s|anchor|%s_synthesis_%dbp\n%s\n" % (c["gene_id"], part, use, len(f), f))
+
+        # PCR route, built exactly as the panel's: tails sliced off the finished
+        # fragment so the product and the synthetic version cannot drift apart.
+        f_an, f_tm, f_gc, f_run = pick_primer(core, False)
+        r_an, r_tm, r_gc, r_run = pick_primer(core, True)
+        head = len(BUFFER + ENZ[use] + spacer_for(use) + L)
+        prim.append({"gene_id": c["gene_id"], "part": part, "role": "low_expression_anchor",
+                     "enzyme": use,
+                     "fwd_primer": f[:head] + f_an, "fwd_anneal_nt": len(f_an),
+                     "fwd_Tm_C": round(f_tm, 1), "fwd_GC": round(f_gc, 3),
+                     "rev_primer": rc(f[-head:]) + r_an, "rev_anneal_nt": len(r_an),
+                     "rev_Tm_C": round(r_tm, 1), "rev_GC": round(r_gc, 3),
+                     "dTm_C": round(abs(f_tm - r_tm), 1), "product_bp": len(f)})
         rows.append({"gene_id": c["gene_id"], "part": part, "role": "low_expression_anchor",
                      "protein": c["protein"], "mean_TPM": round(c["mean_TPM"], 1),
                      "CV_all6": c["CV_all6"], "first_CDS_exon_support": c["support"],
@@ -200,6 +208,13 @@ for c in final:
 d = pd.DataFrame(rows)
 d.to_csv(O + "low_anchors_final.tsv", sep="\t", index=False)
 io.open(O + "low_anchors_final.fasta", "w", encoding="utf-8", newline="\n").write("".join(frag))
+pr = pd.DataFrame(prim)
+pr.to_csv(O + "low_anchors_primers.tsv", sep="\t", index=False)
+bad = pr[(pr.fwd_Tm_C < 58) | (pr.fwd_Tm_C > 66) | (pr.rev_Tm_C < 58) | (pr.rev_Tm_C > 66)]
+print("primers outside 58-66 C:", "none" if bad.empty else len(bad))
+print("max within-pair dTm: %.1f C; longest oligo %d nt"
+      % (pr.dTm_C.max(), max(pr.fwd_primer.str.len().max(), pr.rev_primer.str.len().max())))
+
 pd.set_option("display.width", 260)
 print()
 print(d[["gene_id", "part", "protein", "mean_TPM", "CV_all6", "first_CDS_exon_support",
@@ -209,4 +224,4 @@ panel = pd.read_csv(O + "cloning_round1_proposed.tsv", sep="\t")
 con = panel[panel.kind.str.startswith("constit")]
 print("\npredictor range: constitutive arm alone %.1fx; with these anchors %.0fx"
       % (con.mean_TPM.max() / con.mean_TPM.min(), con.mean_TPM.max() / d.mean_TPM.min()))
-print("wrote low_anchors_final.tsv and low_anchors_final.fasta")
+print("wrote low_anchors_final.tsv, .fasta and low_anchors_primers.tsv")

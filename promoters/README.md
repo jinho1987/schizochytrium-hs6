@@ -18,7 +18,7 @@ exists.
 | | |
 |---|---|
 | **The sequences** | [`SEQUENCES.md`](SEQUENCES.md) — every file, what is in it, which to use |
-| **What to order** | [`ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md), plus [`validation/REPLACEMENT_ORDER.md`](validation/REPLACEMENT_ORDER.md) for 7 corrected fragments |
+| **What to order** | [`ORDER_MANIFEST.md`](ORDER_MANIFEST.md) — one consolidated list, 36 fragments, with the fresh-order and top-up paths kept apart |
 | **How to test them** | [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) — read *At a glance* first |
 | **한국어** | [`ko/`](ko/) |
 
@@ -301,6 +301,7 @@ three weeks, and it tells you whether the 26-construct screen is worth building.
 | `trim_vs_untrim_summary.txt` | the adapter-trim check |
 | `VALIDATION_PROTOCOL.md` | staged test of the candidates in cells; start at *At a glance* |
 | `SEQUENCES.md` | index of every sequence file: what is in it and which to use for what |
+| `ORDER_MANIFEST.md` | the consolidated order list, generated from the order files |
 | `validation/` | Stage 1 construct list, additional fragments to order (reference promoters, standard leader), independently rebuilt cross-check parts, truncation ladder, overhang check, power table |
 | `code/` | `verify_overhangs.py` and `make_assay_manifest.py` and `power_analysis.py` for the protocol; `test_make_order_sheet.py` and `test_make_runfree_variants.py` run the two generators offline, check them by simulated digestion and fail if the committed order files are out of date; `estimate_5utr.py` → `final_integrate.py` → `propose_cloning_round.py`; `make_promoter_variants.py` for the trimmed and fused variants; `make_order_sheet.py` for the order sheet; `make_runfree_variants.py` for the homopolymer workarounds; `compare_3lib_vs_6lib.py` for the robustness check |
 

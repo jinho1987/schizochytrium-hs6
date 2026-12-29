@@ -166,7 +166,7 @@ footer p{margin-bottom:8px}
   <a href="#primers">Primers</a>
   <a href="#transcriptome">Transcriptome</a>
   <a href="#open">Open</a>
-  <a href="promoters/">Promoters &rarr;</a>
+  <a href="#promoters">Promoters</a>
   <button id="themeBtn" type="button">theme</button>
 </div></nav>
 
@@ -331,6 +331,33 @@ footer p{margin-bottom:8px}
   <p class="reveal"><strong>Correction, 1 Dec 2026.</strong> An earlier version of this page reported the DGAT and MYB claims as failing. Both verdicts were wrong, and arose from matching annotation text: the DGAT search missed <span class="mono">g7896</span> because its annotation is misspelled "diacyglycerol", and the MYB search was case-sensitive and so missed every gene annotated "Myb". Counting gene families by protein-name string is unreliable; GO or Pfam assignments should be used instead. Only the mevalonate-kinase claim genuinely fails. Mevalonate suppression itself survives, but on diphosphomevalonate decarboxylase, HMG-CoA synthase and acetyl-CoA acetyltransferase — not on mevalonate kinase. Note also that <strong>3,410 of 16,088 genes carry adjusted <em>P</em> = NA</strong> from independent filtering: untested, not non-significant, and any count treating blank as zero will miscount them.</p>
 </div></section>
 
+<section id="promoters"><div class="wrap">
+  <div class="section-tag reveal">Promoters</div>
+  <div class="section-head reveal">
+    <h2>Endogenous promoters for both strains, and an honest account of what a test of them can settle</h2>
+    <p>Derived from the same six RNA-seq libraries and anchored on transcript start sites estimated from coverage. <strong>These are predictions; none has been tested in cells.</strong></p>
+  </div>
+
+  <ul class="reveal">
+    <li><strong><a href="promoters/">The section</a></strong> &mdash; 56 key genes, with the selection, the flags and the limitations. <a href="promoters/ko/">한국어</a>.</li>
+    <li><strong><a href="promoters/SEQUENCES.md">The sequences</a></strong> &mdash; an index of all 387 records across 13 files: three length tiers, neighbour-aware trimmed variants, promoter+5&prime;UTR fusions, and which file to use for what.</li>
+    <li><strong><a href="promoters/ORDER_MANIFEST.md">What to order</a></strong> &mdash; one consolidated list, 36 fragments and 49&nbsp;kb, keeping a fresh order and a top-up apart so the four homopolymer workarounds are not bought twice. The panel sheet alone is the <a href="promoters/ORDER_SHEET_round1.md">round-1 order sheet</a>.</li>
+    <li><strong><a href="promoters/VALIDATION_PROTOCOL.md">How to test them</a></strong> &mdash; a staged two-reporter design; start at <em>At a glance</em>. <strong>Stage 0 comes before the full panel.</strong></li>
+    <li><strong><a href="https://github.com/jinho1987/schizochytrium-hs6/tree/main/promoters/code">How it was built</a></strong> &mdash; every output in the section is written by a script there; nothing is hand-edited.</li>
+  </ul>
+
+  <h3 class="reveal">The internal logic</h3>
+  <ul class="reveal">
+    <li><strong>Selection.</strong> Expression strength 60%, stability across the six libraries 25%, similarity between strains 15%, ranked within kind. Length is only a tie-breaker.</li>
+    <li><strong>Where a promoter ends &mdash; not at the start codon.</strong> Strand-specific coverage is walked upstream while depth holds above a floor, supported 5&prime;UTR introns are bridged, and the promoter is anchored at the transcript start that walk finds. So cutting a promoter shorter removes <em>upstream</em> sequence and keeps the core.</li>
+    <li><strong>Where it begins.</strong> Trimmed back from the upstream neighbour, so a co-directional gene keeps its terminator and a head-to-head gene keeps its own promoter.</li>
+    <li><strong>Why a given enzyme.</strong> The type IIS choice is made on the <em>assembled</em> fragment, not the part alone, because a fusion site plus a part&rsquo;s first bases can spell a site that exists in neither piece. Each enzyme&rsquo;s cut offset sets the spacer: BsaI and BsmBI 1&nbsp;nt, BbsI 2&nbsp;nt; SapI cannot make a 4-nt fusion site at all.</li>
+    <li><strong>What the test can and cannot settle.</strong> The seven constitutive candidates span only 2.6-fold in predicted strength, inside the assay&rsquo;s own resolution &mdash; one band, not a ladder. Four low-expression anchors widen the predictor range to 531-fold, which is what makes &ldquo;does RNA-seq abundance predict promoter activity?&rdquo; answerable at all.</li>
+  </ul>
+
+  <div class="callout reveal"><strong>Every orderable fragment is re-digested in simulation</strong> by an implementation independent of the generator that built it (<span class="mono">code/verify_overhangs.py</span>): <strong>0 of 55 give the wrong overhang</strong>. An earlier version of the order sheet had 7 wrong, because the check assumed BsaI&rsquo;s 1-nt spacer for every enzyme. Those seven are listed in <a href="promoters/validation/REPLACEMENT_ORDER.md">REPLACEMENT_ORDER.md</a>; the other 28 are byte-identical to the first version and must not be reordered.</div>
+</div></section>
+
 <section id="open"><div class="wrap">
   <div class="section-tag reveal">Open items</div>
   <h2 class="reveal">What is not settled</h2>
@@ -350,7 +377,7 @@ footer p{margin-bottom:8px}
 <footer><div class="wrap">
   <p><strong>Provenance.</strong> Every figure on this page is generated from the source data, not redrawn: genome and expression values from <span class="mono">omics_260720/</span>, recovery, carbon balance and primers from <span class="mono">analysis_1129/</span>, cultivation data from the three fermentation workbooks in <span class="mono">Dr. 박재현_논문 작업.zip</span>.</p>
   <p><strong>Not this experiment.</strong> <span class="mono">All_DEGs_v6.1_master_summary.xlsx</span> and <span class="mono">DEG_results_for_collaborators.xlsx</span> describe a different study (day1.5/day2.5, mut4-9) and must not be used for HS6.</p>
-  <p>Pre-publication working page. Not peer reviewed; values are provisional. Last updated 29 November 2026.</p>
+  <p>Pre-publication working page. Not peer reviewed; values are provisional. Last updated 29 December 2026.</p>
 </div></footer>
 
 <script>

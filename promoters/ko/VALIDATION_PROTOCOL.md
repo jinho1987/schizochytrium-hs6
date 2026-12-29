@@ -189,7 +189,8 @@ bp가 나왔습니다. **저발현 구간은 커버리지 기반 전사 개시�
 |---|---|
 | [영문 전체 프로토콜](../VALIDATION_PROTOCOL.md) | 전 단계의 조건, 대조군, 역치, 위험 대응표 |
 | [`ko/SEQUENCES.md`](SEQUENCES.md) | 서열 파일 색인 |
-| [`ko/ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md) | 1차 주문서 |
+| [`ko/ORDER_MANIFEST.md`](ORDER_MANIFEST.md) | **통합 주문 목록 (여기부터)** |
+| [`ko/ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md) | 1차 패널 주문서 |
 | [`ko/RUNFREE_VARIANTS.md`](RUNFREE_VARIANTS.md) | 호모폴리머 대안 |
 | [`validation/power_table.tsv`](../validation/power_table.tsv) | 검정력별 필요 클론 수 |
 | [`validation/low_anchors.tsv`](../validation/low_anchors.tsv) | 저발현 기준점 4개 |

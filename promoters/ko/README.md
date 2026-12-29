@@ -22,7 +22,7 @@ HS6과 그 모균주 #4에서 유전자 발현을 구동할 수 있는 프로모
 | | |
 |---|---|
 | **서열** | [`SEQUENCES.md`](SEQUENCES.md) — 전체 서열 파일 색인과 용도별 선택 기준 |
-| **주문할 것** | [`ORDER_SHEET_round1.md`](ORDER_SHEET_round1.md), 교체된 7개 단편은 [`REPLACEMENT_ORDER.md`](../validation/REPLACEMENT_ORDER.md) |
+| **주문할 것** | [`ORDER_MANIFEST.md`](ORDER_MANIFEST.md) — 통합 주문 목록(단편 36개). 처음 주문과 추가 주문을 구분해 두었습니다 |
 | **검증 방법** | [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) — "한눈에 보기"부터 |
 | **호모폴리머 대안** | [`RUNFREE_VARIANTS.md`](RUNFREE_VARIANTS.md) |
 
