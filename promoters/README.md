@@ -36,6 +36,17 @@ list despite a high CV. Compare within class, not across.
 **56 genes** are expressed suitably in both strains — 50 constitutive and 6
 late-inducible — of which **34 carry no reliability flag**.
 
+## How the search was designed
+
+1. **Candidates from RNA-seq.** Six libraries (WT and HS6 at 20, 44 and 68 h) give expression (TPM), the coefficient of variation across libraries and the HS6-vs-WT difference (DESeq2 and log2 ratios). Genes fall into two classes: *constitutive* (high TPM, low CV, no strain effect) and *late-inducible* (rising from 20 to 68 h). The first shortlist had 219 genes in tiers.
+2. **Both-strain filter.** Only genes expressed at a similar level in #4 and HS6 are kept, so a construct should behave alike in parent and mutant. This leaves 56 genes (50 constitutive, 6 late-inducible). Example: EF-1α is lower in HS6 (log2 -0.86), so it is not a safe choice.
+3. **Transcript starts.** The BRAKER annotation has coding sequence only, so the 5'UTR and the transcript start are unknown. Reads were mapped to the assembly (HISAT2, strand-specific, six libraries) and each start was estimated from read coverage, bridging 5'UTR introns and moving to the first well-supported exon when the annotated start has little read support. An adapter-trim test on two libraries moved the estimates by a median of 0 bp, and six libraries instead of three moved them by at most 23 bp.
+4. **Ranking.** `perf_score` combines strength (60%), stability (25%) and strain similarity (15%) within class. Promoter length is not scored: the promoter is the native sequence upstream of the estimated start, up to 1,500 bp and never into the neighbouring gene. Shorter versions are tested later as a truncation series.
+5. **Flags.** Each gene is flagged for a poorly supported start exon, less than 500 bp of free space, transcript signal reaching the upstream gene, or a bridged 5'UTR intron. 34 genes carry no flag. The table also records the upstream neighbour (divergent or tandem) and type IIS cloning sites.
+6. **First round.** 12 promoters (7 constitutive, 5 late-inducible), at most two per protein family and at least 1,000 bp of free upstream space.
+
+**What this cannot show.** Expression strength is inferred from RNA-seq, not measured in a promoter assay; transcript starts are coverage-based estimates, not 5'-end sequencing; the inducible class rests on three time points. Every promoter needs a reporter test in both strains.
+
 ### Strongest constitutive candidates
 
 | gene | product | mean TPM | CV | promoter bp | upstream neighbour | type IIS |
