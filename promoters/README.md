@@ -279,6 +279,7 @@ three weeks, and it tells you whether the 26-construct screen is worth building.
 | file | contents |
 |---|---|
 | `key_promoters_final.tsv` | the 56 key genes ranked, with flags, free upstream space and recommended length |
+| `key_promoters_ranked_all56.xlsx` / `.tsv` | all 56 genes ranked within class (reliable first), with a cloning-round sheet and a legend; same data as `key_promoters_final.tsv` in a sorted, ready-to-read form |
 | `key_promoters_both_strains.tsv` | the expression basis for those 56, before TSS anchoring |
 | `cloning_round1_proposed.tsv` | proposed 12-promoter first round |
 | `key_promoters_TSS_anchored_1500bp.fasta` | promoter sequence, 1.5 kb tier (53 records) |
